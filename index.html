@@ -1088,6 +1088,14 @@
                   <div class="carousel-track" id="carousel-track">
                      <!-- 公告 1 -->
                       <div class="carousel-slide">
+                          <img src="images/news09.webp" alt="公告插圖" class="carousel-img">
+                          <p class="event-text" style="text-align: center;">
+                              <strong>2026/12/11《無盡軌跡》「薄明之戰 貳」正式上線！</strong><br>
+                            ・<strong>沉浸劇場</strong>：《無盡軌跡》迎來「薄明之戰」第二篇，一起見證這場激戰的尾聲吧！<br>
+                          </p>
+                      </div>
+                      <!-- 公告 2 -->
+                      <div class="carousel-slide">
                           <img src="images/news07.webp" alt="公告插圖" class="carousel-img">
                           <p class="event-text" style="text-align: center;">
                               <strong>2026/11/27 全新分類《無盡軌跡》「薄明之戰 壹」正式上線！</strong><br>
@@ -1096,7 +1104,7 @@
                             ・<strong>《Chain Burst》</strong>：「討伐戰」新玩法，選擇隊長擊敗巨獸解鎖專屬檔案！<br>
                           </p>
                       </div>
-                    <!-- 公告 2 -->
+                    <!-- 公告 3 -->
                       <div class="carousel-slide">
                           <img src="images/news08.webp" alt="公告插圖" class="carousel-img">
                           <p class="event-text" style="text-align: center;">
@@ -1105,7 +1113,7 @@
                               現在入手再送精美小贈品，趕快前往周邊賣場把心儀夥伴帶回家吧！<br>
                           </p>
                       </div>
-                      <!-- 公告 3 -->
+                      <!-- 公告 4 -->
                       <div class="carousel-slide">
                           <img src="images/news05.webp" alt="公告插圖" class="carousel-img">
                           <p class="event-text" style="text-align: center;">
@@ -1114,7 +1122,7 @@
                               快來協助亞爾克解開與夥伴共鳴的困擾吧！<br>
                           </p>
                       </div>
-                      <!-- 公告 4 -->
+                      <!-- 公告 5 -->
                       <div class="carousel-slide">
                           <img src="images/news04.webp" alt="公告插圖" class="carousel-img">
                           <p class="event-text" style="text-align: center;">
@@ -1138,13 +1146,13 @@
       最新出版 ✦ 官方商城
         </div>
         <div class="link-list">
-            <!-- BookWalker：強化第 11 集與試閱動機 -->
+<!-- BookWalker：金榜徽章 + 副標導購 -->
             <a href="https://www.bookwalker.com.tw/search?v=1147&series_display=1" target="_blank" class="link-card highlight" onclick="gtag('event', 'Book_Walker_Click', {'source': 'homepage'});" style="border: 1px solid rgba(224, 123, 70, 0.6); background: linear-gradient(135deg, rgba(224, 123, 70, 0.35) 0%, rgba(30, 24, 23, 0.9) 100%);">
                 <img src="images/kulu.webp" alt="克爾" class="avatar" style="border-color: #e07b46;">
                 <div class="link-info">
                     <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
                         <div class="link-title">BookWalker作品專頁</div>
-                        <span class="event-badge" style="background: #059669; margin-bottom: 0; font-size: 0.68rem;">外傳免費連載</span>
+                        <span class="event-badge" style="background: linear-gradient(135deg, #fbbf24, #d97706); color: #151314; font-weight: 700; margin-bottom: 0; font-size: 0.68rem;">2026 個人作者 TOP 10</span>
                         <span class="event-badge" style="background: linear-gradient(135deg, #e07b46, #c96532); color: #151314; margin-bottom: 0; font-size: 0.68rem;">本傳第 11 集上市</span>
                     </div>
                     <div class="link-desc" style="color: #d6cbbe; margin-top: 2px;">最新外傳全面免費暢讀，亦可試閱並收藏本傳單行本！</div>
@@ -1714,7 +1722,7 @@
             <!-- 按鈕群組（去掉複製文字，儲存圖片遞補，雙按鈕橫向並排） -->
             <div style="display: flex; gap: 10px; width: 100%; margin-top: 14px;">
     <button id="draw-again-btn" class="form-switch-btn" onclick="drawDailyFortune()" style="margin-bottom: 0; flex: 1;"> 再抽一次 (剩 2 次)</button>
-<button class="form-switch-btn" onclick="downloadFortuneImage()" style="margin-bottom: 0; flex: 1; background: linear-gradient(135deg, #f5a623 0%, #d97706 100%); border-color: rgba(245, 166, 35, 0.6);">[↓] 儲存籤詩圖卡</button>
+<button class="form-switch-btn" onclick="downloadFortuneImage()" style="margin-bottom: 0; flex: 1; background: linear-gradient(135deg, #f5a623 0%, #d97706 100%); border-color: rgba(245, 166, 35, 0.6);">儲存籤詩圖卡</button>
         </div>
     </div>
 </div>
@@ -3834,11 +3842,11 @@
             const remaining = 3 - drawCount;
             if (redrawBtn) {
                 if (remaining > 0) {
-                    redrawBtn.innerText = `[↻] 再抽一次 (剩 ${remaining} 次)`;
+                    redrawBtn.innerText = `再抽一次 (剩 ${remaining} 次)`;
                     redrawBtn.style.opacity = "1";
                     redrawBtn.style.cursor = "pointer";
                 } else {
-                    redrawBtn.innerText = "[×] 次數已達上限";
+                    redrawBtn.innerText = "次數已達上限";
                     redrawBtn.style.opacity = "0.5";
                     redrawBtn.style.cursor = "not-allowed";
                 }
