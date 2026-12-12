@@ -568,6 +568,22 @@
       #pc-controls-tip { display: none !important; }
       #controls-bar .ctrl-btn:last-child { display: none !important; }
     }
+
+    /* 新增出口提示與配樂提示：依裝置避開對話框 */
+    #chapter-complete-exit, #chapter-bgm-chip { bottom: 248px; }
+    @media (min-width: 769px) and (max-width: 1024px) and (orientation: landscape) {
+      #chapter-complete-exit, #chapter-bgm-chip { bottom: 198px; }
+    }
+    @media (max-width: 768px) and (orientation: portrait) {
+      #chapter-complete-exit, #chapter-bgm-chip { bottom: 178px; }
+    }
+    @media (max-width: 900px) and (orientation: landscape), (max-height: 520px) {
+      #chapter-complete-exit, #chapter-bgm-chip { bottom: 130px; }
+    }
+    @media (max-width: 480px) {
+      #controls-bar { gap: 4px; right: 8px; }
+      #controls-bar .ctrl-btn { padding: 5px 9px; font-size: 11px; }
+    }
   </style>
 </head>
 <body>
@@ -627,14 +643,14 @@
   </div>
 
   <!-- 章節建議配樂：先詢問，同意後之後自動切換；按 ✕ 之後不再詢問 -->
-  <div id="chapter-bgm-chip" style="display: none; position: fixed; left: 14px; bottom: 96px; z-index: 60; background: rgba(21,19,20,0.92); border: 1px solid rgba(224,123,70,0.6); border-radius: 999px; padding: 8px 8px 8px 16px; align-items: center; gap: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.55); max-width: 92vw;">
+  <div id="chapter-bgm-chip" style="display: none; position: fixed; left: 14px; z-index: 60; background: rgba(21,19,20,0.92); border: 1px solid rgba(224,123,70,0.6); border-radius: 999px; padding: 8px 8px 8px 16px; align-items: center; gap: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.55); max-width: 92vw;">
     <span id="chapter-bgm-text" style="color: #ede5d8; font-size: 0.85rem;">本篇建議配樂</span>
     <button class="ctrl-btn" onclick="acceptChapterBgm()">播放</button>
     <button class="ctrl-btn" onclick="declineChapterBgm()" title="不用，之後也不要問">✕</button>
   </div>
 
   <!-- 讀完一篇後的下一步 -->
-  <div id="chapter-complete-exit" style="display: none; position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); z-index: 60; background: rgba(21,19,20,0.92); border: 1px solid rgba(224,123,70,0.6); border-radius: 14px; padding: 14px 16px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.6); max-width: 92vw;">
+  <div id="chapter-complete-exit" style="display: none; position: fixed; left: 50%; transform: translateX(-50%); z-index: 60; background: rgba(21,19,20,0.92); border: 1px solid rgba(224,123,70,0.6); border-radius: 14px; padding: 14px 16px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.6); max-width: 92vw;">
     <div style="color: #ede5d8; font-weight: 800; margin-bottom: 10px;">這一篇讀完了，接下來想去哪？</div>
     <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;">
       <button class="ctrl-btn" onclick="hideChapterCompleteExit(); openChapterModal();">篇章目錄</button>
@@ -2092,7 +2108,7 @@
     // ====================================================
 
     // 【手動設定預設顯示篇章】未來只要修改這個標題名稱即可更換預設篇章！
-    const DEFAULT_CHAPTER_TITLE = "無盡軌跡　薄明之戰　貳"; 
+    const DEFAULT_CHAPTER_TITLE = "破詛者宣言"; 
 
     // 【荒野焰嵐 YouTube 樂團影音與歌詞資料庫】
     const flameMusicList = [
@@ -2606,7 +2622,15 @@ function hideChapterCompleteExit() {
     // '無盡軌跡 薄明之戰 貳': { title: '灼嵐火', src: 'music/bgm1.mp3' },
     
     const CHAPTER_BGM = {
-      '破詛者宣言': { title: '嚎影', src: 'music/bgm3.mp3' },
+     '破詛者宣言': { title: 'Piston Heart Anatomy', src: 'music/bgm5.mp3' },
+     '學園祭 渾解': { title: 'Opal Flex', src: 'music/bgm8.mp3' },
+     '學園祭 巡展': { title: 'Primal Therapy', src: 'music/bgm16.mp3' },
+     '學園祭 勝手': { title: 'Awakening the Mastiff', src: 'music/bgm9.mp3' },
+     '學園祭 啟幕': { title: 'Pecans', src: 'music/bgm12.mp3' },
+
+     '無盡軌跡 薄明之戰 貳': { title: 'Opposition', src: 'music/bgm7.mp3' },
+     '無盡軌跡 薄明之戰 壹': { title: 'Path to Existence', src: 'music/bgm13.mp3' },
+
     };
     let vnBgmAudio = null;
     function chapterBgmForCurrent() {
