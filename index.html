@@ -14,6 +14,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <title>《無限元素》</title>
+    <meta name="description" content="與賦形者相遇，和獸人夥伴展開日常冒險。沉浸劇場、角色圖鑑、元素週期表、小遊戲與官方周邊。">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="《無限元素》">
+    <meta property="og:title" content="《無限元素》官方網站">
+    <meta property="og:description" content="與賦形者相遇，和獸人夥伴展開日常冒險。沉浸劇場、角色圖鑑、元素週期表、小遊戲與官方周邊。">
+    <meta property="og:url" content="https://rhoxdra.github.io/intro/">
+    <meta property="og:image" content="https://rhoxdra.github.io/intro/images/og-banner.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="《無限元素》官方網站">
+    <meta name="twitter:description" content="與賦形者相遇，和獸人夥伴展開日常冒險。沉浸劇場、角色圖鑑、元素週期表、小遊戲與官方周邊。">
+    <meta name="twitter:image" content="https://rhoxdra.github.io/intro/images/og-banner.webp">
     <style>
         /* 🌟 浮動音樂播放器樣式 🌟 */
         .music-player-container {
@@ -1088,10 +1099,10 @@
                   <div class="carousel-track" id="carousel-track">
                      <!-- 公告 1 -->
                       <div class="carousel-slide">
-                          <img src="images/news09.webp" alt="公告插圖" class="carousel-img">
+                          <img src="images/news10.webp" alt="公告插圖" class="carousel-img">
                           <p class="event-text" style="text-align: center;">
-                              <strong>2026/12/11《無盡軌跡》「薄明之戰 貳」正式上線！</strong><br>
-                            ・<strong>沉浸劇場</strong>：《無盡軌跡》迎來「薄明之戰」第二篇，一起見證這場激戰的尾聲吧！<br>
+                              <strong>2026/12/18《主題進展》「破詛者宣言」正式上線！</strong><br>
+                            ・<strong>沉浸劇場</strong>：白珥劫持全城螢幕揭開暗幕，一同直擊震撼艾瑞爾城的起義宣言！<br>
                           </p>
                       </div>
                       <!-- 公告 2 -->
@@ -1142,7 +1153,7 @@
 
 
         <!-- 🌟 1. 核心變現專區置頂（官方商城與最新出版） 🌟 -->
-        <div class="section-title" style="display: flex; align-items: center; gap: 6px;">
+        <div class="section-title" id="section-shop" style="display: flex; align-items: center; gap: 6px;">
       最新出版 ✦ 官方商城
         </div>
         <div class="link-list">
@@ -1153,7 +1164,7 @@
                     <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
                         <div class="link-title">BookWalker作品專頁</div>
                         <span class="event-badge" style="background: linear-gradient(135deg, #fbbf24, #d97706); color: #151314; font-weight: 700; margin-bottom: 0; font-size: 0.68rem;">2026 個人作者 TOP 10</span>
-                        <span class="event-badge" style="background: linear-gradient(135deg, #e07b46, #c96532); color: #151314; margin-bottom: 0; font-size: 0.68rem;">本傳第 11 集上市</span>
+                        <span class="event-badge" style="background: linear-gradient(135deg, #e07b46, #c96532); color: #151314; margin-bottom: 0; font-size: 0.68rem;">本傳第 12 集上市</span>
                     </div>
                     <div class="link-desc" style="color: #d6cbbe; margin-top: 2px;">最新外傳全面免費暢讀，亦可試閱並收藏本傳單行本！</div>
                 </div>
@@ -1199,7 +1210,7 @@
         </div>
 
 <!-- 社群內容與圖鑑 -->
-        <div class="section-title">角色圖鑑 ✦ 關係圖譜</div>
+        <div class="section-title" id="section-characters">角色圖鑑 ✦ 關係圖譜</div>
         <div class="link-list">
             <a href="periodic.html" target="_blank" rel="noopener noreferrer" class="link-card">
                 <img src="images/rub.webp" alt="元素週期表" class="avatar">
@@ -1209,7 +1220,7 @@
                 </div>
                 <div class="arrow">➔</div>
             </a>
-            <details class="link-card-dropdown">
+            <details class="link-card-dropdown" id="character-gallery">
                 <summary class="link-card-summary">
                     <img src="images/koushou_beast.webp" alt="高翔" class="avatar">
                     <div class="link-info">
@@ -1607,7 +1618,7 @@
 
 -----------------------------------
 
-<strong>🔥 重點情報速遞</strong>
+<strong>重點情報速遞</strong>
 
 ■ <strong>企劃專欄：沉浸劇場</strong>
 
@@ -1839,6 +1850,7 @@
         // 點播指定曲目
         function selectAndPlayTrack(index) {
             currentTrackIndex = index;
+            gtag('event', 'Music_Play', { 'item_name': playlist[index].title, 'item_type': 'music', 'source': 'homepage' });
             loadTrack(currentTrackIndex);
 
             const audio = document.getElementById('bgm-audio');
@@ -2877,10 +2889,11 @@
         function openCharModal(charKey) {
             currentModalCharKey = charKey;
             isBeastFormActive = false;
+            try { history.replaceState(null, '', '?char=' + encodeURIComponent(charKey)); } catch (e) {}
             
             const char = characterData[charKey];
             const charName = char ? char.name : charKey;
-            gtag('event', 'Character_Encyclopedia_Click', { 'character_id': charKey, 'character_name': charName });
+            gtag('event', 'Character_Encyclopedia_Click', { 'character_id': charKey, 'character_name': charName, 'item_name': charName, 'item_id': charKey, 'item_type': 'character', 'source': 'homepage_gallery' });
             const charDesc = (char && char.desc && char.desc.trim() !== "") ? char.desc : "角色詳細簡介與設定準備中……";
             const bgImg = (char && char.bgImage) ? char.bgImage : `images/${charKey}_bg.webp`;
 
@@ -2959,6 +2972,7 @@
             const f2Label = char.form2Label || "〔切換為獸化型態〕";
 
             if (!isBeastFormActive) {
+                gtag('event', 'Character_Form_Toggle', { 'item_name': char.name, 'item_type': 'beast_form' });
                 // 切換至第二型態背景
                 document.body.style.setProperty('--bg-image', `url('${char.beastBgImage}')`);
                 toggleBtn.innerText = f1Label; // 按鈕顯示切換回預設型態的文字
@@ -2972,8 +2986,9 @@
         }
 
         function closeCharModal() {
-            document.body.classList.remove('modal-open'); // 解除後方捲動鎖定      
+            document.body.classList.remove('modal-open'); // 解除後方捲動鎖定
             document.getElementById('char-modal').style.display = 'none';
+            try { history.replaceState(null, '', location.pathname); } catch (e) {}
         }
         // 🌟 怪獸詳情彈窗（顯示登場篇章與類型標籤） 🌟
         function openMonsterModal(monsterKey) {
@@ -2982,7 +2997,7 @@
 
             const monster = monsterData[monsterKey];
             const monsterName = monster ? monster.name : monsterKey;
-            gtag('event', 'Monster_Encyclopedia_Click', { 'monster_id': monsterKey, 'monster_name': monsterName });
+            gtag('event', 'Monster_Encyclopedia_Click', { 'monster_id': monsterKey, 'monster_name': monsterName, 'item_name': monsterName, 'item_id': monsterKey, 'item_type': 'monster', 'source': 'homepage_gallery' });
 
             const monsterDesc = (monster && monster.desc !== undefined) ? monster.desc : "  ";
             const bgImg = (monster && monster.bgImage) ? monster.bgImage : `images/${monsterKey}_bg.webp`;
@@ -3803,6 +3818,7 @@
             const item = fortuneDatabase[randomIndex];
 
             currentFortuneCharName = item.name;
+            gtag('event', 'Fortune_Draw', { 'item_name': item.name, 'item_type': 'fortune' });
 
             // 1. 帶入大頭像與名字
             document.getElementById('fortune-avatar').src = `images/${item.charKey}.webp`;
@@ -3858,6 +3874,7 @@
 
         // 📸 一鍵生成圖卡（網頁顯示保持原本結果畫面；僅產出的 PNG 圖片隱藏頭像與標題，並留白露出角色臉部）
         function downloadFortuneImage() {
+            gtag('event', 'Fortune_Download', { 'item_name': currentFortuneCharName, 'item_type': 'fortune' });
             const captureArea = document.getElementById("fortune-capture-area");
             if (!captureArea) {
                 alert("找不到截圖區域，請重新抽籤！");
@@ -4092,12 +4109,16 @@
     const iframe = document.getElementById('vn-iframe');
     
     if (iframe.src === 'about:blank' || !iframe.src.includes('vn_reader.html')) {
-        iframe.src = 'vn_reader.html';
+        iframe.src = (typeof chapterIndex === 'string' && chapterIndex)
+            ? 'vn_reader.html?chapter=' + encodeURIComponent(chapterIndex)
+            : 'vn_reader.html';
     } else {
         // 🌟 已經載入過時：若有指定篇章才切換；沒有指定則保留最後停留的閱讀位置！
         try {
             if (typeof chapterIndex === 'number' && chapterIndex >= 0) {
                 iframe.contentWindow.postMessage({ type: 'SELECT_CHAPTER_INDEX', index: chapterIndex }, '*');
+            } else if (typeof chapterIndex === 'string' && chapterIndex) {
+                iframe.contentWindow.postMessage({ type: 'SELECT_CHAPTER_TITLE', title: chapterIndex }, '*');
             }
         } catch (e) {}
         setTimeout(() => {
@@ -4245,6 +4266,16 @@ function handleFullscreenChange() {
             }
         }
 
+        // 2.5 沉浸劇場指定配樂（讀者已同意開啟聲音才會送來）
+        if (e.data.type === 'PLAY_CHAPTER_BGM' && e.data.title) {
+            const idx = playlist.findIndex(t => t.title === e.data.title);
+            if (idx >= 0) {
+                selectAndPlayTrack(idx);
+                const audio = document.getElementById('bgm-audio');
+                if (audio) audio.volume = 0.35; // 閱讀配樂音量壓低
+            }
+        }
+
         // 3. 視覺小說關閉音樂卡片或影片播完時，恢復主頁 BGM
         if (e.data.type === 'RESUME_MAIN_BGM') {
             if (wasBgmPlayingBeforeVideo) {
@@ -4303,5 +4334,77 @@ window.addEventListener('DOMContentLoaded', () => {
         <img src="images/banner.webp" alt="《無限元素》" class="poster-main-banner">
         <div class="poster-tagline">與賦形者相遇，和獸人夥伴展開日常冒險</div>
     </div>
+    <script>
+// 🌟 全站連結點擊追蹤：統一事件 Link_Click 🌟
+document.addEventListener('click', function (e) {
+    const el = e.target.closest('a[href], .link-card');
+    if (!el) return;
+
+    const href = el.href || '';
+    const title = (el.querySelector('.link-title')?.innerText || '').trim();
+
+    const rules = [
+        ['bookwalker.com.tw', 'bookwalker', 'shop'],
+        ['myship.7-11.com.tw', 'shop711', 'shop'],
+        ['periodic.html', 'periodic_table', 'site'],
+        ['Eletsum', 'chain_burst', 'game'],
+        ['endless-element-quiz', 'partner_quiz', 'game'],
+        ['facebook.com/profile.php?id=61572883663242', 'facebook_page', 'social'],
+        ['facebook.com/profile.php?id=100000318845586', 'facebook_personal', 'author'],
+        ['patreon.com', 'patreon', 'social'],
+        ['youtube.com', 'youtube', 'social'],
+        ['pixiv.net', 'pixiv', 'social'],
+        ['x.com', 'x', 'social'],
+        ['instagram.com', 'instagram', 'author'],
+        ['threads.com', 'threads', 'author'],
+        ['penana.com', 'penana', 'reading'],
+        ['gamer.com.tw', 'gamer', 'reading'],
+        ['kadokado.com.tw', 'kadokado', 'reading'],
+        ['cxc.today', 'cxc', 'reading'],
+        ['readmoo.com', 'readmoo', 'reading'],
+        ['books.com.tw', 'books', 'reading'],
+        ['hyread.com.tw', 'hyread', 'reading'],
+        ['play.google.com', 'google_play_books', 'reading'],
+        ['myrenta.com', 'renta', 'reading'],
+        ['kobo.com', 'kobo', 'reading']
+    ];
+
+    let linkName = '', linkCategory = '';
+    for (const [key, name, cat] of rules) {
+        if (href.includes(key)) { linkName = name; linkCategory = cat; break; }
+    }
+    // 沒有 href 的卡片（沉浸劇場、出版月曆、每日共鳴籤）用標題辨識
+    if (!linkName && title) { linkName = title; linkCategory = 'site'; }
+    if (!linkName) return;
+
+    gtag('event', 'Link_Click', {
+        'link_name': linkName,
+        'link_category': linkCategory,
+        'link_title': title,
+        'source': 'homepage'
+    });
+});
+</script>
+<script>
+// 🌟 深連結：?char=角色代號 直接開角色窗；?monster=代號 開怪獸窗；?chapter=篇章名 直接開沉浸劇場該篇
+window.addEventListener('DOMContentLoaded', () => {
+    try {
+        const params = new URLSearchParams(location.search);
+        const charKey = params.get('char');
+        const monsterKey = params.get('monster');
+        const chapter = params.get('chapter');
+        if (chapter) {
+            gtag('event', 'Deep_Link', { 'item_name': chapter, 'item_type': 'chapter', 'source': 'deeplink' });
+            openVNModal(chapter);
+        } else if (charKey && typeof characterData !== 'undefined' && characterData[charKey]) {
+            gtag('event', 'Deep_Link', { 'item_name': characterData[charKey].name, 'item_id': charKey, 'item_type': 'character', 'source': 'deeplink' });
+            openCharModal(charKey);
+        } else if (monsterKey && typeof monsterData !== 'undefined' && monsterData[monsterKey]) {
+            gtag('event', 'Deep_Link', { 'item_name': monsterData[monsterKey].name, 'item_id': monsterKey, 'item_type': 'monster', 'source': 'deeplink' });
+            openMonsterModal(monsterKey);
+        }
+    } catch (e) {}
+});
+</script>
 </body>
 </html>
