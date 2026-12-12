@@ -2637,18 +2637,30 @@ function hideChapterCompleteExit() {
       const ch = chaptersData[currentChapterIndex];
       return ch ? CHAPTER_BGM[ch.title] : null;
     }
+    let vnUserInteracted = false;
+    window.addEventListener('pointerdown', () => { vnUserInteracted = true; }, { once: true });
+    window.addEventListener('keydown', () => { vnUserInteracted = true; }, { once: true });
     function playChapterBgm(bgm) {
-      if (!bgm) return;
+      if (!bgm || !bgm.src) return;
       gtag('event', 'Music_Play', { 'item_name': bgm.title, 'item_type': 'music', 'source': 'vn_chapter_bgm' });
       if (window.parent && window.parent !== window) {
-        window.parent.postMessage({ type: 'PLAY_CHAPTER_BGM', title: bgm.title }, '*');
-      } else if (bgm.src) {
-        if (!vnBgmAudio) vnBgmAudio = new Audio();
-        vnBgmAudio.src = bgm.src;
-        vnBgmAudio.volume = 0.35;
-        vnBgmAudio.loop = true;
-        vnBgmAudio.play().catch(() => {});
+        window.parent.postMessage({ type: 'PAUSE_MAIN_BGM' }, '*');
       }
+      if (!vnBgmAudio) vnBgmAudio = new Audio();
+      if (!vnBgmAudio.src.endsWith(bgm.src)) vnBgmAudio.src = bgm.src;
+      vnBgmAudio.volume = 0.35;
+      vnBgmAudio.loop = true;
+      vnBgmAudio.play().catch(() => {
+        // 瀏覽器擋自動播放時，改顯示詢問提示讓讀者點
+        const chip = document.getElementById('chapter-bgm-chip');
+        if (chip) {
+          document.getElementById('chapter-bgm-text').innerText = '本篇建議配樂《' + bgm.title + '》';
+          chip.style.display = 'flex';
+        }
+      });
+    }
+    function stopChapterBgm() {
+      if (vnBgmAudio) { vnBgmAudio.pause(); }
     }
     function updateChapterBgmChip() {
       const chip = document.getElementById('chapter-bgm-chip');
@@ -2657,7 +2669,7 @@ function hideChapterCompleteExit() {
       let pref = null;
       try { pref = localStorage.getItem('ee_vn_bgm'); } catch (e) {}
       if (!bgm || pref === 'off') { chip.style.display = 'none'; return; }
-      if (pref === 'on') { chip.style.display = 'none'; playChapterBgm(bgm); return; }
+      if (pref === 'on' && vnUserInteracted) { chip.style.display = 'none'; playChapterBgm(bgm); return; }
       document.getElementById('chapter-bgm-text').innerText = '本篇建議配樂《' + bgm.title + '》';
       chip.style.display = 'flex';
     }
@@ -3361,6 +3373,7 @@ loadSingleImage(firstUrl).then(() => {
 
 // 🌟 重置回預設狀態（荒野焰嵐預設樂曲或預設篇章）
     function resetToDefaultMode() {
+      stopChapterBgm();
       // 關閉可能開啟中的選單與 Log 視窗
       closeChapterModal();
       closeLogModal();
