@@ -1771,6 +1771,7 @@
                 { title: "滄月心", src: "music/bgm2.mp3" },
                 { title: "嚎影", src: "music/bgm3.mp3" },
                 { title: "鏡璃相", src: "music/bgm11.mp3" },
+                { title: "獨狼行", src: "music/bgm17.mp3" },
                 { title: "The Iron Ascent", src: "music/bgm4.mp3" },
                 { title: "Piston Heart Anatomy", src: "music/bgm5.mp3" },
                 { title: "Sundering Titan", src: "music/bgm6.mp3" },
@@ -1783,6 +1784,7 @@
                 { title: "Endless Voyage", src: "music/bgm14.mp3" },
                 { title: "Bakhturia", src: "music/bgm15.mp3" },
                 { title: "Primal Therapy", src: "music/bgm16.mp3" },
+                { title: "Star Tide", src: "music/bgm18.mp3" },
         ];
 
         let currentTrackIndex = 0;
@@ -4143,6 +4145,9 @@
     modal.style.display = 'flex';
     document.body.classList.add('ui-hidden');
     document.body.classList.add('vn-open');      // 鎖定首頁滾動並隱藏平板音樂條
+    const notifyVnInteracted = () => { try { iframe.contentWindow.postMessage({ type: 'VN_USER_INTERACTED' }, '*'); } catch (e) {} };
+    notifyVnInteracted();
+    setTimeout(notifyVnInteracted, 600);
 }
 
 function closeVNModal() {
@@ -4257,7 +4262,7 @@ function handleFullscreenChange() {
         // 2. 視覺小說播放 YouTube 時，暫停主頁 BGM
         if (e.data.type === 'PAUSE_MAIN_BGM') {
             const audio = document.getElementById('bgm-audio');
-            if (audio && isMusicPlaying) {
+            if (audio && !audio.paused) {
                 wasBgmPlayingBeforeVideo = true;
                 audio.pause();
                 isMusicPlaying = false;
