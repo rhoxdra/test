@@ -2761,6 +2761,8 @@ function hideChapterCompleteExit() {
     function updateChapterBgmChip() {
       const chip = document.getElementById('chapter-bgm-chip');
       if (!chip) return;
+      // 音樂模式中不播篇章配樂（公告先開篇章再開歌曲頁時，互動通知會誤觸）
+      if (activeMusicItem) { chip.style.display = 'none'; stopChapterBgm(); return; }
       const bgm = chapterBgmForCurrent();
       let pref = null;
       try { pref = localStorage.getItem('ee_vn_bgm'); } catch (e) {}

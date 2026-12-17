@@ -1104,19 +1104,20 @@
                      <!-- 公告 1：周邊 -->
                       <div class="carousel-slide">
                           <a href="https://myship.7-11.com.tw/general/detail/GM2608074156966" target="_blank" style="text-decoration:none;color:inherit;width:100%;">
-                          <img src="images/news08.webp" alt="官方周邊" class="carousel-img">
+                          <img src="images/news11.webp" alt="官方周邊" class="carousel-img">
                           <p class="event-text" style="text-align: center;">
-                              <strong>官方周邊現貨販售中・新角色登場！</strong><br>
+                              <strong>2026/12/18 官方周邊現貨販售中・新角色登場！</strong><br>
                               雙層壓克力飯友、Beastagram 透卡追加新成員，快來把新夥伴帶回家。
                           </p></a>
                       </div>
                       <!-- 公告 2：書籍與 TOP 10 -->
                       <div class="carousel-slide">
                           <a href="https://www.bookwalker.com.tw/search?v=1147&series_display=1" target="_blank" style="text-decoration:none;color:inherit;width:100%;">
-                          <img src="images/news07.webp" alt="本傳第 12 集與北方大陸單行本" class="carousel-img">
+                          <img src="images/news12.webp" alt="本傳第 12 集與北方大陸單行本" class="carousel-img">
                           <p class="event-text" style="text-align: center;">
                               <strong>2026/12/18 本傳第 12 集、北方大陸單行本上市！</strong><br>
-                              榮獲 BOOK☆WALKER 2026 個人作者 TOP 10，另有外傳免費連載中。
+                              榮獲 BOOK☆WALKER 2026 個人作者 TOP 10，並受邀登上冬季國人原創展頁面。<br>
+                              買嵐懶書任意有價商品再贈電子書架封面，另有外傳免費連載中。
                           </p></a>
                       </div>
                       <!-- 公告 3：劇場 -->
@@ -4122,6 +4123,8 @@
         try {
             if (typeof chapterIndex === 'number' && chapterIndex >= 0) {
                 iframe.contentWindow.postMessage({ type: 'SELECT_CHAPTER_INDEX', index: chapterIndex }, '*');
+            } else if (typeof chapterIndex === 'string' && chapterIndex.startsWith('music:')) {
+                iframe.src = 'vn_reader.html?music=' + encodeURIComponent(chapterIndex.slice(6));
             } else if (typeof chapterIndex === 'string' && chapterIndex) {
                 iframe.contentWindow.postMessage({ type: 'SELECT_CHAPTER_TITLE', title: chapterIndex }, '*');
             }
