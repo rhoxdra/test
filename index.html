@@ -12,7 +12,7 @@
 </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <title>《無限元素》</title>
     <meta name="description" content="與賦形者相遇，和獸人夥伴展開日常冒險。沉浸劇場、角色圖鑑、元素週期表、小遊戲與官方周邊。">
     <meta property="og:type" content="website">
@@ -1037,7 +1037,56 @@
         .carousel-prev { left: 8px; }
         .carousel-next { right: 8px; }
 
-    </style>
+    /* 首頁捷徑 */
+body {padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
+.header{margin-bottom:14px}
+.quick-read{margin:0 0 14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.quick-read>*{font:inherit;font-size:.86rem;font-weight:750;color:#fff4df;text-decoration:none;min-height:44px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #e79a6199;border-radius:12px;padding:7px 4px;background:rgba(25,19,18,.89);box-shadow:0 4px 13px #0005;line-height:1.5}
+.quick-read small{font-size:.75rem;font-weight:500;color:#f8d4b7}
+.quick-read .intro-link,.quick-read #resume-link{background:linear-gradient(120deg,#ffbb73,#f48a4c);color:#27160f;border-color:#ffd6ac}
+.quick-read .intro-link small{color:#512508;font-weight:600}
+.quick-read #resume-link{grid-column:1/-1}
+.quick-read [hidden]{display:none}
+.quick-read>*:hover,.quick-read>*:focus-visible{border-color:#ffdf8a;box-shadow:0 0 0 2px #ffcb74}
+#character-gallery,#section-shop{scroll-margin-top:14px}
+.gallery-find{width:100%;padding:10px 14px;font:inherit;font-size:16px;color:#fff2e2;border:1px solid #aa7956;background:#1b1716;border-radius:10px;min-height:44px}
+.gallery-find::placeholder{color:#ccb6a0}
+.filter-result{font-size:13px;color:#ffce9b;margin:7px 0 2px}
+@media(max-height:520px) and (orientation:landscape){
+ body{padding-top:8px}.header{margin-top:4px!important}.main-title-banner{width:43%;max-height:16dvh;object-fit:contain;margin-bottom:5px}.tagline{margin-bottom:8px}
+}
+@media(pointer:coarse){.filter-btn{min-height:34px}.music-sub-btn{min-width:32px;min-height:32px}.carousel-btn{width:40px;height:40px}}
+@media(max-width:360px){.music-controls{gap:0}.music-info-panel{padding:2px 4px!important}}
+/* 角色、怪獸與公告用單一捲動區。隱藏外觀，保留滑動、滾輪、鍵盤。 */
+#char-modal,.schedule-modal-overlay{height:100vh;height:100dvh;padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+#char-modal .char-modal-content,.schedule-modal-overlay .schedule-modal-content{
+ display:block;max-height:94%;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;
+ padding:0 clamp(16px,3.6vw,24px) 20px;scrollbar-width:none;-ms-overflow-style:none
+}
+#char-modal .char-modal-content{max-height:min(92%,860px)}
+#char-modal .char-text,.schedule-modal-content .modal-text{overflow:visible;height:auto;line-height:1.75;font-size:1rem;overflow-wrap:anywhere;margin:12px 0 16px}
+#char-modal .bio-heading{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:6px;background:#1b1615f7;border-bottom:1px solid #b2724855;margin:0 -6px 12px;padding:5px 0 5px 6px}
+#char-title{margin:0}
+#char-modal .bio-heading .close-btn{position:static;width:44px;height:44px;flex:none}
+#char-modal .form-switch-btn{min-height:40px}
+#char-modal .char-modal-content:focus-visible{outline:2px solid #ffb469;outline-offset:2px}
+#char-modal .char-tags-container{margin:10px 0;padding:8px;gap:5px}
+.schedule-modal-overlay .schedule-modal-content{padding-top:24px}
+#char-modal *, .schedule-modal-overlay *, #fortune-modal *{scrollbar-width:none}
+#char-modal *::-webkit-scrollbar,.schedule-modal-overlay *::-webkit-scrollbar,#fortune-modal *::-webkit-scrollbar{width:0;height:0;display:none}
+@media(max-height:550px){
+ #char-modal .char-modal-content,.schedule-modal-overlay .schedule-modal-content{max-height:100%}
+ #char-modal .bio-heading{padding-block:0}#char-modal .char-quote{font-size:.83rem}
+}
+body.vn-open .back-to-top-btn,body.modal-open:not(.ui-hidden) .ui-toggle-btn,body.modal-open .back-to-top-btn{display:none!important}
+.vn-top-floating-btns{top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));gap:6px}
+.vn-modal-overlay {touch-action:auto}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.quick-read #resume-link:not([hidden])+.intro-link{background:#191312e8;color:#ffecd9;border-color:#e79a6199}
+.quick-read #resume-link:not([hidden])+.intro-link small{color:#f8d4b7}
+#char-modal .char-modal-content:focus:not(:focus-visible){outline:none}
+@media(max-height:520px){.quick-read>*{padding-block:5px}}
+</style>
 </head>
 <body>
 
@@ -1079,10 +1128,17 @@
 <div id="main-container" class="container">
     <header class="header">
             <h1 style="margin: 0;">
-                <img src="images/banner.webp" alt="《無限元素》" class="main-title-banner">
+                <img src="images/banner.webp" alt="《無限元素》" class="main-title-banner" fetchpriority="high" width="1700" height="547">
             </h1>
             <div class="tagline">與賦形者相遇，和獸人夥伴展開日常冒險</div>
 
+            <nav class="quick-read" aria-label="作品入口">
+   <button id="resume-link" hidden onclick="openVNModal()">繼續閱讀</button>
+   <button class="intro-link" onclick="openVNModal('無盡軌跡 薄明之戰 壹')">從頭看本傳回顧<small>薄明之戰・壹</small></button>
+   <button onclick="openVNModal('破詛者宣言')">看最新劇情<small>破詛者宣言</small></button>
+   <button onclick="jumpGallery()">角色圖鑑</button>
+   <a href="#section-shop">購書與周邊</a>
+</nav>
             <!-- 🌟 統合區塊：上方世界觀（含點擊對話），下方接 Current Event 輪播 🌟 -->
           <div class="event-card">
               <!-- 上方：世界觀短文與點擊對話互動 -->
@@ -1149,8 +1205,8 @@
                       </div>
                      </div>
                   <!-- 左右手動切換按鈕 -->
-                  <button class="carousel-btn carousel-prev" onclick="moveSlide(-1)">❮</button>
-                  <button class="carousel-btn carousel-next" onclick="moveSlide(1)">❯</button>
+                  <button aria-label="上一則消息" class="carousel-btn carousel-prev" onclick="moveSlide(-1)">❮</button>
+                  <button aria-label="下一則消息" class="carousel-btn carousel-next" onclick="moveSlide(1)">❯</button>
               </div>
           </div>
         </header>
@@ -1236,6 +1292,8 @@
 
                 <!-- 🌟 陣營與能力類型雙重篩選按鈕區塊 🌟 -->
                 <div class="char-filter-container">
+                    <input type="search" class="gallery-find" id="gallery-find" aria-label="搜尋角色" placeholder="搜尋角色、陣營或篇章" oninput="filterCharacters()">
+                    <div class="filter-result" id="filter-result" role="status"></div>
                     <!-- 第一排：陣營篩選 -->
                     <div class="filter-group">
                         <span class="filter-label">所屬陣營：</span>
@@ -1271,61 +1329,61 @@
                 </div>
 
                 <div class="avatar-grid" id="avatar-grid">
-                    <div class="avatar-item" data-key="lanlan" onclick="openCharModal('lanlan')"><img src="images/lanlan.webp" alt="嵐懶"><span class="avatar-label">嵐懶</span></div>
-                    <div class="avatar-item" data-key="kulu" onclick="openCharModal('kulu')"><img src="images/kulu.webp" alt="克爾"><span class="avatar-label">克爾</span></div>
-                    <div class="avatar-item" data-key="arc" onclick="openCharModal('arc')"><img src="images/arc.webp" alt="亞爾克"><span class="avatar-label">亞爾克</span></div>
-                    <div class="avatar-item" data-key="roar" onclick="openCharModal('roar')"><img src="images/roar.webp" alt="洛爾"><span class="avatar-label">洛爾</span></div>
-                    <div class="avatar-item" data-key="kokumei" onclick="openCharModal('kokumei')"><img src="images/kokumei.webp" alt="克明"><span class="avatar-label">克明</span></div>
-                    <div class="avatar-item" data-key="koushou" onclick="openCharModal('koushou')"><img src="images/koushou.webp" alt="高翔"><span class="avatar-label">高翔</span></div>
-                    <div class="avatar-item" data-key="takawa" onclick="openCharModal('takawa')"><img src="images/takawa.webp" alt="高和"><span class="avatar-label">高和</span></div>
-                    <div class="avatar-item" data-key="igarashi" onclick="openCharModal('igarashi')"><img src="images/igarashi.webp" alt="五十嵐"><span class="avatar-label">五十嵐</span></div>
-                    <div class="avatar-item" data-key="area" onclick="openCharModal('area')"><img src="images/area.webp" alt="艾瑞爾"><span class="avatar-label">艾瑞爾</span></div>
-                    <div class="avatar-item" data-key="wakima" onclick="openCharModal('wakima')"><img src="images/wakima.webp" alt="瓦奇瑪"><span class="avatar-label">瓦奇瑪</span></div>
-                    <div class="avatar-item" data-key="volt" onclick="openCharModal('volt')"><img src="images/volt.webp" alt="弗爾特"><span class="avatar-label">弗爾特</span></div>
-                    <div class="avatar-item" data-key="proto" onclick="openCharModal('proto')"><img src="images/proto.webp" alt="普洛特"><span class="avatar-label">普洛特</span></div>
-                    <div class="avatar-item" data-key="zoma" onclick="openCharModal('zoma')"><img src="images/zoma.webp" alt="詛碼"><span class="avatar-label">詛碼</span></div>
-                    <div class="avatar-item" data-key="veil" onclick="openCharModal('veil')"><img src="images/veil.webp" alt="白珥"><span class="avatar-label">白珥</span></div>
-                    <div class="avatar-item" data-key="ultima" onclick="openCharModal('ultima')"><img src="images/ultima.webp" alt="阿爾提瑪"><span class="avatar-label">阿爾提瑪</span></div>
-                    <div class="avatar-item" data-key="jareth" onclick="openCharModal('jareth')"><img src="images/jareth.webp" alt="賈瑞斯"><span class="avatar-label">賈瑞斯</span></div>
-                    <div class="avatar-item" data-key="zarion" onclick="openCharModal('zarion')"><img src="images/zarion.webp" alt="澤里恩"><span class="avatar-label">澤里恩</span></div>
-                    <div class="avatar-item" data-key="kuzure" onclick="openCharModal('kuzure')"><img src="images/kuzure.webp" alt="崩"><span class="avatar-label">崩</span></div>
-                    <div class="avatar-item" data-key="osae" onclick="openCharModal('osae')"><img src="images/osae.webp" alt="制"><span class="avatar-label">制</span></div>
-                    <div class="avatar-item" data-key="kage" onclick="openCharModal('kage')"><img src="images/kage.webp" alt="影"><span class="avatar-label">影</span></div>
-                    <div class="avatar-item" data-key="rub" onclick="openCharModal('rub')"><img src="images/rub.webp" alt="劫"><span class="avatar-label">劫</span></div>
-                    <div class="avatar-item" data-key="electric" onclick="openCharModal('electric')"><img src="images/electric.webp" alt="伊蕾琪"><span class="avatar-label">伊蕾琪</span></div>
-                    <div class="avatar-item" data-key="tia" onclick="openCharModal('tia')"><img src="images/tia.webp" alt="緹婭"><span class="avatar-label">緹婭</span></div>
-                    <div class="avatar-item" data-key="rofena" onclick="openCharModal('rofena')"><img src="images/rofena.webp" alt="羅菲娜"><span class="avatar-label">羅菲娜</span></div>
-                    <div class="avatar-item" data-key="arashiyama" onclick="openCharModal('arashiyama')"><img src="images/arashiyama.webp" alt="嵐山"><span class="avatar-label">嵐山</span></div>
-                    <div class="avatar-item" data-key="fox" onclick="openCharModal('fox')"><img src="images/fox.webp" alt="睿策樺霖"><span class="avatar-label">睿策樺霖</span></div>
-                    <div class="avatar-item" data-key="sugar" onclick="openCharModal('sugar')"><img src="images/sugar.webp" alt="霜糖紗母"><span class="avatar-label">霜糖紗母</span></div>
-                    <div class="avatar-item" data-key="deer" onclick="openCharModal('deer')"><img src="images/deer.webp" alt="繪靈鹿茲"><span class="avatar-label">繪靈鹿茲</span></div>
-                    <div class="avatar-item" data-key="owl" onclick="openCharModal('owl')"><img src="images/owl.webp" alt="夜瞳梟賢"><span class="avatar-label">夜瞳梟賢</span></div>
-                    <div class="avatar-item" data-key="teiner" onclick="openCharModal('teiner')"><img src="images/teiner.webp" alt="翠芽泰納"><span class="avatar-label">翠芽泰納</span></div>
-                    <div class="avatar-item" data-key="doutou" onclick="openCharModal('doutou')"><img src="images/doutou.webp" alt="怒濤銳步"><span class="avatar-label">怒濤銳步</span></div>
-                    <div class="avatar-item" data-key="kaiden" onclick="openCharModal('kaiden')"><img src="images/kaiden.webp" alt="凱登"><span class="avatar-label">凱登</span></div>
-                    <div class="avatar-item" data-key="gousuke" onclick="openCharModal('gousuke')"><img src="images/gousuke.webp" alt="豪助"><span class="avatar-label">豪助</span></div>
-                    <div class="avatar-item" data-key="chitar" onclick="openCharModal('chitar')"><img src="images/chitar.webp" alt="瞬介"><span class="avatar-label">瞬介</span></div>
-                    <div class="avatar-item" data-key="horse" onclick="openCharModal('horse')"><img src="images/horse.webp" alt="颯太"><span class="avatar-label">颯太</span></div>
-                    <div class="avatar-item" data-key="raku" onclick="openCharModal('raku')"><img src="images/raku.webp" alt="埒"><span class="avatar-label">埒</span></div>
-                    <div class="avatar-item" data-key="garoz" onclick="openCharModal('garoz')"><img src="images/garoz.webp" alt="犺"><span class="avatar-label">犺</span></div>
-                    <div class="avatar-item" data-key="sinn" onclick="openCharModal('sinn')"><img src="images/sinn.webp" alt="泊信"><span class="avatar-label">泊信</span></div>
-                    <div class="avatar-item" data-key="gorilla" onclick="openCharModal('gorilla')"><img src="images/gorilla.webp" alt="烈塵巡衛"><span class="avatar-label">烈塵巡衛</span></div>
-                    <div class="avatar-item" data-key="boar" onclick="openCharModal('boar')"><img src="images/boar.webp" alt="鍛魂獷牙"><span class="avatar-label">鍛魂獷牙</span></div>
-                    <div class="avatar-item" data-key="racoon" onclick="openCharModal('racoon')"><img src="images/racoon.webp" alt="影識秘爪"><span class="avatar-label">影識秘爪</span></div>
-                    <div class="avatar-item" data-key="whissel" onclick="openCharModal('whissel')"><img src="images/whissel.webp" alt="旭言"><span class="avatar-label">旭言</span></div>
-                    <div class="avatar-item" data-key="rin" onclick="openCharModal('rin')"><img src="images/rin.webp" alt="嶙安"><span class="avatar-label">嶙安</span></div>
-                    <div class="avatar-item" data-key="cat" onclick="openCharModal('cat')"><img src="images/cat.webp" alt="瑟莉雅"><span class="avatar-label">瑟莉雅</span></div>
-                    <div class="avatar-item" data-key="reva" onclick="openCharModal('reva')"><img src="images/reva.webp" alt="雷瓦維那"><span class="avatar-label">雷瓦維那</span></div>
-                    <div class="avatar-item" data-key="leon" onclick="openCharModal('leon')"><img src="images/leon.webp" alt="萊昂維那"><span class="avatar-label">萊昂維那</span></div>
-                    <div class="avatar-item" data-key="tormunn" onclick="openCharModal('tormunn')"><img src="images/tormunn.webp" alt="拓穆恩"><span class="avatar-label">拓穆恩</span></div>
-                    <div class="avatar-item" data-key="grossa" onclick="openCharModal('grossa')"><img src="images/grossa.webp" alt="格洛薩"><span class="avatar-label">格洛薩</span></div>
-                    <div class="avatar-item" data-key="igrahhan" onclick="openCharModal('igrahhan')"><img src="images/igrahhan.webp" alt="伊格拉罕"><span class="avatar-label">伊格拉罕</span></div>
-                    <div class="avatar-item" data-key="touphrin" onclick="openCharModal('touphrin')"><img src="images/touphrin.webp" alt="塔芙琳"><span class="avatar-label">塔芙琳</span></div>
-                    <div class="avatar-item" data-key="zaka" onclick="openCharModal('zaka')"><img src="images/zaka.webp" alt="扎卡"><span class="avatar-label">扎卡</span></div>
-                    <div class="avatar-item" data-key="hug" onclick="openCharModal('hug')"><img src="images/hug.webp" alt="哈格"><span class="avatar-label">哈格</span></div>
-                    <div class="avatar-item" data-key="ermuqi" onclick="openCharModal('ermuqi')"><img src="images/ermuqi.webp" alt="厄木齊"><span class="avatar-label">厄木齊</span></div>
-                    <div class="avatar-item" data-key="eagle" onclick="openCharModal('eagle')"><img src="images/eagle.webp" alt="曜空翔羽"><span class="avatar-label">曜空翔羽</span></div>
-                    <div class="avatar-item" data-key="wesaid" onclick="openCharModal('wesaid')"><img src="images/wesaid.webp" alt="維賽德"><span class="avatar-label">維賽德</span></div>
+                    <div class="avatar-item" data-key="lanlan" onclick="openCharModal('lanlan')"><img decoding="async" data-src="images/lanlan.webp" alt="嵐懶"><span class="avatar-label">嵐懶</span></div>
+                    <div class="avatar-item" data-key="kulu" onclick="openCharModal('kulu')"><img decoding="async" data-src="images/kulu.webp" alt="克爾"><span class="avatar-label">克爾</span></div>
+                    <div class="avatar-item" data-key="arc" onclick="openCharModal('arc')"><img decoding="async" data-src="images/arc.webp" alt="亞爾克"><span class="avatar-label">亞爾克</span></div>
+                    <div class="avatar-item" data-key="roar" onclick="openCharModal('roar')"><img decoding="async" data-src="images/roar.webp" alt="洛爾"><span class="avatar-label">洛爾</span></div>
+                    <div class="avatar-item" data-key="kokumei" onclick="openCharModal('kokumei')"><img decoding="async" data-src="images/kokumei.webp" alt="克明"><span class="avatar-label">克明</span></div>
+                    <div class="avatar-item" data-key="koushou" onclick="openCharModal('koushou')"><img decoding="async" data-src="images/koushou.webp" alt="高翔"><span class="avatar-label">高翔</span></div>
+                    <div class="avatar-item" data-key="takawa" onclick="openCharModal('takawa')"><img decoding="async" data-src="images/takawa.webp" alt="高和"><span class="avatar-label">高和</span></div>
+                    <div class="avatar-item" data-key="igarashi" onclick="openCharModal('igarashi')"><img decoding="async" data-src="images/igarashi.webp" alt="五十嵐"><span class="avatar-label">五十嵐</span></div>
+                    <div class="avatar-item" data-key="area" onclick="openCharModal('area')"><img decoding="async" data-src="images/area.webp" alt="艾瑞爾"><span class="avatar-label">艾瑞爾</span></div>
+                    <div class="avatar-item" data-key="wakima" onclick="openCharModal('wakima')"><img decoding="async" data-src="images/wakima.webp" alt="瓦奇瑪"><span class="avatar-label">瓦奇瑪</span></div>
+                    <div class="avatar-item" data-key="volt" onclick="openCharModal('volt')"><img decoding="async" data-src="images/volt.webp" alt="弗爾特"><span class="avatar-label">弗爾特</span></div>
+                    <div class="avatar-item" data-key="proto" onclick="openCharModal('proto')"><img decoding="async" data-src="images/proto.webp" alt="普洛特"><span class="avatar-label">普洛特</span></div>
+                    <div class="avatar-item" data-key="zoma" onclick="openCharModal('zoma')"><img decoding="async" data-src="images/zoma.webp" alt="詛碼"><span class="avatar-label">詛碼</span></div>
+                    <div class="avatar-item" data-key="veil" onclick="openCharModal('veil')"><img decoding="async" data-src="images/veil.webp" alt="白珥"><span class="avatar-label">白珥</span></div>
+                    <div class="avatar-item" data-key="ultima" onclick="openCharModal('ultima')"><img decoding="async" data-src="images/ultima.webp" alt="阿爾提瑪"><span class="avatar-label">阿爾提瑪</span></div>
+                    <div class="avatar-item" data-key="jareth" onclick="openCharModal('jareth')"><img decoding="async" data-src="images/jareth.webp" alt="賈瑞斯"><span class="avatar-label">賈瑞斯</span></div>
+                    <div class="avatar-item" data-key="zarion" onclick="openCharModal('zarion')"><img decoding="async" data-src="images/zarion.webp" alt="澤里恩"><span class="avatar-label">澤里恩</span></div>
+                    <div class="avatar-item" data-key="kuzure" onclick="openCharModal('kuzure')"><img decoding="async" data-src="images/kuzure.webp" alt="崩"><span class="avatar-label">崩</span></div>
+                    <div class="avatar-item" data-key="osae" onclick="openCharModal('osae')"><img decoding="async" data-src="images/osae.webp" alt="制"><span class="avatar-label">制</span></div>
+                    <div class="avatar-item" data-key="kage" onclick="openCharModal('kage')"><img decoding="async" data-src="images/kage.webp" alt="影"><span class="avatar-label">影</span></div>
+                    <div class="avatar-item" data-key="rub" onclick="openCharModal('rub')"><img decoding="async" data-src="images/rub.webp" alt="劫"><span class="avatar-label">劫</span></div>
+                    <div class="avatar-item" data-key="electric" onclick="openCharModal('electric')"><img decoding="async" data-src="images/electric.webp" alt="伊蕾琪"><span class="avatar-label">伊蕾琪</span></div>
+                    <div class="avatar-item" data-key="tia" onclick="openCharModal('tia')"><img decoding="async" data-src="images/tia.webp" alt="緹婭"><span class="avatar-label">緹婭</span></div>
+                    <div class="avatar-item" data-key="rofena" onclick="openCharModal('rofena')"><img decoding="async" data-src="images/rofena.webp" alt="羅菲娜"><span class="avatar-label">羅菲娜</span></div>
+                    <div class="avatar-item" data-key="arashiyama" onclick="openCharModal('arashiyama')"><img decoding="async" data-src="images/arashiyama.webp" alt="嵐山"><span class="avatar-label">嵐山</span></div>
+                    <div class="avatar-item" data-key="fox" onclick="openCharModal('fox')"><img decoding="async" data-src="images/fox.webp" alt="睿策樺霖"><span class="avatar-label">睿策樺霖</span></div>
+                    <div class="avatar-item" data-key="sugar" onclick="openCharModal('sugar')"><img decoding="async" data-src="images/sugar.webp" alt="霜糖紗母"><span class="avatar-label">霜糖紗母</span></div>
+                    <div class="avatar-item" data-key="deer" onclick="openCharModal('deer')"><img decoding="async" data-src="images/deer.webp" alt="繪靈鹿茲"><span class="avatar-label">繪靈鹿茲</span></div>
+                    <div class="avatar-item" data-key="owl" onclick="openCharModal('owl')"><img decoding="async" data-src="images/owl.webp" alt="夜瞳梟賢"><span class="avatar-label">夜瞳梟賢</span></div>
+                    <div class="avatar-item" data-key="teiner" onclick="openCharModal('teiner')"><img decoding="async" data-src="images/teiner.webp" alt="翠芽泰納"><span class="avatar-label">翠芽泰納</span></div>
+                    <div class="avatar-item" data-key="doutou" onclick="openCharModal('doutou')"><img decoding="async" data-src="images/doutou.webp" alt="怒濤銳步"><span class="avatar-label">怒濤銳步</span></div>
+                    <div class="avatar-item" data-key="kaiden" onclick="openCharModal('kaiden')"><img decoding="async" data-src="images/kaiden.webp" alt="凱登"><span class="avatar-label">凱登</span></div>
+                    <div class="avatar-item" data-key="gousuke" onclick="openCharModal('gousuke')"><img decoding="async" data-src="images/gousuke.webp" alt="豪助"><span class="avatar-label">豪助</span></div>
+                    <div class="avatar-item" data-key="chitar" onclick="openCharModal('chitar')"><img decoding="async" data-src="images/chitar.webp" alt="瞬介"><span class="avatar-label">瞬介</span></div>
+                    <div class="avatar-item" data-key="horse" onclick="openCharModal('horse')"><img decoding="async" data-src="images/horse.webp" alt="颯太"><span class="avatar-label">颯太</span></div>
+                    <div class="avatar-item" data-key="raku" onclick="openCharModal('raku')"><img decoding="async" data-src="images/raku.webp" alt="埒"><span class="avatar-label">埒</span></div>
+                    <div class="avatar-item" data-key="garoz" onclick="openCharModal('garoz')"><img decoding="async" data-src="images/garoz.webp" alt="犺"><span class="avatar-label">犺</span></div>
+                    <div class="avatar-item" data-key="sinn" onclick="openCharModal('sinn')"><img decoding="async" data-src="images/sinn.webp" alt="泊信"><span class="avatar-label">泊信</span></div>
+                    <div class="avatar-item" data-key="gorilla" onclick="openCharModal('gorilla')"><img decoding="async" data-src="images/gorilla.webp" alt="烈塵巡衛"><span class="avatar-label">烈塵巡衛</span></div>
+                    <div class="avatar-item" data-key="boar" onclick="openCharModal('boar')"><img decoding="async" data-src="images/boar.webp" alt="鍛魂獷牙"><span class="avatar-label">鍛魂獷牙</span></div>
+                    <div class="avatar-item" data-key="racoon" onclick="openCharModal('racoon')"><img decoding="async" data-src="images/racoon.webp" alt="影識秘爪"><span class="avatar-label">影識秘爪</span></div>
+                    <div class="avatar-item" data-key="whissel" onclick="openCharModal('whissel')"><img decoding="async" data-src="images/whissel.webp" alt="旭言"><span class="avatar-label">旭言</span></div>
+                    <div class="avatar-item" data-key="rin" onclick="openCharModal('rin')"><img decoding="async" data-src="images/rin.webp" alt="嶙安"><span class="avatar-label">嶙安</span></div>
+                    <div class="avatar-item" data-key="cat" onclick="openCharModal('cat')"><img decoding="async" data-src="images/cat.webp" alt="瑟莉雅"><span class="avatar-label">瑟莉雅</span></div>
+                    <div class="avatar-item" data-key="reva" onclick="openCharModal('reva')"><img decoding="async" data-src="images/reva.webp" alt="雷瓦維那"><span class="avatar-label">雷瓦維那</span></div>
+                    <div class="avatar-item" data-key="leon" onclick="openCharModal('leon')"><img decoding="async" data-src="images/leon.webp" alt="萊昂維那"><span class="avatar-label">萊昂維那</span></div>
+                    <div class="avatar-item" data-key="tormunn" onclick="openCharModal('tormunn')"><img decoding="async" data-src="images/tormunn.webp" alt="拓穆恩"><span class="avatar-label">拓穆恩</span></div>
+                    <div class="avatar-item" data-key="grossa" onclick="openCharModal('grossa')"><img decoding="async" data-src="images/grossa.webp" alt="格洛薩"><span class="avatar-label">格洛薩</span></div>
+                    <div class="avatar-item" data-key="igrahhan" onclick="openCharModal('igrahhan')"><img decoding="async" data-src="images/igrahhan.webp" alt="伊格拉罕"><span class="avatar-label">伊格拉罕</span></div>
+                    <div class="avatar-item" data-key="touphrin" onclick="openCharModal('touphrin')"><img decoding="async" data-src="images/touphrin.webp" alt="塔芙琳"><span class="avatar-label">塔芙琳</span></div>
+                    <div class="avatar-item" data-key="zaka" onclick="openCharModal('zaka')"><img decoding="async" data-src="images/zaka.webp" alt="扎卡"><span class="avatar-label">扎卡</span></div>
+                    <div class="avatar-item" data-key="hug" onclick="openCharModal('hug')"><img decoding="async" data-src="images/hug.webp" alt="哈格"><span class="avatar-label">哈格</span></div>
+                    <div class="avatar-item" data-key="ermuqi" onclick="openCharModal('ermuqi')"><img decoding="async" data-src="images/ermuqi.webp" alt="厄木齊"><span class="avatar-label">厄木齊</span></div>
+                    <div class="avatar-item" data-key="eagle" onclick="openCharModal('eagle')"><img decoding="async" data-src="images/eagle.webp" alt="曜空翔羽"><span class="avatar-label">曜空翔羽</span></div>
+                    <div class="avatar-item" data-key="wesaid" onclick="openCharModal('wesaid')"><img decoding="async" data-src="images/wesaid.webp" alt="維賽德"><span class="avatar-label">維賽德</span></div>
                     </div>
             </details>
 
@@ -1364,22 +1422,22 @@
                 </div>
 
                 <div class="avatar-grid" id="monster-grid">
-                    <div class="avatar-item" data-key="firedragon" onclick="openMonsterModal('firedragon')"><img src="images/firedragon.webp" alt="熔岩龍"><span class="avatar-label">熔岩龍</span></div>
-                    <div class="avatar-item" data-key="icewolf" onclick="openMonsterModal('icewolf')"><img src="images/icewolf.webp" alt="以亞哈"><span class="avatar-label">以亞哈</span></div>
-                    <div class="avatar-item" data-key="mastiff" onclick="openMonsterModal('mastiff')"><img src="images/mastiff.webp" alt="迅焰獒"><span class="avatar-label">迅焰獒</span></div>
-                    <div class="avatar-item" data-key="biolizard" onclick="openMonsterModal('biolizard')"><img src="images/biolizard.webp" alt="幽玄蜥"><span class="avatar-label">幽玄蜥</span></div>
-                    <div class="avatar-item" data-key="scarlettiger" onclick="openMonsterModal('scarlettiger')"><img src="images/scarlettiger.webp" alt="紅焰"><span class="avatar-label">紅焰</span></div>
-                    <div class="avatar-item" data-key="toxicmoth" onclick="openMonsterModal('toxicmoth')"><img src="images/toxicmoth.webp" alt="窟磷瘠羅"><span class="avatar-label">窟磷瘠羅</span></div>
-                    <div class="avatar-item" data-key="worse" onclick="openMonsterModal('worse')"><img src="images/worse.webp" alt="沃斯"><span class="avatar-label">沃斯</span></div>
-                    <div class="avatar-item" data-key="thornbeast" onclick="openMonsterModal('thornbeast')"><img src="images/thornbeast.webp" alt="刺棘獸"><span class="avatar-label">刺棘獸</span></div>
-                    <div class="avatar-item" data-key="sentinel" onclick="openMonsterModal('sentinel')"><img src="images/sentinel.webp" alt="哨衛"><span class="avatar-label">哨衛</span></div>
-                    <div class="avatar-item" data-key="wasorm" onclick="openMonsterModal('wasorm')"><img src="images/wasorm.webp" alt="瓦索姆"><span class="avatar-label">瓦索姆</span></div>
-                    <div class="avatar-item" data-key="zepher" onclick="openMonsterModal('zepher')"><img src="images/zepher.webp" alt="瑟弗爾"><span class="avatar-label">瑟弗爾</span></div>
-                    <div class="avatar-item" data-key="lodestone" onclick="openMonsterModal('lodestone')"><img src="images/lodestone.webp" alt="羅德斯通"><span class="avatar-label">羅德斯通</span></div>
-                    <div class="avatar-item" data-key="lagnor" onclick="openMonsterModal('lagnor')"><img src="images/lagnor.webp" alt="拉格諾"><span class="avatar-label">拉格諾</span></div>
-                    <div class="avatar-item" data-key="dirtywolfy" onclick="openMonsterModal('dirtywolfy')"><img src="images/dirtywolfy.webp" alt="汙濁狼-人型"><span class="avatar-label">汙濁狼-人型</span></div>
-                    <div class="avatar-item" data-key="dirtywolf" onclick="openMonsterModal('dirtywolf')"><img src="images/dirtywolf.webp" alt="汙濁狼-獸型"><span class="avatar-label">汙濁狼-獸型</span></div>
-                    <div class="avatar-item" data-key="elezero" onclick="openMonsterModal('elezero')"><img src="images/elezero.webp" alt="紫電零式"><span class="avatar-label">紫電零式</span></div>
+                    <div class="avatar-item" data-key="firedragon" onclick="openMonsterModal('firedragon')"><img decoding="async" data-src="images/firedragon.webp" alt="熔岩龍"><span class="avatar-label">熔岩龍</span></div>
+                    <div class="avatar-item" data-key="icewolf" onclick="openMonsterModal('icewolf')"><img decoding="async" data-src="images/icewolf.webp" alt="以亞哈"><span class="avatar-label">以亞哈</span></div>
+                    <div class="avatar-item" data-key="mastiff" onclick="openMonsterModal('mastiff')"><img decoding="async" data-src="images/mastiff.webp" alt="迅焰獒"><span class="avatar-label">迅焰獒</span></div>
+                    <div class="avatar-item" data-key="biolizard" onclick="openMonsterModal('biolizard')"><img decoding="async" data-src="images/biolizard.webp" alt="幽玄蜥"><span class="avatar-label">幽玄蜥</span></div>
+                    <div class="avatar-item" data-key="scarlettiger" onclick="openMonsterModal('scarlettiger')"><img decoding="async" data-src="images/scarlettiger.webp" alt="紅焰"><span class="avatar-label">紅焰</span></div>
+                    <div class="avatar-item" data-key="toxicmoth" onclick="openMonsterModal('toxicmoth')"><img decoding="async" data-src="images/toxicmoth.webp" alt="窟磷瘠羅"><span class="avatar-label">窟磷瘠羅</span></div>
+                    <div class="avatar-item" data-key="worse" onclick="openMonsterModal('worse')"><img decoding="async" data-src="images/worse.webp" alt="沃斯"><span class="avatar-label">沃斯</span></div>
+                    <div class="avatar-item" data-key="thornbeast" onclick="openMonsterModal('thornbeast')"><img decoding="async" data-src="images/thornbeast.webp" alt="刺棘獸"><span class="avatar-label">刺棘獸</span></div>
+                    <div class="avatar-item" data-key="sentinel" onclick="openMonsterModal('sentinel')"><img decoding="async" data-src="images/sentinel.webp" alt="哨衛"><span class="avatar-label">哨衛</span></div>
+                    <div class="avatar-item" data-key="wasorm" onclick="openMonsterModal('wasorm')"><img decoding="async" data-src="images/wasorm.webp" alt="瓦索姆"><span class="avatar-label">瓦索姆</span></div>
+                    <div class="avatar-item" data-key="zepher" onclick="openMonsterModal('zepher')"><img decoding="async" data-src="images/zepher.webp" alt="瑟弗爾"><span class="avatar-label">瑟弗爾</span></div>
+                    <div class="avatar-item" data-key="lodestone" onclick="openMonsterModal('lodestone')"><img decoding="async" data-src="images/lodestone.webp" alt="羅德斯通"><span class="avatar-label">羅德斯通</span></div>
+                    <div class="avatar-item" data-key="lagnor" onclick="openMonsterModal('lagnor')"><img decoding="async" data-src="images/lagnor.webp" alt="拉格諾"><span class="avatar-label">拉格諾</span></div>
+                    <div class="avatar-item" data-key="dirtywolfy" onclick="openMonsterModal('dirtywolfy')"><img decoding="async" data-src="images/dirtywolfy.webp" alt="汙濁狼-人型"><span class="avatar-label">汙濁狼-人型</span></div>
+                    <div class="avatar-item" data-key="dirtywolf" onclick="openMonsterModal('dirtywolf')"><img decoding="async" data-src="images/dirtywolf.webp" alt="汙濁狼-獸型"><span class="avatar-label">汙濁狼-獸型</span></div>
+                    <div class="avatar-item" data-key="elezero" onclick="openMonsterModal('elezero')"><img decoding="async" data-src="images/elezero.webp" alt="紫電零式"><span class="avatar-label">紫電零式</span></div>
                 </div>
             </details>
         </div>
@@ -1399,7 +1457,7 @@
                 <div style="padding: 12px; display: flex; flex-direction: column; gap: 8px; background: rgba(15, 23, 42, 0.6); border-top: 1px solid rgba(255, 255, 255, 0.08);">
                     <!-- 1. 置頂：無限元素 Chain Burst 小遊戲 -->
                     <a href="https://rhoxdra.github.io/Eletsum/" class="link-card highlight" style="border-left: 2px solid #e07b46;">
-                        <img src="images/arc.webp" alt="亞爾克" class="avatar" style="width: 50px; height: 50px; border-color: #e07b46;">
+                        <img decoding="async" data-src="images/arc.webp" alt="亞爾克" class="avatar" style="width: 50px; height: 50px; border-color: #e07b46;">
                         <div class="link-info">
                             <div class="link-title" style="color: #e07b46; font-weight: 800;">無限元素 Chain Burst </div>
                             <div class="link-desc">幫助亞爾克與夥伴展開連鎖消除挑戰！</div>
@@ -1409,7 +1467,7 @@
 
                     <!-- 2. 每日元素共鳴籤 -->
                     <div class="link-card" onclick="drawDailyFortune()" style="cursor: pointer;">
-                        <img src="images/kaiden.webp" alt="凱登" class="avatar" style="width: 50px; height: 50px;">
+                        <img decoding="async" data-src="images/kaiden.webp" alt="凱登" class="avatar" style="width: 50px; height: 50px;">
                         <div class="link-info">
                             <div class="link-title">每日元素共鳴籤</div>
                             <div class="link-desc">抽取今日幸運夥伴與元素開運指引！</div>
@@ -1419,7 +1477,7 @@
 
                     <!-- 3. 與你契合的夥伴心理測驗 -->
                     <a href="https://rhoxdra.github.io/endless-element-quiz/" target="_blank" class="link-card">
-                        <img src="images/jareth.webp" alt="賈瑞斯" class="avatar" style="width: 50px; height: 50px;">
+                        <img decoding="async" data-src="images/jareth.webp" alt="賈瑞斯" class="avatar" style="width: 50px; height: 50px;">
                         <div class="link-info">
                             <div class="link-title">與你契合的夥伴心理測驗</div>
                             <div class="link-desc">測測看你在這個世界裡最適合與誰同行？</div>
@@ -1445,7 +1503,7 @@
                 <div style="padding: 12px; display: flex; flex-direction: column; gap: 8px; background: rgba(15, 23, 42, 0.6); border-top: 1px solid rgba(255, 255, 255, 0.08);">
                     <!-- Facebook 官方粉專 -->
                     <a href="https://www.facebook.com/profile.php?id=61572883663242" target="_blank" class="link-card">
-                        <img src="images/garoz.webp" alt="犺" class="avatar" style="width: 50px; height: 50px;">
+                        <img decoding="async" data-src="images/garoz.webp" alt="犺" class="avatar" style="width: 50px; height: 50px;">
                         <div class="link-info">
                             <div class="link-title">Facebook 官方粉絲專頁</div>
                             <div class="link-desc">第一時間獲取最新連載與公告</div>
@@ -1454,7 +1512,7 @@
                     </a>
                     <!-- Patreon 專區 -->
                     <a href="http://patreon.com/rhoxine" target="_blank" class="link-card">
-                        <img src="images/ura.webp" alt="克爾" class="avatar" style="width: 50px; height: 50px;">
+                        <img decoding="async" data-src="images/ura.webp" alt="克爾" class="avatar" style="width: 50px; height: 50px;">
                         <div class="link-info">
                             <div class="link-title">Patreon 專區</div>
                             <div class="link-desc">收錄相關插圖作品集，以及角色們不曾公開的一面</div>
@@ -1463,7 +1521,7 @@
                     </a>
                     <!-- YouTube 官方頻道 -->
                     <a href="https://www.youtube.com/@rhoxdra" target="_blank" class="link-card">
-                        <img src="images/rin.webp" alt="嶙安" class="avatar" style="width: 50px; height: 50px;">
+                        <img decoding="async" data-src="images/rin.webp" alt="嶙安" class="avatar" style="width: 50px; height: 50px;">
                         <div class="link-info">
                             <div class="link-title">YouTube 官方頻道</div>
                             <div class="link-desc">收錄荒野焰嵐音樂曲目、宣傳短影音與創作記錄</div>
@@ -1472,7 +1530,7 @@
                     </a>
                     <!-- 新增 pixiv -->
                     <a href="https://www.pixiv.net/users/589411" target="_blank" class="link-card">
-                        <img src="images/hug.webp" alt="哈格" class="avatar" style="width: 50px; height: 50px;">
+                        <img decoding="async" data-src="images/hug.webp" alt="哈格" class="avatar" style="width: 50px; height: 50px;">
                         <div class="link-info">
                             <div class="link-title">pixiv</div>
                         </div>
@@ -1480,7 +1538,7 @@
                     </a>
                     <!-- 新增 X (Twitter) -->
                     <a href="https://x.com/RhoxdraWu" target="_blank" class="link-card">
-                        <img src="images/eagle.webp" alt="曜空翔羽" class="avatar" style="width: 50px; height: 50px;">
+                        <img decoding="async" data-src="images/eagle.webp" alt="曜空翔羽" class="avatar" style="width: 50px; height: 50px;">
                         <div class="link-info">
                             <div class="link-title">X（原 Twitter）</div>
                         </div>
@@ -1504,43 +1562,43 @@
                 </summary>
                 <div style="padding: 12px; display: flex; flex-direction: column; gap: 8px; background: rgba(15, 23, 42, 0.6); border-top: 1px solid rgba(255, 255, 255, 0.08);">
                     <a href="https://www.penana.com/user/380530/%E5%B5%90%E6%87%B6/portfolio" target="_blank" class="link-card">
-                        <img src="images/kage.webp" alt="影" class="avatar" style="width: 50px; height: 50px;">
+                        <img decoding="async" data-src="images/kage.webp" alt="影" class="avatar" style="width: 50px; height: 50px;">
                         <div class="link-info"><div class="link-title">Penana</div></div><div class="arrow">➔</div>
                     </a>
                     <a href="https://home.gamer.com.tw/profile/index_creation.php?owner=squallroger" target="_blank" class="link-card">
-                        <img src="images/gorilla.webp" alt="格洛薩" class="avatar" style="width: 50px; height: 50px;">
+                        <img decoding="async" data-src="images/gorilla.webp" alt="格洛薩" class="avatar" style="width: 50px; height: 50px;">
                         <div class="link-info"><div class="link-title">巴哈姆特</div></div><div class="arrow">➔</div>
                     </a>    
                     <a href="https://www.kadokado.com.tw/user/317293" target="_blank" class="link-card">
-                        <img src="images/igrahhan.webp" alt="伊格拉罕" class="avatar" style="width: 50px; height: 50px;">
+                        <img decoding="async" data-src="images/igrahhan.webp" alt="伊格拉罕" class="avatar" style="width: 50px; height: 50px;">
                         <div class="link-info"><div class="link-title">KadoKado</div></div><div class="arrow">➔</div>
                     </a>
                     <a href="https://cxc.today/zh/@endlesselement/" target="_blank" class="link-card">
-                        <img src="images/fox.webp" alt="睿策樺霖" class="avatar" style="width: 50px; height: 50px;">
+                        <img decoding="async" data-src="images/fox.webp" alt="睿策樺霖" class="avatar" style="width: 50px; height: 50px;">
                         <div class="link-info"><div class="link-title">CxC 創利市集</div></div><div class="arrow">➔</div>
                     </a>
                     <a href="https://readmoo.com/publisher/8667" target="_blank" class="link-card">
-                        <img src="images/deer.webp" alt="鹿茲" class="avatar" style="width: 50px; height: 50px;">
+                        <img decoding="async" data-src="images/deer.webp" alt="鹿茲" class="avatar" style="width: 50px; height: 50px;">
                         <div class="link-info"><div class="link-title">Readmoo 讀墨</div></div><div class="arrow">➔</div>
                     </a>
                     <a href="https://www.books.com.tw/web/sys_puballb/books/?pubid=bookwalker137" target="_blank" class="link-card">
-                        <img src="images/igarashi.webp" alt="五十嵐" class="avatar" style="width: 50px; height: 50px;">
+                        <img decoding="async" data-src="images/igarashi.webp" alt="五十嵐" class="avatar" style="width: 50px; height: 50px;">
                         <div class="link-info"><div class="link-title">博客來</div></div><div class="arrow">➔</div>
                     </a>            
                     <a href="https://ebook.hyread.com.tw/searchList.jsp?search_field=FullText&search_input=%E7%84%A1%E9%99%90%E5%85%83%E7%B4%A0&search_field=PU&search_input=%E5%B5%90%E6%87%B6%E6%9B%B8" target="_blank" class="link-card">
-                        <img src="images/wakima.webp" alt="瓦奇瑪" class="avatar" style="width: 50px; height: 50px;">
+                        <img decoding="async" data-src="images/wakima.webp" alt="瓦奇瑪" class="avatar" style="width: 50px; height: 50px;">
                         <div class="link-info"><div class="link-title">HyRead 電子書</div></div><div class="arrow">➔</div>
                     </a>            
                     <a href="https://play.google.com/store/search?q=%E7%84%A1%E9%99%90%E5%85%83%E7%B4%A0&c=books&hl=zh-TW" target="_blank" class="link-card">
-                        <img src="images/osae.webp" alt="制" class="avatar" style="width: 50px; height: 50px;">
+                        <img decoding="async" data-src="images/osae.webp" alt="制" class="avatar" style="width: 50px; height: 50px;">
                         <div class="link-info"><div class="link-title">Google Play 圖書</div></div><div class="arrow">➔</div>
                     </a>            
                     <a href="https://tw.myrenta.com/search2?keyword=%E7%84%A1%E9%99%90%E5%85%83%E7%B4%A0&field=name" target="_blank" class="link-card">
-                        <img src="images/chitar.webp" alt="瞬介" class="avatar" style="width: 50px; height: 50px;">
+                        <img decoding="async" data-src="images/chitar.webp" alt="瞬介" class="avatar" style="width: 50px; height: 50px;">
                         <div class="link-info"><div class="link-title">Renta! 亂搭</div></div><div class="arrow">➔</div>
                     </a>            
                     <a href="https://www.kobo.com/tw/zh/series/1GoXVrlB21SC9am6qDfZ9Q" target="_blank" class="link-card">
-                        <img src="images/gousuke.webp" alt="豪助" class="avatar" style="width: 50px; height: 50px;">
+                        <img decoding="async" data-src="images/gousuke.webp" alt="豪助" class="avatar" style="width: 50px; height: 50px;">
                         <div class="link-info"><div class="link-title">Rakuten Kobo</div></div><div class="arrow">➔</div>
                     </a>
                 </div>
@@ -1561,7 +1619,7 @@
                 <div style="padding: 12px; display: flex; flex-direction: column; gap: 8px; background: rgba(15, 23, 42, 0.6); border-top: 1px solid rgba(255, 255, 255, 0.08);">
                     <!-- Facebook -->
                     <a href="https://www.facebook.com/profile.php?id=100000318845586" target="_blank" class="link-card">
-                        <img src="images/ermuqi.webp" alt="厄木齊" class="avatar" style="width: 50px; height: 50px;">
+                        <img decoding="async" data-src="images/ermuqi.webp" alt="厄木齊" class="avatar" style="width: 50px; height: 50px;">
                         <div class="link-info">
                             <div class="link-title">懶懶｜嵐懶書 Facebook</div>
                             <div class="link-desc">創作心得與日常動態</div>
@@ -1570,7 +1628,7 @@
                     </a>
                     <!-- Instagram -->
                     <a href="https://www.instagram.com/rhoxine/" target="_blank" class="link-card">
-                        <img src="images/raku.webp" alt="埒" class="avatar" style="width: 50px; height: 50px;">
+                        <img decoding="async" data-src="images/raku.webp" alt="埒" class="avatar" style="width: 50px; height: 50px;">
                         <div class="link-info">
                             <div class="link-title">Instagram（@rhoxine）</div>
                             <div class="link-desc">作品與生活隨拍</div>
@@ -1579,7 +1637,7 @@
                     </a>
                     <!-- Threads -->
                     <a href="https://www.threads.com/@rhoxine" target="_blank" class="link-card">
-                        <img src="images/wesaid.webp" alt="維賽德" class="avatar" style="width: 50px; height: 50px;">
+                        <img decoding="async" data-src="images/wesaid.webp" alt="維賽德" class="avatar" style="width: 50px; height: 50px;">
                         <div class="link-info">
                             <div class="link-title">Threads（@rhoxine）</div>
                             <div class="link-desc">碎念與日常分享</div>
@@ -1608,7 +1666,7 @@
 <strong>【 十二月 】</strong>
 12/04　荒野焰嵐 2-9
 12/11　無盡軌跡 - 薄明之戰 2
-12/18　主題進展 - ？？？？
+12/18　主題進展 - 破詛者宣言
 ✦《無盡探途》北方大陸篇單行本 正式上市
 ✦《無限元素》本傳第12集 正式上市
 12/25　無盡探途 25
@@ -1664,15 +1722,15 @@
     </div>
     
     <div id="vn-container" class="vn-iframe-container">
-        <iframe id="vn-iframe" src="about:blank"></iframe>
+        <iframe id="vn-iframe" title="無限元素沉浸劇場" src="about:blank"></iframe>
     </div>
 </div>
 
     <!-- 🌟 3. 角色詳情彈出面板（含 4 組屬性標籤） 🌟 -->
-    <div id="char-modal" class="char-modal-overlay" style="display: none;">
-        <div class="char-modal-content">
-            <button class="close-btn" onclick="closeCharModal()">✕</button>
-            <h2 id="char-title" class="char-title">角色名稱</h2>
+    <div id="char-modal" role="dialog" aria-modal="true" aria-labelledby="char-title" class="char-modal-overlay" style="display: none;">
+        <div class="char-modal-content" tabindex="0" role="region" aria-labelledby="char-title">
+            <div class="bio-heading"><h2 id="char-title" class="char-title">角色名稱</h2>
+            <button class="close-btn" aria-label="關閉介紹" onclick="closeCharModal()">✕</button></div>
             
             <!-- 🌟 新增：角色名言顯示區 🌟 -->
             <div id="char-quote" class="char-quote"></div>
@@ -2892,6 +2950,7 @@
         }
 
         // 🌟 角色詳情彈窗（使用 requestAnimationFrame 強制在渲染後歸零滾動條） 🌟
+        let bioOpener=null;
         function openCharModal(charKey) {
             currentModalCharKey = charKey;
             isBeastFormActive = false;
@@ -2956,6 +3015,8 @@
             document.body.classList.add('modal-open');
             const modalOverlay = document.getElementById('char-modal');
             modalOverlay.style.display = 'flex';
+            bioOpener = document.activeElement;
+            modalOverlay.querySelector('.char-modal-content').focus({preventScroll:true});
 
             /* 🌟 核心修正：等瀏覽器渲染顯示後，強制在下一個畫面幀將所有可能捲動的容器通通歸零 🌟 */
             requestAnimationFrame(() => {
@@ -2994,6 +3055,7 @@
         function closeCharModal() {
             document.body.classList.remove('modal-open'); // 解除後方捲動鎖定
             document.getElementById('char-modal').style.display = 'none';
+            if(bioOpener && bioOpener.isConnected) bioOpener.focus({preventScroll:true});bioOpener=null;
             try { history.replaceState(null, '', location.pathname); } catch (e) {}
         }
         // 🌟 怪獸詳情彈窗（顯示登場篇章與類型標籤） 🌟
@@ -3039,6 +3101,8 @@
             document.body.classList.add('modal-open');
             const modalOverlay = document.getElementById('char-modal');
             modalOverlay.style.display = 'flex';
+            bioOpener = document.activeElement;
+            modalOverlay.querySelector('.char-modal-content').focus({preventScroll:true});
 
             requestAnimationFrame(() => {
                 const charModalContent = document.querySelector('.char-modal-content');
@@ -4013,6 +4077,7 @@
 
             // 3. 走訪所有頭像項目進行雙重條件比對
             const avatarItems = document.querySelectorAll('#avatar-grid .avatar-item');
+            const term = document.getElementById('gallery-find').value.trim().toLowerCase();let matchCount = 0;
             
             avatarItems.forEach(item => {
                 const charKey = item.getAttribute('data-key');
@@ -4043,14 +4108,16 @@
                 }
 
                 // 4. 同時滿足陣營與類型條件才顯示，否則隱藏
-                if (factionMatch && typeMatch) {
+                if (factionMatch && typeMatch && [char.name,charKey,...Object.values(char.tags||{}).flat()].join(' ').toLowerCase().includes(term)) {
+                    matchCount++;
                     item.style.display = 'flex';
                 } else {
                     item.style.display = 'none';
                 }
             });
-                }
-                // ==========================================
+                document.getElementById('filter-result').innerText=matchCount?'符合 '+matchCount+' 位夥伴':'查無結果，試著清空搜尋或改選全部。';
+        }
+        // ==========================================
         // 🔍 怪獸圖鑑雙重篩選邏輯（登場篇章 x 怪獸類型）
         // ==========================================
         let currentMonsterChapterFilter = 'all';
@@ -4110,6 +4177,50 @@
                    }
                  });
     // 🌟 視覺小說 Modal 觸發邏輯 🌟
+// 只在收合區展開時載入其內圖像。標題列圖片保持可見。
+function revealImages(group) {
+  if (!group.open) return;
+  group.querySelectorAll('img[data-src]').forEach(im=>{im.src=im.dataset.src;im.removeAttribute('data-src')});
+}
+document.querySelectorAll('details').forEach(group=>{
+  group.addEventListener('toggle',()=>revealImages(group));
+  revealImages(group);
+});
+function jumpGallery(){
+  const group=document.getElementById('character-gallery');
+  group.open=true;revealImages(group);
+  group.scrollIntoView({block:'start'});
+}
+function updateResume(){
+  const btn=document.getElementById('resume-link');
+  try{
+    const item=JSON.parse(localStorage.getItem('ee_vn_read_v1'));
+    if(item && item.title && Number.isInteger(item.step) && item.step>0 && item.step<item.total-1){
+      btn.textContent='繼續閱讀　'+item.title+'　'+(item.step+1)+' / '+item.total; btn.hidden=false;return;
+    }
+  } catch(e){}
+  btn.hidden=true;
+}
+updateResume();
+window.addEventListener('storage',updateResume);
+window.addEventListener('pageshow',updateResume);
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&document.getElementById('char-modal').style.display==='flex')closeCharModal();
+});
+document.querySelectorAll('.avatar-item[onclick],div.link-card[onclick],.story-intro').forEach(el=>{
+  el.tabIndex=0;el.setAttribute('role','button');
+  el.addEventListener('keydown',e=>{if(e.target===el&&(e.key===' '||e.key==='Enter')){e.preventDefault();el.click()}});
+});
+if(!document.getElementById('vn-modal').requestFullscreen && !document.getElementById('vn-modal').webkitRequestFullscreen)
+ document.getElementById('vn-fullscreen-btn').style.display='none';
+document.getElementById('char-modal').addEventListener('keydown',e=>{
+ if(e.key!=='Tab')return;
+ const items=Array.from(e.currentTarget.querySelectorAll('[tabindex="0"],button,a[href]')).filter(el=>el.getClientRects().length);
+ if(!items.length)return;
+ if(e.shiftKey&&e.target===items[0]){e.preventDefault();items.at(-1).focus()}
+ else if(!e.shiftKey&&e.target===items.at(-1)){e.preventDefault();items[0].focus()}
+});
+
     function openVNModal(chapterIndex = null) {
     const modal = document.getElementById('vn-modal');
     const iframe = document.getElementById('vn-iframe');
@@ -4124,7 +4235,7 @@
             if (typeof chapterIndex === 'number' && chapterIndex >= 0) {
                 iframe.contentWindow.postMessage({ type: 'SELECT_CHAPTER_INDEX', index: chapterIndex }, '*');
             } else if (typeof chapterIndex === 'string' && chapterIndex.startsWith('music:')) {
-                iframe.src = 'vn_reader.html?music=' + encodeURIComponent(chapterIndex.slice(6));
+                iframe.contentWindow.postMessage({type:'SELECT_MUSIC_ID',id:chapterIndex.slice(6)}, '*');
             } else if (typeof chapterIndex === 'string' && chapterIndex) {
                 iframe.contentWindow.postMessage({ type: 'SELECT_CHAPTER_TITLE', title: chapterIndex }, '*');
             }
@@ -4137,6 +4248,7 @@
     }
 
     iframe.onload = function() {
+        notifyVnInteracted();
         // 首次載入時若有指定篇章才切換，其餘由 vn_reader 自身初始化
         if (typeof chapterIndex === 'number' && chapterIndex >= 0) {
             iframe.contentWindow.postMessage({ type: 'SELECT_CHAPTER_INDEX', index: chapterIndex }, '*');
@@ -4151,7 +4263,7 @@
     modal.style.display = 'flex';
     document.body.classList.add('ui-hidden');
     document.body.classList.add('vn-open');      // 鎖定首頁滾動並隱藏平板音樂條
-    const notifyVnInteracted = () => { try { iframe.contentWindow.postMessage({ type: 'VN_USER_INTERACTED' }, '*'); } catch (e) {} };
+    const notifyVnInteracted = () => { if(modal.style.display!=='flex')return; try { iframe.contentWindow.postMessage({ type: 'VN_USER_INTERACTED' }, '*'); } catch (e) {} };
     notifyVnInteracted();
     setTimeout(notifyVnInteracted, 600);
 }
@@ -4191,6 +4303,7 @@ function closeVNModal() {
 
     // 4. 關閉彈窗並強制解鎖所有首頁樣式
     modal.style.display = 'none';
+    updateResume();
     document.body.classList.remove('ui-hidden', 'vn-open', 'modal-open');
     
     // 5. 確保在畫面渲染後解鎖點擊（避免手機/瀏覽器全螢幕動畫造成的凍結）
@@ -4255,8 +4368,12 @@ function handleFullscreenChange() {
     let wasBgmPlayingBeforeVideo = false;
 
     window.addEventListener('message', function(e) {
-        if (!e.data) return;
-
+        if (!e.data || e.source !== document.getElementById('vn-iframe').contentWindow) return;
+        if(e.data.type==='READER_READY'){
+            const open=document.getElementById('vn-modal').style.display==='flex';
+            e.source.postMessage({type:open?'VN_USER_INTERACTED':'STOP_FLAME_MUSIC'},'*');return;
+        }
+        if(e.data.type==='CLOSE_READER'){closeVNModal(); return;}
         // 1. 背景切換同步
         if (e.data.type === 'CHANGE_BG' || e.type === 'CHANGE_BG') {
             const bgUrl = e.data.bgUrl;
@@ -4322,10 +4439,12 @@ function moveSlide(direction) {
 }
 
 function startInterval() {
+    clearInterval(slideInterval);
+    if(document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     slideInterval = setInterval(() => {
         currentSlideIndex = (currentSlideIndex + 1) % totalSlides;
         updateSlidePosition();
-    }, 3500); // 3.5秒自動輪播
+    }, 6500);
 }
 
 function resetInterval() {
@@ -4336,6 +4455,11 @@ function resetInterval() {
 // 頁面載入後啟動自動輪播
 window.addEventListener('DOMContentLoaded', () => {
     if (track) {
+        track.parentElement.addEventListener('mouseenter',()=>clearInterval(slideInterval));
+        track.parentElement.addEventListener('mouseleave',startInterval);
+        track.parentElement.addEventListener('focusin',()=>clearInterval(slideInterval));
+        track.parentElement.addEventListener('focusout',startInterval);
+        document.addEventListener('visibilitychange',startInterval);
         startInterval();
     }
 });

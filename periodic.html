@@ -12,7 +12,7 @@
 </script>
     
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>《無限元素》元素週期表與世界地理</title>
     <meta name="description" content="探索全體角色關係圖譜與三大陸地理脈絡，點擊節點查看角色與羈絆。">
     <meta property="og:type" content="website">
@@ -211,7 +211,46 @@
     margin-top: 16px !important;
     margin-bottom: 20px !important;
 }
-    </style>
+    body{height:100dvh}
+.view-btn,.action-btn{min-height:36px}
+.view-switch-box{align-items:center;flex-wrap:wrap}
+.view-btn:focus-visible,select:focus-visible,.close-btn:focus-visible{outline:2px solid #fcb170}
+.map-finder{pointer-events:auto;background:#201a18ec;color:#fff1dc;border:1px solid #c97b4b;border-radius:6px;max-width:165px;font:inherit;font-size:14px;min-height:36px;padding-inline:6px}
+#map-helper{display:none}
+.info-drawer{min-width:0;max-height:100dvh!important;height:100dvh!important;padding-top:max(10px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom))!important;visibility:hidden}
+.info-drawer.open{visibility:visible}
+.info-drawer>*{flex-shrink:0}
+.info-drawer .close-btn{position:sticky;top:0;right:0;margin:0 0 0 auto;min-width:42px;min-height:42px;background:#231d1aef;border-radius:50%;padding:3px}
+.info-drawer,.legend-box,.layer-panel{overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none}
+.legend-box{touch-action:pan-x}
+.info-drawer::-webkit-scrollbar,.legend-box::-webkit-scrollbar,.layer-panel::-webkit-scrollbar{display:none;width:0;height:0}
+.drawer-content{overflow-wrap:anywhere}
+@media(max-width:870px),(max-height:540px){
+ .coords-box,.layer-panel,.legend-box,.hint-text,.sub-title{display:none!important}
+ .header-title-box{top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right))}
+ .main-title{font-size:17px}
+ .view-switch-box{margin-top:6px;gap:5px}
+ .view-btn{font-size:13px;padding:4px 8px;min-height:39px}
+ #map-helper{display:block}
+ .map-finder{font-size:16px;min-height:39px;max-width:146px}
+ .tools-open .legend-box:not(.hidden){display:grid!important;grid-template-columns:1fr 1fr;gap:12px;left:10px;bottom:max(12px,env(safe-area-inset-bottom));max-height:54dvh;overflow:auto;touch-action:pan-y}
+ .tools-open .layer-panel:not(.hidden){display:block!important;top:auto;bottom:max(10px,env(safe-area-inset-bottom));right:max(12px,env(safe-area-inset-right));max-height:calc(100dvh - 145px);overflow:auto}
+ .layer-panel label{min-height:31px}
+ .info-drawer{max-width:100vw!important;width:min(56vw,370px)!important;padding-inline:16px}
+}
+@media(max-width:540px) and (orientation:portrait){
+ .info-drawer{height:55dvh!important;max-height:55dvh!important;top:auto;bottom:0;right:0;width:100vw!important;border-radius:20px 20px 0 0;border:1px solid #875436;transform:translateY(100%);transition:transform .22s}
+ .info-drawer.open{transform:translateY(0)}
+ .drawer-avatar{width:60px;height:60px;margin-top:-34px}
+}
+@media(max-height:540px){
+ .main-title{display:none}
+ .view-switch-box{margin-top:0}
+ .tools-open .layer-panel:not(.hidden){max-height:calc(100dvh - 72px - env(safe-area-inset-bottom) - env(safe-area-inset-top))}
+ .info-drawer{padding-right:max(16px,env(safe-area-inset-right))}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
 </head>
 <body>
 
@@ -228,6 +267,8 @@
         <div class="view-switch-box">
             <button id="btn-mode-periodic" class="view-btn active" onclick="switchView('periodic')">元素週期表</button>
             <button id="btn-mode-geo" class="view-btn" onclick="switchView('geo')">世界地理圖</button>
+            <button id="map-helper" class="view-btn" aria-expanded="false" onclick="toggleTools()">圖例</button>
+            <select id="map-finder" class="map-finder" aria-label="快速尋找角色或地點"></select>
         </div>
     </div>
 
@@ -265,8 +306,8 @@
     </div>
 
     <!-- 側邊抽屜 -->
-    <div id="info-drawer" class="info-drawer">
-        <button class="close-btn" onclick="closeDrawer()">✕</button>
+    <div id="info-drawer" class="info-drawer" role="region" aria-labelledby="drawer-title" tabindex="0">
+        <button class="close-btn" aria-label="關閉介紹" onclick="closeDrawer()">✕</button>
         <img id="drawer-avatar" class="drawer-avatar" src="" alt="頭像" style="display: none;">
         <span id="drawer-badge" class="drawer-badge">元素記錄 ✦ 陣營</span>
         <h2 id="drawer-title" class="drawer-title">人物名稱</h2>
@@ -318,7 +359,7 @@
         resize();
 
         function switchView(mode) {
-            currentMode = mode;
+            currentMode = mode;populateFinder();
             gtag('event', 'View_Switch', { 'item_name': mode, 'item_type': 'view', 'source': 'periodic_page' });
             closeDrawer();
 
@@ -587,7 +628,7 @@
             { from: "racoon", to: "eagle", direction: "both", label: "三巨頭", color: cAcad, desc: "【影識秘爪 ✦ 曜空翔羽】：聚學舍創校三巨頭，分別守護地脈歷史與高空疆域的戰友。" },
             { from: "racoon", to: "deer", direction: "both", label: "學識之庫", color: cAcad, desc: "【影識秘爪 ✦ 繪靈鹿茲】：學識之庫管理夥伴，密爪負責坐鎮，鹿茲負責實地記錄。" },
             { from: "whissel", to: "eagle", direction: "to", label: "線民", color: cOuts, desc: "【曜空翔羽 ✦ 旭言】：為了尋找學識之庫，旭言找上了翔羽而被交付了重要任務。" },
-            { from: "eagle", to: "eletric", direction: "both", label: "全能者部門", color: cAcad, desc: "【曜空翔羽 ✦ 伊蕾琪】：兩人曾今同在全能者部門，但伊蕾琪並未接受翔羽的合作邀請。" },
+            { from: "eagle", to: "electric", direction: "both", label: "全能者部門", color: cAcad, desc: "【曜空翔羽 ✦ 伊蕾琪】：兩人曾經同在全能者部門，但伊蕾琪並未接受翔羽的合作邀請。" },
 
             // 破詛者勢力關係網（維賽德、嶙安、伊蕾琪、獷牙、巡衛）
             { from: "wesaid", to: "rin", direction: "to", label: "誘導覺醒", color: cBreak, desc: "【維賽德 ✦ 嶙安】：維賽德在廢棄礦坑誘導心灰意冷的嶙安觸碰共鳴石覺醒，將其納為「破詛者」貼身保鑣。" },
@@ -634,6 +675,58 @@
             label: item.labels.join(" / "), desc: item.descs.join("\n\n")
         }));
 
+        const nodeIndex=new Map(nodes.map(n=>[n.id,n]));
+const finder=document.getElementById('map-finder'), helper=document.getElementById('map-helper');
+const drawer=document.getElementById('info-drawer');
+function toggleTools(state=!document.body.classList.contains('tools-open')){
+ document.body.classList.toggle('tools-open',state);helper.setAttribute('aria-expanded',String(state));helper.classList.toggle('active',state);
+}
+function populateFinder(){
+ toggleTools(false);
+ const geo=currentMode==='geo';
+ helper.textContent=geo?'圖層':'圖例';helper.setAttribute('aria-controls',geo?'geo-layers':'periodic-legend');
+ finder.replaceChildren(new Option(geo?'找地點…':'找角色…',''),new Option('重設視角','__reset'));
+ for(const item of (geo?geoLocations:nodes))finder.add(new Option(item.name,item.id));
+}
+function positionFocus(){
+ if(!drawer.classList.contains('open'))return;
+ let point=activeGeoLocation||activeNode;
+ if(activeEdge){
+  const a=nodeIndex.get(activeEdge.from),b=nodeIndex.get(activeEdge.to);
+  point={x:(a.x+b.x)/2,y:(a.y+b.y)/2};
+ }
+ if(!point)return;
+ targetScale=Math.max(1.2,targetScale);
+ const bottom=matchMedia('(max-width:540px) and (orientation:portrait)').matches;
+ const top=document.querySelector('.header-title-box').getBoundingClientRect().bottom;
+ targetCameraX=-point.x-(bottom?0:drawer.offsetWidth/2/targetScale);
+ targetCameraY=-point.y+(top-(bottom?drawer.offsetHeight:0))/2/targetScale;
+}
+function presentDrawer(){
+ toggleTools(false);drawer.classList.add('open');drawer.scrollTop=0;
+ drawer.querySelector('button').focus({preventScroll:true});
+ positionFocus();
+}
+finder.addEventListener('change',()=>{
+ const id=finder.value;finder.value='';
+ if(!id)return;
+ if(id==='__reset'){switchView(currentMode);return}
+ closeDrawer();
+ if(currentMode==='periodic'){
+   activeNode=nodeIndex.get(id);if(activeNode)openNodeDrawer(activeNode);
+ }else{
+   activeGeoLocation=geoLocations.find(n=>n.id===id);if(activeGeoLocation)openGeoDrawer(activeGeoLocation);
+ }
+});
+window.addEventListener('resize',positionFocus);
+window.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDrawer();toggleTools(false)}});
+canvas.addEventListener('pointerdown',()=>toggleTools(false));
+const coastCache=new WeakMap();
+function cachedCoastline(key,make){
+ if(!coastCache.has(key))coastCache.set(key,make());
+ return coastCache.get(key);
+}
+
         let activeNode = null;
         let activeEdge = null;
         let dashOffset = 0;
@@ -673,8 +766,8 @@
 
             dashOffset -= 0.6 / scale;
             edges.forEach(edge => {
-                const n1 = nodes.find(n => n.id === edge.from);
-                const n2 = nodes.find(n => n.id === edge.to);
+                const n1 = nodeIndex.get(edge.from);
+                const n2 = nodeIndex.get(edge.to);
 
                 if (n1 && n2) {
                     let isHighlighted = false;
@@ -726,7 +819,7 @@ ctx.shadowBlur = 0; // 畫完立即重置，避免殘留影響下一條線
                         drawArrowHead(arrowX1, arrowY1, angle + Math.PI, edge.color, scale);
                     }
 
-                    if (!isDimmed && (scale >= 0.75 || isHighlighted)) {
+                    if (!isDimmed && (scale >= 1.30 || isHighlighted)) {
     const midX = (n1.x + n2.x) / 2;
     const midY = (n1.y + n2.y) / 2;
     ctx.font = isHighlighted ? `${11/scale}px -apple-system` : `${9/scale}px -apple-system`;
@@ -1033,7 +1126,7 @@ ctx.shadowBlur = 0; // 畫完立即重置，避免殘留影響下一條線
         }
 
         function drawNaturalContinent(basePoints, fillColor, shelfColor, strokeColor, shadowColor, seed, islands = []) {
-            const coastline = generateFractalCoastline(basePoints, 3, 0.42, seed);
+            const coastline = cachedCoastline(basePoints,()=>generateFractalCoastline(basePoints, 3, 0.42, seed));
             const len = coastline.length;
 
             ctx.beginPath();
@@ -1061,6 +1154,7 @@ ctx.shadowBlur = 0; // 畫完立即重置，避免殘留影響下一條線
 
             if (islands && islands.length > 0) {
                 islands.forEach((isle, idx) => {
+                    const isleCoast=cachedCoastline(isle,()=>{
                     const islePts = [];
                     const segments = 6;
                     for (let a = 0; a < segments; a++) {
@@ -1071,7 +1165,7 @@ ctx.shadowBlur = 0; // 畫完立即重置，避免殘留影響下一條線
                             y: isle.y + Math.sin(angle) * r
                         });
                     }
-                    const isleCoast = generateFractalCoastline(islePts, 2, 0.3, seed + idx * 5);
+                    return generateFractalCoastline(islePts, 2, 0.3, seed + idx * 5);});
                     ctx.beginPath();
                     ctx.moveTo(isleCoast[0].x, isleCoast[0].y);
                     for (let i = 1; i < isleCoast.length; i++) ctx.lineTo(isleCoast[i].x, isleCoast[i].y);
@@ -1454,7 +1548,12 @@ ctx.shadowBlur = 0; // 畫完立即重置，避免殘留影響下一條線
         // ==========================================
         // 🌟 4. 全域渲染迴圈 🌟
         // ==========================================
-        function draw() {
+        populateFinder();
+        let lastFrame=-1000;
+        function draw(now=performance.now()) {
+            const moving=isDragging || Math.abs(targetScale-scale)>.001 || Math.abs(targetCameraX-cameraX)+Math.abs(targetCameraY-cameraY)>.25;
+            if(!moving && now-lastFrame<32){requestAnimationFrame(draw);return}
+            lastFrame=now;
             cameraX += (targetCameraX - cameraX) * 0.15;
             cameraY += (targetCameraY - cameraY) * 0.15;
             scale += (targetScale - scale) * 0.15;
@@ -1569,7 +1668,7 @@ let multiTouchGesture = false;
         e.touches[0].clientY - e.touches[1].clientY
     );
     const factor = currentDist / initialPinchDist;
-    targetScale *= (factor > 1 ? 1.03 : 0.97);
+    if(Number.isFinite(factor))targetScale *= factor;
     // 地理圖最小 0.35；週期表最小 0.6
     const minScale = currentMode === 'geo' ? 0.35 : 0.6;
     targetScale = Math.max(minScale, Math.min(targetScale, 2.8));
@@ -1599,6 +1698,7 @@ let multiTouchGesture = false;
 }, { passive: false });
 
         window.addEventListener('keydown', (e) => {
+            if(e.target.closest('input,button,select'))return;
             if (currentMode === 'geo' && (e.code === 'Space' || e.key === 'r' || e.key === 'R')) {
                 resetGeoView();
             }
@@ -1630,8 +1730,8 @@ let multiTouchGesture = false;
                         : edges;
 
                     candidateEdges.forEach(edge => {
-                        const n1 = nodes.find(n => n.id === edge.from);
-                        const n2 = nodes.find(n => n.id === edge.to);
+                        const n1 = nodeIndex.get(edge.from);
+                        const n2 = nodeIndex.get(edge.to);
                         if (n1 && n2) {
                             const A = worldX - n1.x, B = worldY - n1.y;
                             const C = n2.x - n1.x, D = n2.y - n1.y;
@@ -1655,17 +1755,13 @@ let multiTouchGesture = false;
                     activeNode = clickedNode;
                     activeEdge = null;
                     openNodeDrawer(clickedNode);
-                    targetCameraX = -clickedNode.x - (100 / scale);
-                    targetCameraY = -clickedNode.y;
-                    targetScale = Math.max(1.2, targetScale);
+                    
                 } else if (clickedEdge) {
-                    activeEdge = clickedEdge;
+                    activeNode=null;activeEdge = clickedEdge;
                     openEdgeDrawer(clickedEdge);
-                    const n1 = nodes.find(n => n.id === clickedEdge.from);
-                    const n2 = nodes.find(n => n.id === clickedEdge.to);
-                    targetCameraX = -(n1.x + n2.x) / 2 - (100 / scale);
-                    targetCameraY = -(n1.y + n2.y) / 2;
-                    targetScale = Math.max(1.2, targetScale);
+                    const n1 = nodeIndex.get(clickedEdge.from);
+                    const n2 = nodeIndex.get(clickedEdge.to);
+                    
                 } else {
                     activeNode = null;
                     activeEdge = null;
@@ -1693,9 +1789,7 @@ let multiTouchGesture = false;
     openGeoDrawer(clickedLoc);
 
     // 🌟 完全對齊元素週期表的鏡頭偏移與縮放模式 🌟
-    targetCameraX = -clickedLoc.x - (100 / scale);
-    targetCameraY = -clickedLoc.y;
-    targetScale = Math.max(1.2, targetScale);
+    
 } else {
     activeGeoLocation = null;
     closeDrawer();
@@ -1721,12 +1815,12 @@ let multiTouchGesture = false;
             document.getElementById('drawer-quote').innerText = node.quote;
             document.getElementById('drawer-content').innerText = node.desc;
             document.getElementById('drawer-btn-group').style.display = 'flex';
-            document.getElementById('info-drawer').classList.add('open');
+            presentDrawer();
         }
 
         function openEdgeDrawer(edge) {
-            const n1 = nodes.find(n => n.id === edge.from);
-            const n2 = nodes.find(n => n.id === edge.to);
+            const n1 = nodeIndex.get(edge.from);
+            const n2 = nodeIndex.get(edge.to);
 gtag('event', 'Relationship_Click', { 'item_name': (n1 ? n1.name : edge.from) + ' ✦ ' + (n2 ? n2.name : edge.to), 'item_id': edge.from + '_' + edge.to, 'item_type': 'relationship', 'outcome': edge.label, 'source': 'periodic' });
             const avatar = document.getElementById('drawer-avatar');
             avatar.style.display = 'block';
@@ -1739,7 +1833,7 @@ gtag('event', 'Relationship_Click', { 'item_name': (n1 ? n1.name : edge.from) + 
             document.getElementById('drawer-quote').innerText = "「交織於小說本傳與外傳中的核心感情線」";
             document.getElementById('drawer-content').innerText = edge.desc;
             document.getElementById('drawer-btn-group').style.display = 'flex';
-            document.getElementById('info-drawer').classList.add('open');
+            presentDrawer();
         }
 
         function openGeoDrawer(loc) {
@@ -1754,7 +1848,7 @@ gtag('event', 'Relationship_Click', { 'item_name': (n1 ? n1.name : edge.from) + 
             document.getElementById('drawer-quote').innerText = loc.region;
             document.getElementById('drawer-content').innerText = loc.desc;
             document.getElementById('drawer-btn-group').style.display = 'flex'; // 同步顯示底部跳轉按鈕組
-            document.getElementById('info-drawer').classList.add('open');
+            presentDrawer();
         }
 
         // 🌟 深連結：?node=kulu 開角色；?view=geo&geo=地點代號 開地理地點
@@ -1765,13 +1859,11 @@ gtag('event', 'Relationship_Click', { 'item_name': (n1 ? n1.name : edge.from) + 
                 const geoId = params.get('geo');
                 if (params.get('view') === 'geo' || geoId) switchView('geo');
                 if (nodeId) {
-                    const node = nodes.find(n => n.id === nodeId);
+                    const node = nodeIndex.get(nodeId);
                     if (node) {
                         activeNode = node;
                         openNodeDrawer(node);
-                        targetCameraX = -node.x - (100 / scale);
-                        targetCameraY = -node.y;
-                        targetScale = Math.max(1.2, targetScale);
+                        
                         gtag('event', 'Deep_Link', { 'item_name': node.name, 'item_id': node.id, 'item_type': 'character', 'source': 'deeplink' });
                     }
                 } else if (geoId) {
@@ -1779,9 +1871,7 @@ gtag('event', 'Relationship_Click', { 'item_name': (n1 ? n1.name : edge.from) + 
                     if (loc) {
                         activeGeoLocation = loc;
                         openGeoDrawer(loc);
-                        targetCameraX = -loc.x - (100 / scale);
-                        targetCameraY = -loc.y;
-                        targetScale = Math.max(1.2, targetScale);
+                        
                         gtag('event', 'Deep_Link', { 'item_name': loc.name, 'item_id': loc.id, 'item_type': 'location', 'source': 'deeplink' });
                     }
                 }
