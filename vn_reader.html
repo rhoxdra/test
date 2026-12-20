@@ -594,6 +594,13 @@
     .shorts-thumb img{width:100%;height:100%;object-fit:cover;display:block}
     .shorts-badge{position:absolute;top:6px;left:6px;font-size:.7rem;padding:2px 8px;border-radius:999px;background:#e07b46;color:#fff}
     .shorts-title{padding:8px;font-size:.85rem;font-weight:600;color:#f2e9dc}
+
+
+
+    /* Shorts 播放：面板高度不超視窗，影片以可用高度為準，不捲動不破框 */
+    #music-stage-panel.shorts-mode{max-width:400px;max-height:calc(100dvh - 80px);overflow:hidden}
+    #music-stage-panel.shorts-mode .music-stage-video{flex:none;margin:0 auto;padding-bottom:0;width:min(100%,calc((100dvh - 190px) * 9 / 16));height:min(calc(100dvh - 190px),calc((100vw - 80px) * 16 / 9))}
+    #music-stage-panel.shorts-mode .music-stage-lyrics{display:none}
 </style>
 </head>
 <body>
@@ -3387,6 +3394,7 @@ loadSingleImage(firstUrl).then(() => {
 
     // 啟動荒野焰嵐音樂模式（隱藏對話框、切換背景為 tempest.webp、開啟 YouTube 與歌詞判定、重置捲軸）
     function launchFlameMusicMode(musicItem) {
+      const _panel=document.getElementById('music-stage-panel'); if(_panel) _panel.classList.toggle('shorts-mode',(musicItem.type||'')==='shorts');
       if (isAuto) stopAuto();
       currentModalTab = 'flame'; // 記錄當前停留分頁
       activeMusicItem = musicItem;
