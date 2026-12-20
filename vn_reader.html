@@ -584,7 +584,17 @@
       #controls-bar { gap: 4px; right: 8px; }
       #controls-bar .ctrl-btn { padding: 5px 9px; font-size: 11px; }
     }
-  </style>
+  
+    .flame-subtab-group{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+    .flame-subtab-btn{padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#d6cbbe;cursor:pointer;font-size:.85rem}
+    .flame-subtab-btn.active{background:#e07b46;color:#fff;border-color:#e07b46}
+    .shorts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+    .shorts-card{border:1px solid rgba(255,255,255,.18);border-radius:12px;overflow:hidden;cursor:pointer;background:rgba(255,255,255,.04)}
+    .shorts-thumb{aspect-ratio:9/16;position:relative;background:#222}
+    .shorts-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+    .shorts-badge{position:absolute;top:6px;left:6px;font-size:.7rem;padding:2px 8px;border-radius:999px;background:#e07b46;color:#fff}
+    .shorts-title{padding:8px;font-size:.85rem;font-weight:600;color:#f2e9dc}
+</style>
 </head>
 <body>
 
@@ -2114,6 +2124,7 @@
     const flameMusicList = [
       {
         id: "flame1",
+        type: "mv",
         title: "《獨狼行》",
         badge: "荒野焰嵐",
         bgImage: "images/tempest.webp",
@@ -2197,6 +2208,7 @@
       },
       {
         id: "flame2",
+        type: "mv",
         title: "《鏡璃相》",
         badge: "荒野焰嵐",
         bgImage: "images/tempest.webp",
@@ -2290,6 +2302,7 @@
       },
       {
         id: "flame3",
+        type: "mv",
         title: "《灼嵐火》",
         badge: "荒野焰嵐",
         bgImage: "images/tempest.webp",
@@ -2377,6 +2390,7 @@
       },
       {
         id: "flame4",
+        type: "mv",
         title: "《滄月心》",
         badge: "荒野焰嵐",
         bgImage: "images/tempest.webp",
@@ -2449,6 +2463,7 @@
       },
       {
         id: "flame5",
+        type: "mv",
         title: "《嚎影》",
         badge: "荒野焰嵐",
         bgImage: "images/tempest.webp",
@@ -2529,6 +2544,7 @@ Yeah 偽りの舞台 幕が上がるぜ
       },
       {
         id: "flame6",
+        type: "music",
         title: "《The Iron Ascent》",
         badge: "荒野焰嵐",
         bgImage: "images/tempest.webp",
@@ -2538,6 +2554,7 @@ Yeah 偽りの舞台 幕が上がるぜ
       },
       {
         id: "flame7",
+        type: "music",
         title: "《Piston Heart Anatomy》",
         badge: "荒野焰嵐",
         bgImage: "images/tempest.webp",
@@ -2547,6 +2564,7 @@ Yeah 偽りの舞台 幕が上がるぜ
       },
       {
         id: "flame8",
+        type: "music",
         title: "《Sundering Titan》",
         badge: "荒野焰嵐",
         bgImage: "images/tempest.webp",
@@ -2556,6 +2574,7 @@ Yeah 偽りの舞台 幕が上がるぜ
       },
       {
         id: "flame9",
+        type: "music",
         title: "《Opposition》",
         badge: "荒野焰嵐",
         bgImage: "images/tempest.webp",
@@ -2565,6 +2584,7 @@ Yeah 偽りの舞台 幕が上がるぜ
       },
       {
         id: "flame10",
+        type: "music",
         title: "《Opal Flex》",
         badge: "荒野焰嵐",
         bgImage: "images/tempest.webp",
@@ -2574,6 +2594,7 @@ Yeah 偽りの舞台 幕が上がるぜ
       },
       {
         id: "flame11",
+        type: "music",
         title: "《Awakening the Mastiff》",
         badge: "荒野焰嵐",
         bgImage: "images/tempest.webp",
@@ -2583,6 +2604,7 @@ Yeah 偽りの舞台 幕が上がるぜ
       },
       {
         id: "flame12",
+        type: "music",
         title: "《Beneth the Breach》",
         badge: "荒野焰嵐",
         bgImage: "images/tempest.webp",
@@ -2592,6 +2614,7 @@ Yeah 偽りの舞台 幕が上がるぜ
       },
       {
         id: "flame13",
+        type: "music",
         title: "《Pecans》",
         badge: "荒野焰嵐",
         bgImage: "images/tempest.webp",
@@ -2601,6 +2624,7 @@ Yeah 偽りの舞台 幕が上がるぜ
       },
       {
         id: "flame14",
+        type: "music",
         title: "《Path to Existence》",
         badge: "荒野焰嵐",
         bgImage: "images/tempest.webp",
@@ -2610,6 +2634,7 @@ Yeah 偽りの舞台 幕が上がるぜ
       },
       {
         id: "flame15",
+        type: "music",
         title: "《Endless Voyage》",
         badge: "荒野焰嵐",
         bgImage: "images/tempest.webp",
@@ -2619,6 +2644,7 @@ Yeah 偽りの舞台 幕が上がるぜ
       },
       {
         id: "flame16",
+        type: "music",
         title: "《Bakhturia》",
         badge: "荒野焰嵐",
         bgImage: "images/tempest.webp",
@@ -2628,6 +2654,7 @@ Yeah 偽りの舞台 幕が上がるぜ
       },
       {
         id: "flame17",
+        type: "music",
         title: "《Primal Therapy》",
         badge: "荒野焰嵐",
         bgImage: "images/tempest.webp",
@@ -2637,21 +2664,42 @@ Yeah 偽りの舞台 幕が上がるぜ
       },
       {
         id: "flame18",
+        type: "music",
         title: "《Star Tide》",
         badge: "荒",
         bgImage: "images/tempest.webp",
         desc: "插畫．混音後製：影 ｜ 音樂協助：Google Lyria ｜ 豹飲豹食 Inst.",
         embedUrl: "https://www.youtube-nocookie.com/embed/tkLGuVQyeX4?enablejsapi=1",
         lyrics: ``
+      }      ,
+      {
+        id: "shorts-dulangxing-1",
+        type: "shorts",
+        title: "《灼嵐火》Shorts",
+        badge: "荒野焰嵐",
+        bgImage: "images/tempest.webp",
+        desc: "荒野焰嵐 Shorts",
+        embedUrl: "https://www.youtube-nocookie.com/embed/QNJToBpzb9A?enablejsapi=1",
+        lyrics: ``
+      },
+      {
+        id: "shorts-dulangxing-2",
+        type: "shorts",
+        title: "《獨狼行》Shorts",
+        badge: "荒野焰嵐",
+        bgImage: "images/tempest.webp",
+        desc: "荒野焰嵐 Shorts",
+        embedUrl: "https://www.youtube-nocookie.com/embed/8LtxRHT3-aI?enablejsapi=1",
+        lyrics: ``
       }
-      
-    ];
+];
 
     // 檢查預設標題是否屬於荒野焰嵐樂曲
     const defaultMusicItem = flameMusicList.find(m => m.title === DEFAULT_CHAPTER_TITLE);
 
     // 若預設是音樂，選單分頁自動切至 'flame'，否則為 'theme'
     let currentModalTab = defaultMusicItem ? 'flame' : 'theme';
+    let currentFlameSubTab = 'mv'; // 預設 MV，Shorts 不搶完整 MV
 
     // 計算預設小說篇章索引，若設定為樂曲或找不到則退回第 0 篇
     let initialChapterIndex = 0;
@@ -3235,8 +3283,36 @@ loadSingleImage(firstUrl).then(() => {
       listEl.innerHTML = "";
 
       if (currentModalTab === 'flame') {
-        // --- 荒野焰嵐專區：歌曲點選按鈕清單 ---
-        flameMusicList.forEach((item) => {
+        // --- 荒野焰嵐專區：第二層頁籤 MV / Shorts / 純音樂 / 全部 ---
+        const subTabs = [['mv','MV'],['shorts','Shorts'],['music','純音樂'],['all','全部']];
+        const subGroup = document.createElement('div');
+        subGroup.className = 'flame-subtab-group';
+        subTabs.forEach(([key,label]) => {
+          const b = document.createElement('button');
+          b.className = 'flame-subtab-btn' + (currentFlameSubTab === key ? ' active' : '');
+          b.textContent = label;
+          b.onclick = (e) => { e.stopPropagation(); currentFlameSubTab = key; renderChapterModalContent(); };
+          subGroup.appendChild(b);
+        });
+        listEl.appendChild(subGroup);
+        const order = { mv: 0, shorts: 1, music: 2 };
+        const visible = flameMusicList
+          .filter(item => currentFlameSubTab === 'all' || (item.type || 'mv') === currentFlameSubTab)
+          .slice().sort((a,b) => (order[a.type||'mv'] - order[b.type||'mv']));
+        const shortsWrap = document.createElement('div');
+        shortsWrap.className = 'shorts-grid';
+        let hasShorts = false;
+        visible.forEach((item) => {
+          if ((item.type || 'mv') === 'shorts') {
+            hasShorts = true;
+            const vid = (item.embedUrl.match(/embed\/([^?]+)/) || [])[1] || '';
+            const sc = document.createElement('div');
+            sc.className = 'shorts-card';
+            sc.innerHTML = `<div class="shorts-thumb"><img loading="lazy" src="https://i.ytimg.com/vi/${vid}/hqdefault.jpg" alt=""><span class="shorts-badge">Shorts</span></div><div class="shorts-title">${item.title}</div>`;
+            sc.onclick = (e) => { e.stopPropagation(); closeChapterModal(); launchFlameMusicMode(item); };
+            shortsWrap.appendChild(sc);
+            return;
+          }
           const card = document.createElement('div');
           card.className = 'chapter-card';
           card.innerHTML = `
@@ -3253,6 +3329,7 @@ loadSingleImage(firstUrl).then(() => {
           };
           listEl.appendChild(card);
         });
+        if (hasShorts) listEl.appendChild(shortsWrap);
       } else {
         // --- 主題進展 / 無盡軌跡 / 回聲殘響 篇章列表 ---
         const tabBadgeMap = {
