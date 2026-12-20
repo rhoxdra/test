@@ -598,8 +598,8 @@
 
 
     /* Shorts 播放：面板高度不超視窗，影片以可用高度為準，不捲動不破框 */
-    #music-stage-panel.shorts-mode{max-width:400px;max-height:calc(100dvh - 80px);overflow:hidden}
-    #music-stage-panel.shorts-mode .music-stage-video{flex:none;margin:0 auto;padding-bottom:0;width:min(100%,calc((100dvh - 190px) * 9 / 16));height:min(calc(100dvh - 190px),calc((100vw - 80px) * 16 / 9))}
+    #music-stage-panel.shorts-mode{width:min(94vw,460px);max-width:460px;max-height:calc(100dvh - 80px) !important;overflow:hidden}
+    #music-stage-panel.shorts-mode .music-stage-video{flex:none;margin:0 auto;padding-bottom:0;aspect-ratio:9/16;width:min(100%,calc((100dvh - 190px) * 9 / 16));height:auto}
     #music-stage-panel.shorts-mode .music-stage-lyrics{display:none}
 </style>
 </head>
