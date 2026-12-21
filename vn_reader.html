@@ -884,6 +884,89 @@ body.vn-ui-hidden #stage-view{display:grid;z-index:8}
  .in-site #stage #controls-bar{top:calc(58px + env(safe-area-inset-top))}
 }
 </style>
+<style>
+/* 回聲殘響以完整段落排版，不保留角色姓名列。 */
+#echo-heading,#stage #scene-name[hidden],#stage.echo-reading #scene-name,#stage.echo-reading #speaker-name{display:none!important}
+#stage.echo-reading:not(.performing){
+ --dock:clamp(312px,42dvh,431px);
+ --pad:max(5vw,(100vw - 1152px)/2);
+ --book-gutter:clamp(26px,3.25vw,55px);
+ --book-size:clamp(1.1rem,1.39vw,1.3rem);
+}
+#stage.echo-reading #dialogue-box{
+ flex-direction:row;align-items:stretch;gap:var(--book-gutter);
+ padding-top:clamp(20px,3.4dvh,40px)!important;
+ padding-bottom:calc(var(--feet) + 12px)!important;
+ background:radial-gradient(85% 155% at 0 0,#40261b 0%,transparent 57%),linear-gradient(125deg,#211915,#151110 85%);
+}
+#stage.echo-reading #echo-heading{
+ display:flex!important;flex:none;flex-direction:column;position:relative;
+ align-items:flex-start;justify-content:flex-start;padding-top:.25rem;
+ width:clamp(160px,17vw,225px);
+}
+#echo-heading:after{
+ content:"";position:absolute;inset:0 0 0 auto;width:1px;
+ background:linear-gradient(#ffa86666,#ed996331 72%,transparent);
+}
+.echo-series{color:var(--gold);font-size:.86rem;letter-spacing:.22em;font-weight:650;display:flex;align-items:center;gap:.7em;white-space:nowrap}
+#echo-title{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;letter-spacing:.09em;
+ font-size:clamp(1.65rem,2.45vw,2.32rem);font-weight:700;color:var(--paper);line-height:1.4;margin:14px 0 20px}
+.echo-ruler{width:65%;height:2px;background:#ffbc842a}
+.echo-ruler i{display:block;height:100%;width:var(--read);background:var(--gold);position:relative}
+.echo-ruler i:after{content:"";width:6px;height:6px;background:var(--pale);position:absolute;right:-2px;top:-2px;transform:rotate(45deg)}
+#stage.echo-reading #content-text{
+ min-width:0;flex:1 1 auto;width:auto;height:auto;display:block;
+ font-size:var(--book-size)!important;line-height:1.84!important;letter-spacing:.043em;
+ text-align:start;line-break:strict;white-space:pre-line;color:#f9ecdc;overflow-wrap:anywhere;
+}
+#stage.echo-reading #content-text p{margin:0;padding:0}
+#stage.echo-reading #content-text p+p{margin-top:.58em}
+#stage.echo-reading #content-text h3{
+ margin:0 0 .56em;font-size:1.02em;line-height:1.52;color:#ffb880;font-weight:650;
+ letter-spacing:.065em;
+}
+#stage.echo-reading #content-text .echo-inline{color:#ffc48e;font-weight:600}
+#stage.echo-reading #dialogue-outer-footer{padding-top:10px;border-top:1px solid #f0c59b20}
+#stage.echo-reading #progress-tag{color:#e5c3a7}
+@media(max-width:879px),(orientation:portrait),(max-height:600px){
+ #stage.echo-reading:not(.performing){--dock:clamp(300px,50dvh,504px);--book-size:clamp(1.04rem,2.2vw,1.2rem);--pad:5.3vw}
+ #stage.echo-reading #dialogue-box{flex-direction:column;gap:12px;padding-top:18px!important;padding-bottom:calc(var(--feet) + 6px)!important}
+ #stage.echo-reading #echo-heading{width:100%;padding:0;align-items:center;flex-direction:row;gap:1rem}
+ #echo-heading:after{display:none}
+ .echo-series{font-size:.76rem;letter-spacing:.12em;gap:.48em}
+ .echo-series svg{width:26px}
+ #echo-title{font-size:1.22rem;letter-spacing:.07em;margin:0;line-height:1.4;order:-1}
+ .echo-ruler{flex:1;height:1px}
+ #stage.echo-reading #content-text{line-height:1.74!important;flex:1 1 0}
+ #stage.echo-reading #dialogue-outer-footer{padding-top:6px}
+}
+@media(max-height:600px) and (orientation:landscape){
+ #stage.echo-reading:not(.performing){--dock:min(64dvh,248px);--book-size:1rem;--feet:calc(44px + var(--safe));--pad:4vw}
+ #stage.echo-reading #dialogue-box{padding-top:10px!important;gap:5px}
+ #stage.echo-reading #content-text{line-height:1.55!important}
+ #stage.echo-reading #content-text h3{margin-bottom:.24em}
+ #echo-title{font-size:1.04rem}
+ #stage.echo-reading #dialogue-outer-footer{padding-top:2px;bottom:calc(4px + var(--safe))!important}
+}
+@media(max-width:355px){#stage.echo-reading #echo-heading{gap:10px}.echo-series svg{display:none}}
+/* 超寬景窗保持畫面頂端，兩側用同一場景延伸。 */
+@media(min-aspect-ratio: 37/20), (max-height:600px) and (min-aspect-ratio: 4/3){
+ #stage.echo-reading :is(.bg-layer,#underlay){overflow:hidden}
+ #stage.echo-reading :is(.bg-layer,#underlay)::before,
+ #stage.echo-reading :is(.bg-layer,#underlay)::after{
+  content:"";position:absolute;inset:0;background-image:inherit;
+  background-repeat:no-repeat;background-position:50% 0%;
+ }
+ #stage.echo-reading :is(.bg-layer,#underlay)::before{
+  background-size:cover;filter:blur(16px) brightness(.65);inset:-30px;
+ }
+ #stage.echo-reading :is(.bg-layer,#underlay)::after{background-size:auto 145%}
+}
+@media(max-width:360px){
+ #stage.echo-reading #dialogue-outer-footer button{padding-inline:8px}
+ #stage.echo-reading #progress-tag{font-size:12px}
+}
+</style>
 </head>
 <body class="preparing">
 
@@ -932,7 +1015,16 @@ body.vn-ui-hidden #stage-view{display:grid;z-index:8}
     <!-- 對話框本體 -->
     <div id="dialogue-box">
 
-      <div id="speaker-name"></div>
+            <header id="echo-heading">
+        <div class="echo-series">
+          <svg width="38" height="19" viewBox="0 0 38 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6">
+           <path d="M1 10h4m3-3v6m4-9v12m4-15v18m4-13v8m4-10v12m4-9v6m4-4v2m3-1h2"/>
+          </svg>回聲殘響
+        </div>
+        <h2 id="echo-title"></h2>
+        <div class="echo-ruler" aria-hidden="true"><i></i></div>
+      </header>
+<div id="speaker-name"></div>
       <div id="content-text">載入中...</div>
       <div id="next-indicator">▼</div>
     </div>
@@ -3901,7 +3993,9 @@ function trackChapterProgress() {
   const ch = chaptersData[currentChapterIndex];
   const story = getCurrentStory();
   if (!ch || !story.length) return;
-  const percent = ((currentStepIndex + 1) / story.length) * 100;
+  const lastEcho=echoCurrent()?.items.at(-1);
+  const read=lastEcho ? lastEcho.step+(lastEcho.end/(story[lastEcho.step].text.length||1)) : currentStepIndex+1;
+  const percent = read/story.length*100;
   [25, 50, 75, 100].forEach(m => {
     const key = ch.title + '_' + m;
     if (percent >= m && !trackedMilestones.has(key)) {
@@ -4061,6 +4155,114 @@ function showPortrait(data){
  preloadChapterBackgrounds(currentChapterIndex,currentStepIndex);
 }
 soloScreen.addEventListener('change',()=>showPortrait(getCurrentStory()[currentStepIndex]));
+// 記錄每頁最初及最後的原文段號與字元位置，保持舊書籤、回顧與直連相容。
+let echoBook=null;
+const onEcho=()=>tabFor(chaptersData[currentChapterIndex])==='echo';
+const echoCurrent=()=>onEcho()&&echoBook?.chapter===chaptersData[currentChapterIndex]?echoBook.pages[echoBook.index]:null;
+const sceneLabel=document.getElementById('scene-name');
+function setReadingLayout(chapter,row){
+ const echo=tabFor(chapter)==='echo';
+ theatreStage.classList.toggle('echo-reading',echo);
+ // 比對完整標題，忽略章節符號、空格及間隔號，保留有意義的小標。
+ const norm=s=>tidy(s).replace(/^■/,'');
+ sceneLabel.hidden=echo||!!row.speaker&&norm(row.speaker)===norm(chapter.title);
+ if(!echo)echoBook=null;
+}
+function printEcho(box,chapter,page){
+ const group=document.createDocumentFragment();
+ if(page.heading){
+  const heading=document.createElement('h3');
+  heading.textContent=page.heading.replace(/^[■✦]\s*/,'');
+  group.append(heading);
+ }
+ for(const item of page.items){
+  const p=document.createElement('p');
+  const raw=chapter.story[item.step].text.slice(item.start,item.end);
+  if(raw.startsWith('■')){
+    const cut=raw.indexOf('：'),stop=cut<0?raw.length:cut+1;
+    const sub=document.createElement('span');sub.className='echo-inline';
+    sub.textContent=raw.slice(0,stop);p.append(sub,raw.slice(stop));
+  }else p.textContent=raw;
+  group.append(p);
+ }
+ box.replaceChildren(group);
+}
+function layoutEcho(chapter,box){
+ const pages=[];
+ let page;
+ const newPage=heading=>{page={heading,items:[]};pages.push(page)};
+ const fits=()=>{printEcho(box,chapter,page);return box.scrollHeight<=box.clientHeight+1};
+ const story=chapter.story;
+ for(let step=0;step<story.length;step++){
+  const {speaker,text}=story[step];
+  if(!page||speaker||text.startsWith('■')||story[step-1]?.bgUrl!==story[step].bgUrl)newPage(speaker);
+  let start=0;
+  do{
+   const item={step,start,end:text.length};
+   page.items.push(item);
+   if(fits()||!box.clientHeight||!box.clientWidth||!text.length)break;
+   // 已有完整段落時優先換頁，只有單段比整頁還長才依句意拆分。
+   if(page.items.length>1){page.items.pop();newPage('');continue}
+   const chars=Array.from(text.slice(start));let lo=1,hi=chars.length;
+   while(lo+1<hi){
+     const m=(lo+hi)>>1;
+     item.end=start+chars.slice(0,m).join('').length;
+     if(fits())lo=m;else hi=m;
+   }
+   let cut=lo;
+   for(const re of [/[。！？…」』]/,/[，、；：]/]){
+    let j=lo;
+    while(j>lo*.45&&(!re.test(chars[j-1])||/[，。、！？；：」』…]/.test(chars[j])))j--;
+    if(j>lo*.45){cut=j;break}
+   }
+   while(cut>1&&(/[，。！？、；：」』…]/.test(chars[cut])||/[「『（]/.test(chars[cut-1])))cut--;
+   item.end=start+chars.slice(0,cut).join('').length;start=item.end;
+   if(start<text.length)newPage('');
+  }while(start<text.length)
+ }
+ return pages;
+}
+function renderEcho(offset){
+ const chapter=chaptersData[currentChapterIndex],box=document.getElementById('content-text');
+ document.getElementById('echo-title').textContent=chapter.title.replace(/^✦\s*/,'');
+ const css=getComputedStyle(box),key=[box.clientWidth,box.clientHeight,css.fontSize,css.lineHeight].join('/');
+ if(echoBook?.chapter!==chapter||echoBook.size!==key){
+   echoBook={chapter,size:key,pages:layoutEcho(chapter,box),index:0};
+ }
+ const pages=echoBook.pages;
+ const at=Math.max(0,Math.min(offset,chapter.story[currentStepIndex].text.length-1));
+ echoBook.index=Math.max(0,pages.findIndex(p=>p.items.some(x=>x.step===currentStepIndex&&x.start<=at&&(x.end>at||x.end===x.start))));
+ const page=echoCurrent(),first=page.items[0];
+ currentStepIndex=first.step;pageOffset=first.start;
+ const num=echoBook.index+1;
+ document.getElementById('echo-heading').style.setProperty('--read',(100*num/pages.length)+'%');
+ document.getElementById('progress-tag').textContent=num+' / '+pages.length+' 頁';
+ document.getElementById('prevLine').disabled=num===1;
+ document.getElementById('nextLine').textContent=num===pages.length?'讀完本篇  ›':'下一頁  ›';
+ document.getElementById('speaker-name').textContent='';
+ printEcho(box,chapter,page);box.scrollTop=0;
+ parts=[page.items.map(x=>chapter.story[x.step].text.slice(x.start,x.end)).join('\n\n')];part=0;
+ fullTextToType=parts[0];clearInterval(typingTimer);isTyping=false;
+ showPortrait(chapter.story[first.step]);hideChapterCompleteExit();
+ applyBackgroundSmoothly(chapter.story[first.step].bgUrl);
+ storePosition();trackChapterProgress();
+ if(isAuto)scheduleAutoNext();
+}
+function moveEcho(delta){
+ const next=echoBook.pages[echoBook.index+delta];
+ if(!next){if(delta>0){stopAuto();showChapterCompleteExit()}return}
+ const first=next.items[0];currentStepIndex=first.step;renderStep(first.start);
+}
+// 從全圖返回或內嵌視窗大小改變時，以原文位置重排，保留目前閱讀點。
+if('ResizeObserver' in window){
+ const area=document.getElementById('content-text');
+ new ResizeObserver(()=>{
+  if(!echoBook||!hasScene||entranceOnly||activeMusicItem||readerClosed||!onEcho()||!area.clientHeight)return;
+  if(document.getElementById('chapter-complete-exit').style.display==='block')return;
+  const css=getComputedStyle(area);
+  if(echoBook.size!==[area.clientWidth,area.clientHeight,css.fontSize,css.lineHeight].join('/'))renderStep(pageOffset);
+ }).observe(area);
+}
 let part=0,parts=[],pageOffset=0;
 function paginate(data,offset){
  const box=document.getElementById('content-text'),story=chaptersData[currentChapterIndex];
@@ -4101,7 +4303,7 @@ window.addEventListener('resize',()=>{
  clearTimeout(reflowTimer);
  reflowTimer=setTimeout(()=>{
   if(!hasScene||entranceOnly||activeMusicItem||readerClosed||modalUp()||document.body.classList.contains('vn-ui-hidden')||document.getElementById('chapter-complete-exit').style.display==='block')return;
-  renderStep(pageOffset);finishTyping();
+  renderStep(pageOffset);if(!onEcho())finishTyping();
  },140);
 });
 
@@ -4140,7 +4342,9 @@ function finishTyping(){
       const speakerEl = document.getElementById('speaker-name');
       const dialogueBox = document.getElementById('dialogue-box');
       const contentTextEl = document.getElementById('content-text');
-speakerEl.textContent=data.speaker?.trim()||'';
+      setReadingLayout(chaptersData[currentChapterIndex],data);
+      if(onEcho())return renderEcho(offset);
+      speakerEl.textContent=data.speaker?.trim()||'';
       paginate(data,offset);
 
       showPortrait(data);
@@ -4212,6 +4416,7 @@ speakerEl.textContent=data.speaker?.trim()||'';
       if (musicPanel && musicPanel.style.display === 'flex') return;
 
       const story = getCurrentStory();
+      if(onEcho())return moveEcho(1);
       if(part+1<parts.length){renderStep(pageOffset+parts[part].length);return}
       if (currentStepIndex < story.length - 1) {
         currentStepIndex++;
@@ -4227,6 +4432,7 @@ speakerEl.textContent=data.speaker?.trim()||'';
       const musicPanel = document.getElementById('music-stage-panel');
       if (musicPanel && musicPanel.style.display === 'flex') return;
 
+      if(onEcho())return moveEcho(-1);
       if(part>0){renderStep(pageOffset-parts[part-1].length);return}
       if (currentStepIndex > 0) {
         currentStepIndex--;
@@ -4289,7 +4495,7 @@ function signArtwork(viewId,source,backup){
       if (!isAuto) return;
       if (autoTimer) clearTimeout(autoTimer);
       
-      const wait=Math.max(2000, Math.min(11500,Array.from(fullTextToType).length*85));
+      const wait=Math.max(2000, Math.min(onEcho()?32000:11500,Array.from(fullTextToType).length*85));
       autoTimer=setTimeout(()=>{
         if(!isAuto)return;
         const before=currentStepIndex,oldPart=part;
@@ -4336,13 +4542,14 @@ function signArtwork(viewId,source,backup){
       }
 
       const story = getCurrentStory();
-      for (let i = 0; i <= currentStepIndex; i++) {
+      const lastEcho=echoCurrent()?.items.at(-1);
+      for(let i=0;i<=(lastEcho?.step??currentStepIndex);i++){
         const item = story[i];
         const logItem = document.createElement('div');
         logItem.className = 'log-item';
         logItem.innerHTML = `
           ${item.speaker ? `<div style="font-size:0.85rem; color:var(--pale); font-weight:bold; margin-bottom:4px;">${item.speaker}</div>` : ''}
-          <div class="log-text">${i===currentStepIndex?parts.slice(0,part+1).join(''):item.text}</div>
+          <div class="log-text">${lastEcho ? (i===lastEcho.step?item.text.slice(0,lastEcho.end):item.text) : (i===currentStepIndex?parts.slice(0,part+1).join(''):item.text)}</div>
         `;
         logBody.appendChild(logItem);
       }
@@ -4474,7 +4681,7 @@ function signArtwork(viewId,source,backup){
     }
 
     function launchFlameMusicMode(musicItem) {
-      theatreStage.classList.add('performing');castVersion++;spriteQueue=[];sceneQueue=[];
+      theatreStage.classList.remove('echo-reading');theatreStage.classList.add('performing');castVersion++;spriteQueue=[];sceneQueue=[];
       const _panel=document.getElementById('music-stage-panel'); if(_panel) _panel.classList.toggle('shorts-mode',(musicItem.type||'')==='shorts');
       if (isAuto) stopAuto();
       currentModalTab = 'flame'; // 記錄當前停留分頁
