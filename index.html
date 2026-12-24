@@ -508,6 +508,11 @@ body.modal-open,body.vn-open{touch-action:auto!important;height:auto!important}
 .gallery-switch{gap:1.5rem;margin:0 0 1rem}
 .gallery-switch button{color:#bbb9c0;min-height:44px;letter-spacing:.05em}
 .gallery-switch button[aria-pressed=true]{color:var(--gold);font-weight:bold}
+.gallery-switch{gap:clamp(.6rem,4vw,1.5rem)}
+.gallery-switch button,.gallery-switch .gallery-periodic{white-space:nowrap;flex-shrink:0}
+.gallery-switch .gallery-periodic{display:inline-flex;align-items:center;margin-left:auto;min-height:44px;color:var(--pale);font:inherit;font-weight:650;letter-spacing:.05em}
+.gallery-switch .gallery-periodic:hover,.gallery-switch .gallery-periodic:focus-visible{color:var(--gold)}
+@media(max-width:360px){.gallery-switch{gap:.5rem}.gallery-switch button,.gallery-switch .gallery-periodic{font-size:.9rem;letter-spacing:0}}
 .gallery-find{background:var(--ink);color:var(--paper);border:1px solid #f1e2cf50;font:inherit;min-height:46px;padding:.6rem .9rem;border-radius:4px;width:100%;min-width:0}
 .gallery-find::placeholder{color:var(--dim)}
 #panel-gallery details summary{font-weight:500;padding:.6rem 0;font-size:.95rem;color:var(--gold)}
@@ -845,7 +850,7 @@ body.modal-open,body.vn-open{touch-action:auto!important;height:auto!important}
     <div class="bar">
        <button class="tool" id="to-menu" title="導覽" aria-label="返回導覽" data-panel="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
        <h2 id="panel-name" tabindex="-1"></h2>
-       <button class="tool" onclick="closePanel()" aria-label="關閉面板"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+       <button class="tool" id="panel-close" onclick="closePanel()" aria-label="關閉導覽" title="關閉導覽"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
     </div>
     <div class="folio-inner">
        <section id="panel-menu" hidden>
@@ -929,7 +934,7 @@ body.modal-open,body.vn-open{touch-action:auto!important;height:auto!important}
           </div>
        </section>
        <section id="panel-gallery" hidden>
-          <div class="gallery-switch"><button aria-pressed="true" onclick="switchGallery(false)">角色圖鑑</button><button aria-pressed="false" onclick="switchGallery(true)">怪獸圖鑑</button></div>
+          <div class="gallery-switch"><button aria-pressed="true" onclick="switchGallery(false)">角色圖鑑</button><button aria-pressed="false" onclick="switchGallery(true)">怪獸圖鑑</button><a href="periodic.html" target="_blank" rel="noopener" class="gallery-periodic">元素週期表</a></div>
           <div id="character-gallery"><input type="search" class="gallery-find" id="gallery-find" aria-label="搜尋角色" placeholder="搜尋角色、陣營或篇章" oninput="filterCharacters()">
                     <div class="filter-result" id="filter-result" role="status"></div>
                     <details><summary>按陣營或能力篩選</summary><div class="char-filter-container"><div class="filter-group">
@@ -1056,7 +1061,6 @@ body.modal-open,body.vn-open{touch-action:auto!important;height:auto!important}
                     <div class="avatar-item" data-key="dirtywolf" onclick="openMonsterModal('dirtywolf')"><img loading="lazy" decoding="async" data-src="images/dirtywolf.webp" alt="汙濁狼-獸型"><span class="avatar-label">汙濁狼-獸型</span></div>
                     <div class="avatar-item" data-key="elezero" onclick="openMonsterModal('elezero')"><img loading="lazy" decoding="async" data-src="images/elezero.webp" alt="紫電零式"><span class="avatar-label">紫電零式</span></div>
                 </div></div>
-          <a href="periodic.html" target="_blank" rel="noopener" class="inline">查看元素週期表與人物關係</a>
        </section>
        <section id="panel-play" hidden>
           <button class="story-intro" aria-label="聽夥伴說話，點一下換下一句"></button>
@@ -3489,26 +3493,72 @@ function loadPictures(group){
    img.src=img.dataset.src;img.removeAttribute('data-src');
  });
 }
-function openPanel(page){
- if(!Object.prototype.hasOwnProperty.call(panelNames,page))return;
- if(shelf.hidden)panelOpener=document.activeElement;
+// Drawer hierarchy: the menu is always the root, even when opened from a desktop shortcut.
+const panelTrail=[];
+const panelScroller=shelf.querySelector('.folio-inner');
+function capturePanel(){
+ const page=shelf.dataset.page;
+ const focus=document.activeElement;
+ return {page,scroll:panelScroller.scrollTop,
+   opener:focus&&byId('panel-'+page)?.contains(focus)?focus:null,
+   news:page==='news'?{index:currentSlideIndex,manual:newsManual}:null};
+}
+function rootMenuState(){return {page:'menu',scroll:0,opener:null,news:null}}
+function showPanel(page,restore=null,record=true){
  shelf.dataset.page=page;
  shelf.hidden=false;
  siteRoot.inert=true;
  byId('panel-name').textContent=panelNames[page];
  byId('to-menu').hidden=page==='menu';
+ const close=byId('panel-close'),caption=page==='menu'?'關閉導覽':'返回上一層';
+ close.setAttribute('aria-label',caption);close.title=caption;
  shelf.querySelectorAll('section').forEach(s=>s.hidden=s.id!=='panel-'+page);
  if(page==='gallery')filterCharacters();
  if(page==='play'&&!lastLine)nextLine();
  loadPictures(byId('panel-'+page));
- shelf.querySelector('.folio-inner').scrollTop=0;
- byId('panel-name').focus({preventScroll:true});
- if(page==='news')updateSlidePosition();
- else endNewsSession();
- gtag('event','Section_Open',{source:'homepage',item_name:page});
+ if(page==='news'){
+   if(restore?.news){newsManual=restore.news.manual;updateSlidePosition(restore.news.index)}
+   else updateSlidePosition();
+ }else endNewsSession();
+ const focus=restore?.opener;
+ if(focus?.isConnected&&focus.getClientRects().length&&!focus.closest('[inert]'))focus.focus({preventScroll:true});
+ else byId('panel-name').focus({preventScroll:true});
+ panelScroller.scrollTop=restore?.scroll||0;
+ // Only explicit openings are new section-open events. Returning to an existing view restores its state.
+ if(record)gtag('event','Section_Open',{source:'homepage',item_name:page});
+}
+function openPanel(page){
+ if(!Object.prototype.hasOwnProperty.call(panelNames,page))return;
+ if(shelf.hidden){
+   panelOpener=document.activeElement;
+   panelTrail.length=0;
+   if(page!=='menu')panelTrail.push(rootMenuState());
+ }else{
+   if(shelf.dataset.page===page)return;
+   if(page==='menu'){
+      // The top-left menu control jumps to the root, rather than putting the menu in history.
+      const menu=panelTrail.find(x=>x.page==='menu')||rootMenuState();
+      panelTrail.length=0;
+      showPanel('menu',menu,true);
+      return;
+   }
+   panelTrail.push(capturePanel());
+ }
+ showPanel(page);
 }
 function closePanel(){
+ if(shelf.hidden)return;
+ if(shelf.dataset.page!=='menu'){
+   const previous=panelTrail.pop()||rootMenuState();
+   showPanel(previous.page,previous,false);
+   return;
+ }
+ dismissPanel();
+}
+function dismissPanel(){
+ if(shelf.hidden)return;
  endNewsSession();
+ panelTrail.length=0;
  shelf.hidden=true;siteRoot.inert=false;
  if(panelOpener?.isConnected)panelOpener.focus({preventScroll:true});
  panelOpener=null;
@@ -3519,7 +3569,7 @@ function switchGallery(monsters){
  document.querySelectorAll('.gallery-switch button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===Number(monsters))));
  loadPictures(byId('panel-gallery'));
 }
-shelf.addEventListener('click',e=>{if(e.target===shelf)closePanel()});
+shelf.addEventListener('click',e=>{if(e.target===shelf)dismissPanel()});
 document.addEventListener('click',e=>{
  const button=e.target.closest('[data-panel]');
  if(button)openPanel(button.dataset.panel);
@@ -3607,7 +3657,7 @@ window.addEventListener('keydown',e=>{
     'fortune-modal':closeFortuneModal,'modal-music-select':closeMusicSelectModal,
     'schedule-modal':closeScheduleModal,'vn-modal':closeVNModal
    })[modal.id]();
-   else if(!shelf.hidden)closePanel();
+   else if(!shelf.hidden)dismissPanel();
    else if(document.body.classList.contains('ui-hidden'))toggleUI();
    return;
  }

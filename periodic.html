@@ -2,7 +2,7 @@
 <html lang="zh-TW">
 <head>
         <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-EJ6S8VYWPY"></script>
+<script>if(/^https?:$/.test(location.protocol)&&!["localhost","127.0.0.1","[::1]"].includes(location.hostname)){const g=document.createElement("script");g.async=true;g.src="https://www.googletagmanager.com/gtag/js?id=G-EJ6S8VYWPY";document.head.append(g)}</script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -26,10 +26,23 @@
     <meta name="twitter:description" content="探索全體角色關係圖譜與三大陸地理脈絡，點擊節點查看角色與羈絆。">
     <meta name="twitter:image" content="https://rhoxdra.github.io/intro/images/og-banner.webp">
     <style>
+/* 《無限元素》共用配色。直接修改下面六個顏色可套用於首頁、選篇和閱讀介面。
+   首頁插畫只需替換 images/background.webp。 */
+:root{
+  --gold:#ff974d;       /* 主要按鈕、選取狀態與 NEW */
+  --pale:#ffc783;       /* 暖色高光 */
+  --ink:#100e0e;        /* 最深底色 */
+  --panel:#211b19;      /* 選單與面板 */
+  --paper:#fff3e4;      /* 主文字 */
+  --dim:#d9c9bd;        /* 次要文字 */
+  --line:color-mix(in srgb,var(--paper) 20%,transparent);
+}
+
+
         * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-            background-color: #151314; color: #ede5d8; overflow: hidden; width: 100vw; height: 100vh;
+            background-color: var(--ink); color: var(--paper); overflow: hidden; width: 100vw; height: 100vh;
             position: relative;
         }
 
@@ -58,115 +71,115 @@
 
         /* 頂部標題與模式切換按鈕 */
         .header-title-box { position: absolute; top: 20px; left: 24px; z-index: 10; pointer-events: none; }
-        .main-title { font-size: 1.8rem; font-weight: 800; color: #e07b46; letter-spacing: 2px; text-shadow: 0 0 20px rgba(224, 123, 70, 0.6), 0 2px 4px rgba(0,0,0,0.8); }
-        .sub-title { font-size: 0.85rem; color: #d6cbbe; margin-top: 4px; letter-spacing: 1px; text-shadow: 0 2px 4px rgba(0,0,0,0.8); }
+        .main-title { font-size: 1.8rem; font-weight: 800; color: var(--gold); letter-spacing: 2px; text-shadow: 0 0 20px color-mix(in srgb,var(--gold) 60%,transparent), 0 2px 4px rgba(0,0,0,0.8); }
+        .sub-title { font-size: 0.85rem; color: var(--dim); margin-top: 4px; letter-spacing: 1px; text-shadow: 0 2px 4px rgba(0,0,0,0.8); }
 
         .view-switch-box {
             margin-top: 10px; pointer-events: auto; display: flex; gap: 8px;
         }
         .view-btn {
-            background: rgba(30, 24, 23, 0.85); border: 1px solid rgba(224, 123, 70, 0.4);
-            border-radius: 6px; padding: 6px 14px; font-size: 0.82rem; font-weight: 700; color: #d6cbbe;
+            background: color-mix(in srgb,var(--panel) 85%,transparent); border: 1px solid color-mix(in srgb,var(--gold) 40%,transparent);
+            border-radius: 6px; padding: 6px 14px; font-size: 0.82rem; font-weight: 700; color: var(--dim);
             cursor: pointer; backdrop-filter: blur(8px); transition: all 0.2s ease;
             box-shadow: 0 4px 12px rgba(0,0,0,0.4);
         }
-        .view-btn:hover { color: #ede5d8; border-color: #e07b46; }
+        .view-btn:hover { color: var(--paper); border-color: var(--gold); }
         .view-btn.active {
-            background: linear-gradient(135deg, #e07b46 0%, #c96532 100%);
-            color: #151314; border-color: #f5a623; box-shadow: 0 0 15px rgba(245, 166, 35, 0.5);
+            background: linear-gradient(135deg, var(--gold) 0%, #c96532 100%);
+            color: var(--ink); border-color: var(--gold); box-shadow: 0 0 15px rgba(245, 166, 35, 0.5);
         }
 
         /* 座標顯示面板 */
         .coords-box {
             position: absolute; top: 20px; right: 24px; z-index: 10;
-            background: rgba(21, 19, 20, 0.88); border: 1px solid rgba(224, 123, 70, 0.35);
+            background: color-mix(in srgb,var(--ink) 88%,transparent); border: 1px solid color-mix(in srgb,var(--gold) 35%,transparent);
             border-radius: 8px; padding: 8px 12px; backdrop-filter: blur(8px);
-            font-size: 0.8rem; font-family: monospace; color: #f5a623; pointer-events: none;
+            font-size: 0.8rem; font-family: monospace; color: var(--gold); pointer-events: none;
             display: flex; flex-direction: column; gap: 4px; text-align: right;
             box-shadow: 0 4px 12px rgba(0,0,0,0.5);
         }
         .coords-item { display: flex; justify-content: space-between; gap: 12px; }
-        .coords-label { color: #d6cbbe; }
+        .coords-label { color: var(--dim); }
 
         /* 地理圖層控制面板 (僅在地理模式顯示) */
         .layer-panel {
             position: absolute; top: 85px; right: 24px; z-index: 10;
-            background: rgba(21, 19, 20, 0.92); border: 1px solid rgba(224, 123, 70, 0.35);
+            background: color-mix(in srgb,var(--ink) 92%,transparent); border: 1px solid color-mix(in srgb,var(--gold) 35%,transparent);
             backdrop-filter: blur(10px); border-radius: 8px; padding: 14px 18px;
-            font-size: 0.8rem; color: #d6cbbe; box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+            font-size: 0.8rem; color: var(--dim); box-shadow: 0 10px 25px rgba(0,0,0,0.6);
             max-width: 220px; transition: opacity 0.3s ease;
         }
         .layer-panel.hidden { display: none; }
-        .layer-panel div.panel-title { font-weight: 700; color: #e07b46; margin-bottom: 8px; letter-spacing: 1px; border-bottom: 1px solid rgba(224, 123, 70, 0.3); padding-bottom: 4px; }
-        .layer-panel label { display: flex; align-items: center; margin-bottom: 6px; cursor: pointer; color: #ede5d8; }
-        .layer-panel label:hover { color: #f5a623; }
-        .layer-panel input { margin-right: 8px; accent-color: #e07b46; cursor: pointer; }
+        .layer-panel div.panel-title { font-weight: 700; color: var(--gold); margin-bottom: 8px; letter-spacing: 1px; border-bottom: 1px solid color-mix(in srgb,var(--gold) 30%,transparent); padding-bottom: 4px; }
+        .layer-panel label { display: flex; align-items: center; margin-bottom: 6px; cursor: pointer; color: var(--paper); }
+        .layer-panel label:hover { color: var(--gold); }
+        .layer-panel input { margin-right: 8px; accent-color: var(--gold); cursor: pointer; }
 
         .btn-group { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
         .action-btn {
-            width: 100%; padding: 6px 0; background: rgba(224, 123, 70, 0.2);
-            border: 1px solid rgba(224, 123, 70, 0.4); border-radius: 4px; color: #e07b46;
+            width: 100%; padding: 6px 0; background: color-mix(in srgb,var(--gold) 20%,transparent);
+            border: 1px solid color-mix(in srgb,var(--gold) 40%,transparent); border-radius: 4px; color: var(--gold);
             font-size: 0.75rem; font-weight: 700; cursor: pointer; transition: all 0.2s;
         }
-        .action-btn:hover { background: rgba(224, 123, 70, 0.35); color: #ede5d8; }
-        .action-btn.active { background: linear-gradient(135deg, #e07b46, #c96532); color: #151314; box-shadow: 0 0 10px rgba(224, 123, 70, 0.6); }
+        .action-btn:hover { background: color-mix(in srgb,var(--gold) 35%,transparent); color: var(--paper); }
+        .action-btn.active { background: linear-gradient(135deg, var(--gold), #c96532); color: var(--ink); box-shadow: 0 0 10px color-mix(in srgb,var(--gold) 60%,transparent); }
 
         /* 週期表圖例 (僅在週期表模式顯示) */
         .legend-box {
             position: absolute; bottom: 40px; left: 24px; z-index: 10;
-            background: rgba(21, 19, 20, 0.88); border: 1px solid rgba(224, 123, 70, 0.35);
+            background: color-mix(in srgb,var(--ink) 88%,transparent); border: 1px solid color-mix(in srgb,var(--gold) 35%,transparent);
             border-radius: 12px; padding: 12px 16px; backdrop-filter: blur(8px);
             font-size: 0.78rem; display: flex; gap: 16px; align-items: center;
             max-width: 90vw; overflow-x: auto; transition: opacity 0.3s ease;
             box-shadow: 0 4px 16px rgba(0,0,0,0.5);
         }
         .legend-box.hidden { display: none; }
-        .legend-item { display: flex; align-items: center; gap: 6px; color: #ede5d8; white-space: nowrap; }
+        .legend-item { display: flex; align-items: center; gap: 6px; color: var(--paper); white-space: nowrap; }
         .legend-line { width: 20px; height: 3px; border-radius: 2px; }
 
         /* 側邊抽屜 */
         .info-drawer {
             position: absolute; top: 0; right: -100%; width: 100%; max-width: 420px; height: 100%;
-            background: rgba(25, 21, 21, 0.96); border-left: 1px solid rgba(224, 123, 70, 0.4);
+            background: rgba(25, 21, 21, 0.96); border-left: 1px solid color-mix(in srgb,var(--gold) 40%,transparent);
             backdrop-filter: blur(12px); z-index: 20; padding: 30px 24px;
             display: flex; flex-direction: column; transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-            box-shadow: -10px 0 30px rgba(0, 0, 0, 0.8); overflow-y: auto; color: #ede5d8;
+            box-shadow: -10px 0 30px rgba(0, 0, 0, 0.8); overflow-y: auto; color: var(--paper);
         }
         .info-drawer.open { right: 0; }
-        .close-btn { position: absolute; top: 20px; right: 20px; background: none; border: none; color: #d6cbbe; font-size: 1.5rem; cursor: pointer; padding: 10px; z-index: 30; }
-        .close-btn:hover { color: #e07b46; }
+        .close-btn { position: absolute; top: 20px; right: 20px; background: none; border: none; color: var(--dim); font-size: 1.5rem; cursor: pointer; padding: 10px; z-index: 30; }
+        .close-btn:hover { color: var(--gold); }
 
         .drawer-avatar {
             width: 80px; height: 80px; border-radius: 50%; object-fit: cover;
-            border: 2px solid #e07b46; box-shadow: 0 4px 16px rgba(0,0,0,0.6);
+            border: 2px solid var(--gold); box-shadow: 0 4px 16px rgba(0,0,0,0.6);
             margin-bottom: 12px;
         }
 
         .drawer-badge {
-            display: inline-block; background: rgba(224, 123, 70, 0.2); border: 1px solid rgba(224, 123, 70, 0.4);
-            color: #e07b46; font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 6px; margin-bottom: 8px; align-self: flex-start;
+            display: inline-block; background: color-mix(in srgb,var(--gold) 20%,transparent); border: 1px solid color-mix(in srgb,var(--gold) 40%,transparent);
+            color: var(--gold); font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 6px; margin-bottom: 8px; align-self: flex-start;
         }
-        .drawer-title { font-size: 1.5rem; font-weight: 800; color: #ede5d8; margin-bottom: 6px; }
+        .drawer-title { font-size: 1.5rem; font-weight: 800; color: var(--paper); margin-bottom: 6px; }
         .drawer-quote {
-            font-size: 0.88rem; font-style: italic; color: #f5a623; margin: 10px 0 16px; padding: 8px 12px;
-            background: rgba(21, 19, 20, 0.6); border-left: 3px solid #e07b46; border-radius: 0 6px 6px 0; line-height: 1.5;
+            font-size: 0.88rem; font-style: italic; color: var(--gold); margin: 10px 0 16px; padding: 8px 12px;
+            background: color-mix(in srgb,var(--ink) 60%,transparent); border-left: 3px solid var(--gold); border-radius: 0 6px 6px 0; line-height: 1.5;
         }
-        .drawer-content { font-size: 0.92rem; line-height: 1.7; color: #d6cbbe; white-space: pre-line; border-top: 1px solid rgba(224, 123, 70, 0.2); padding-top: 16px; margin-bottom: 24px; }
+        .drawer-content { font-size: 0.92rem; line-height: 1.7; color: var(--dim); white-space: pre-line; border-top: 1px solid color-mix(in srgb,var(--gold) 20%,transparent); padding-top: 16px; margin-bottom: 24px; }
         
         .drawer-btn-group { display: flex; flex-direction: column; gap: 10px; margin-top: auto; }
         .buy-book-btn {
-            display: block; width: 100%; padding: 12px; background: linear-gradient(135deg, #e07b46 0%, #c96532 100%);
-            border: none; border-radius: 10px; color: #151314; font-size: 0.95rem; font-weight: 800;
-            text-align: center; text-decoration: none; box-shadow: 0 4px 12px rgba(224, 123, 70, 0.35); transition: all 0.25s ease;
+            display: block; width: 100%; padding: 12px; background: linear-gradient(135deg, var(--gold) 0%, #c96532 100%);
+            border: none; border-radius: 10px; color: var(--ink); font-size: 0.95rem; font-weight: 800;
+            text-align: center; text-decoration: none; box-shadow: 0 4px 12px color-mix(in srgb,var(--gold) 35%,transparent); transition: all 0.25s ease;
         }
-        .buy-book-btn:hover { background: linear-gradient(135deg, #f5a623 0%, #e07b46 100%); transform: translateY(-2px); color: #ede5d8; }
+        .buy-book-btn:hover { background: linear-gradient(135deg, var(--gold) 0%, var(--gold) 100%); transform: translateY(-2px); color: var(--paper); }
 
         .home-btn {
-            display: block; width: 100%; padding: 12px; background: rgba(21, 19, 20, 0.8);
-            border: 1px solid rgba(224, 123, 70, 0.4); border-radius: 10px; color: #d6cbbe; font-size: 0.95rem; font-weight: 700;
+            display: block; width: 100%; padding: 12px; background: color-mix(in srgb,var(--ink) 80%,transparent);
+            border: 1px solid color-mix(in srgb,var(--gold) 40%,transparent); border-radius: 10px; color: var(--dim); font-size: 0.95rem; font-weight: 700;
             text-align: center; text-decoration: none; box-shadow: 0 4px 12px rgba(0,0,0,0.4); transition: all 0.25s ease;
         }
-        .home-btn:hover { background: rgba(224, 123, 70, 0.2); color: #ede5d8; border-color: #e07b46; }
+        .home-btn:hover { background: color-mix(in srgb,var(--gold) 20%,transparent); color: var(--paper); border-color: var(--gold); }
 
         .hint-text { position: absolute; bottom: 18px; left: 24px; z-index: 10; font-size: 0.75rem; color: #a89f91; pointer-events: none; }
 
@@ -251,6 +264,127 @@
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<style>
+/* Only interface styling: original canvas / graph / map is untouched. */
+:root{--edge:clamp(18px,3.3vw,52px)}
+html,body{width:100%;height:100%;margin:0;overflow:clip;overscroll-behavior:none;font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif}
+body{height:100dvh}
+button,a,input,select{font-family:inherit;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--pale);outline-offset:3px}
+.header-title-box{position:absolute;inset:0 0 auto 0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:max(12px,env(safe-area-inset-top)) var(--edge) 10px;background:linear-gradient(180deg,#100e0ef2,#100e0ebf);border-bottom:1px solid var(--line);pointer-events:none;text-shadow:0 1px 6px #0809129c}
+.brand-title{display:flex;align-items:center;gap:19px;min-width:0;flex:1}
+.emblem{display:flex;align-items:center;gap:11px;flex:none;text-decoration:none;color:var(--paper);pointer-events:auto;user-select:none;filter:drop-shadow(0 2px 4px #0005)}
+.emblem svg{width:3.85rem;color:var(--gold);display:block;flex:none}
+.emblem span{font:900 .94rem/.93 "Arial Black",Arial,sans-serif;letter-spacing:.095em;transform:skew(-7deg)}
+.main-title{display:block;color:var(--paper);font-size:clamp(17px,1.7vw,25px);font-weight:700;letter-spacing:.1em;white-space:nowrap;text-shadow:none;border-left:1px solid var(--line);padding-left:19px}
+.sub-title{display:none!important}
+.view-switch-box{display:flex;align-items:center;justify-content:flex-end;gap:clamp(12px,1.8vw,29px);margin:0;flex-wrap:wrap;pointer-events:auto}
+.view-btn,.top-home,.map-finder{font-family:inherit;color:var(--paper);border:0;background:transparent;border-radius:0;box-shadow:none;backdrop-filter:none;min-height:43px;font-size:.92rem;font-weight:650;letter-spacing:.08em;padding:6px 0;white-space:nowrap}
+.view-btn{border-bottom:2px solid transparent}
+.view-btn.active,.view-btn.active:hover{color:var(--gold);border-color:var(--gold);background:transparent;box-shadow:none}
+.view-btn:hover,.top-home:hover,.map-finder:hover{color:var(--gold);background:transparent}
+.top-home{display:inline-flex;align-items:center;text-decoration:none;padding-left:16px;border-left:1px solid var(--line)}
+.map-finder{border-bottom:1px solid var(--line);background:#100e0e99;font-size:.85rem;font-weight:500;padding:6px 8px;min-height:35px;max-width:166px;letter-spacing:.04em}
+.map-finder option{background:var(--panel);color:var(--paper)}
+.coords-box{top:82px;right:var(--edge);border:0;border-right:1px solid var(--line);background:#100e0e99;border-radius:0;box-shadow:none;backdrop-filter:none;padding:8px 12px;font-size:.73rem}
+.layer-panel{top:151px;right:var(--edge);background:linear-gradient(145deg,#211b19f3,#100e0ef5);border:0;border-left:1px solid var(--line);border-radius:0;box-shadow:-15px 0 35px #0004;backdrop-filter:blur(12px);max-height:calc(100dvh - 265px);overflow:auto;max-width:240px;padding:15px 18px}
+.layer-panel div.panel-title{color:var(--pale);border-bottom:1px solid var(--line);padding:0 0 8px;font-weight:700;letter-spacing:.11em}
+.layer-panel label{min-height:29px;font-size:.84rem}
+.layer-panel .action-btn{border:0;border-bottom:1px solid var(--line);border-radius:0;color:var(--pale);background:none;box-shadow:none;text-align:left;padding:9px 0;min-height:39px;letter-spacing:.04em}
+.layer-panel .action-btn:hover,.layer-panel .action-btn.active{color:var(--gold)}
+.legend-box{left:var(--edge);bottom:36px;max-width:calc(100% - 2 * var(--edge));gap:16px;flex-wrap:wrap;padding:8px 0;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;backdrop-filter:none;box-shadow:none;text-shadow:0 1px 5px #000;overflow:visible;font-size:.8rem}
+.legend-line{width:18px;height:2px;border-radius:0}
+.legend-item{gap:6px}
+.hint-text{bottom:13px;left:var(--edge);font-size:.76rem;letter-spacing:.045em;color:var(--dim);text-shadow:0 1px 6px #000}
+.info-drawer{background:linear-gradient(145deg,color-mix(in srgb,var(--panel) 96%,transparent),color-mix(in srgb,var(--ink) 98%,transparent) 58%);backdrop-filter:blur(24px);border-left:1px solid var(--line);box-shadow:-24px 0 100px #0604104d;padding:22px 25px 28px!important;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--gold) 40%,transparent) transparent;user-select:text;-webkit-user-select:text}
+.info-drawer .close-btn{background:none;border:0;color:var(--dim);border-radius:0;font-size:1.25rem;min-width:44px;min-height:44px}
+.drawer-avatar{border:1px solid var(--line);box-shadow:none}
+.drawer-title{font-size:1.48rem;letter-spacing:.075em;border-bottom:1px solid var(--line);padding-bottom:13px}
+.drawer-badge{background:transparent;border:0!important;padding:0;font-size:.8rem;letter-spacing:.11em;border-radius:0}
+.drawer-content{line-height:1.87;color:var(--dim);font-size:.95rem;border-top:0;padding-top:0;user-select:text;-webkit-user-select:text}
+.drawer-quote{border-left:2px solid var(--gold);border-radius:0;background:#ffffff08;line-height:1.75;font-size:.95rem;font-style:normal;color:var(--pale)}
+.drawer-btn-group a{border:0;border-bottom:1px solid var(--line);border-radius:0;background:none!important;color:var(--paper)!important;padding:10px 0;letter-spacing:.05em;box-shadow:none;text-decoration:none}
+.drawer-btn-group a:hover{color:var(--gold)!important;transform:none}
+.drawer-btn-group a[href*="myship"],.drawer-btn-group a[href*="bookwalker"]{background:linear-gradient(110deg,var(--pale),var(--gold) 76%)!important;color:var(--ink)!important;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%);border:0;letter-spacing:.07em;text-shadow:none}
+.drawer-btn-group a[href*="myship"]:hover,.drawer-btn-group a[href*="bookwalker"]:hover{filter:brightness(1.1)}
+.close-btn:hover{color:var(--gold)}
+@media(max-width:1050px){
+ .header-title-box{gap:10px}
+ .brand-title{gap:12px}
+ .brand-title .main-title{padding-left:12px}
+ .emblem svg{width:43px}.emblem span{font-size:11.5px}
+ .view-switch-box{gap:14px}
+}
+@media(max-width:870px),(max-height:540px){
+ :root{--edge:14px}
+ .header-title-box{inset:0 0 auto 0;flex-direction:column;align-items:stretch;gap:5px;padding:9px var(--edge) 5px}
+ .brand-title{gap:11px}
+ .brand-title .main-title{font-size:16px!important;letter-spacing:.07em;display:block}
+ .emblem{gap:6px}
+ .emblem svg{width:43px}.emblem span{font-size:11.5px}
+ .view-switch-box{gap:9px;justify-content:flex-start;margin:0}
+ .view-btn,.top-home,.map-finder{min-height:35px;font-size:.79rem;letter-spacing:.035em;padding:4px 0}
+ .map-finder{font-size:16px;max-width:140px;padding:2px 5px}
+ .top-home{margin-left:auto;border:0;min-height:35px}
+ #map-helper{display:block}
+ .tools-open .legend-box:not(.hidden),.tools-open .layer-panel:not(.hidden){background:linear-gradient(145deg,#211b19f5,#100e0ef8);border-radius:0;border:0;border-left:1px solid var(--line);padding:12px 15px;box-shadow:-15px 0 35px #0004}
+ .tools-open .legend-box:not(.hidden){left:14px;bottom:14px;max-width:calc(100% - 28px);gap:10px 18px}
+ .tools-open .layer-panel:not(.hidden){bottom:14px;right:14px;max-height:calc(100dvh - 160px)}
+ .info-drawer{padding:14px 18px max(14px,env(safe-area-inset-bottom))!important}
+ .drawer-avatar{width:65px;height:65px}
+ .drawer-title{font-size:1.25rem;padding-bottom:10px}
+}
+@media(max-width:540px) and (orientation:portrait){
+ .info-drawer{border-radius:0;border:0;border-top:1px solid var(--line);width:100vw!important;max-width:100vw!important;right:0}
+ .view-switch-box{gap:7px}
+ .view-btn,.top-home{font-size:.76rem}
+ .map-finder{font-size:14px;max-width:92px}
+ .top-home{padding-inline:2px}
+}
+@media(max-height:540px) and (orientation:landscape){.header-title-box{flex-direction:row;align-items:center;gap:10px;padding-block:4px}.brand-title{flex:0 1 auto}.brand-title .main-title{font-size:14px!important}.emblem span{display:none}.emblem svg{width:38px}.view-switch-box{justify-content:flex-end;gap:9px}.tools-open .layer-panel:not(.hidden){max-height:calc(100dvh - 75px)}}
+/* Keep navigation fully visible above desktop drawers; existing focus math still applies. */
+@media(min-width:871px) and (min-height:541px){
+ .info-drawer{top:66px;height:calc(100dvh - 66px)!important;max-height:calc(100dvh - 66px)!important}
+}
+@media(min-width:541px) and (max-width:870px) and (min-height:541px){
+ .info-drawer{top:79px;height:calc(100dvh - 79px)!important;max-height:calc(100dvh - 79px)!important}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .info-drawer{top:44px;height:calc(100dvh - 44px)!important;max-height:calc(100dvh - 44px)!important}
+}
+@media(min-width:871px) and (min-height:541px){
+ .legend-box{padding:10px 12px;margin-left:-12px;background:linear-gradient(90deg,#100e0ecf,#100e0e8c);border-bottom:1px solid var(--line)}
+}
+
+</style>
+<style>
+/* Touch devices: avoid live backdrop blur behind the reading panel. */
+@media (pointer:coarse),(max-width:760px){
+ .info-drawer,.layer-panel,.legend-box,.tools-open .layer-panel:not(.hidden),.tools-open .legend-box:not(.hidden){backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+ .info-drawer{background:linear-gradient(145deg,#211b19,#100e0e 58%)}
+}
+#main-canvas{touch-action:none;overscroll-behavior:none}
+.header-title-box{pointer-events:auto}
+button,a,select{touch-action:manipulation}
+.drawer-btn-group a[href*="bookwalker"],.drawer-btn-group a[href*="myship"]{background:linear-gradient(110deg,var(--pale),var(--gold) 76%)!important;color:var(--ink)!important;border:0!important;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%)}
+</style>
+
+<style>
+.drawer-btn-group a[href*="bookwalker"]{
+  --edged:polygon(0 0,100% 0,100% calc(100% - 11px),calc(100% - 11px) 100%,0 100%);
+  position:relative;isolation:isolate;clip-path:var(--edged);
+  color:var(--pale)!important;background:var(--gold)!important;border:0!important;
+  display:flex;align-items:center;justify-content:center;gap:.45em;
+  transition:filter .2s ease;
+}
+.drawer-btn-group a[href*="bookwalker"]::before{
+  content:"";position:absolute;inset:1px;
+  background:color-mix(in srgb,var(--panel) 92%,var(--gold));
+  clip-path:var(--edged);z-index:-1;
+}
+.drawer-btn-group a[href*="bookwalker"] svg{width:1.18em;height:1.18em;flex:none}
+.drawer-btn-group a[href*="bookwalker"]:hover,.drawer-btn-group a[href*="bookwalker"]:focus-visible{filter:brightness(1.12);color:var(--pale)!important}
+</style>
 </head>
 <body>
 
@@ -262,13 +396,13 @@
     <canvas id="main-canvas"></canvas>
 
     <div class="header-title-box">
-        <div id="header-main-title" class="main-title">《無限元素》元素週期表</div>
-        <div id="header-sub-title" class="sub-title">收錄全體角色關係圖譜</div>
+        <div class="brand-title"><a class="emblem" href="index.html" aria-label="無限元素官網"><svg viewBox="0 0 74 36" fill="currentColor" aria-hidden="true"><path d="M5 17 19 2h11l12 15-5 6L26 9h-4L13 19l4 8h8l5-6 5 6-7 7H12L2 22z"/><path d="m39 10 8-8h15l10 12-3 5-14 15H44L32 19l5-6 11 14h4l9-10-4-8h-8l-5 6z"/></svg>
+            <span>ENDLESS<br>ELEMENT</span></a><div id="header-main-title" class="main-title">元素週期表</div><div id="header-sub-title" class="sub-title">收錄全體角色關係圖譜</div></div>
         <div class="view-switch-box">
             <button id="btn-mode-periodic" class="view-btn active" onclick="switchView('periodic')">元素週期表</button>
             <button id="btn-mode-geo" class="view-btn" onclick="switchView('geo')">世界地理圖</button>
             <button id="map-helper" class="view-btn" aria-expanded="false" onclick="toggleTools()">圖例</button>
-            <select id="map-finder" class="map-finder" aria-label="快速尋找角色或地點"></select>
+            <select id="map-finder" class="map-finder" aria-label="快速尋找角色或地點"></select><a class="top-home" href="index.html">返回官網</a>
         </div>
     </div>
 
@@ -292,7 +426,7 @@
 
     <!-- 地理圖圖層面板 -->
     <div id="geo-layers" class="layer-panel hidden">
-        <div class="panel-title">MAP LAYERS</div>
+        <div class="panel-title">地理圖層</div>
         <label><input type="checkbox" id="layer-continents" checked> 大陸與自然地形</label>
         <label><input type="checkbox" id="layer-ocean" checked> 海域洋流標示</label>
         <label><input type="checkbox" id="layer-routes" checked> 航線與道路</label>
@@ -317,15 +451,15 @@
         <div id="drawer-btn-group" class="drawer-btn-group">
     <!-- 兩大導購按鈕並排 -->
     <div style="display: flex; gap: 8px; width: 100%;">
-        <a href="https://www.bookwalker.com.tw/search?v=1147&series_display=1" target="_blank" class="buy-book-btn" onclick="gtag('event', 'Book_Walker_Click', {'source': 'periodic_drawer'});" style="flex: 1; font-size: 0.8rem; padding: 10px 6px; text-align: center;">閱讀故事</a>
-        <a href="https://myship.7-11.com.tw/general/detail/GM2608074156966" target="_blank" class="buy-book-btn" onclick="gtag('event', 'Shop711_Click', {'source': 'periodic_drawer'});" style="flex: 1; font-size: 0.8rem; padding: 10px 6px; text-align: center; background: linear-gradient(135deg, #d97706 0%, #b45309 100%); border-color: #f59e0b;">尋找周邊</a>
+        <a href="https://www.bookwalker.com.tw/search?v=1147&series_display=1" target="_blank" class="buy-book-btn" onclick="gtag('event', 'Book_Walker_Click', {'source': 'periodic_drawer'});" rel="noopener" style="flex:1;min-width:0;min-height:44px;font-size:.94rem;display:flex;align-items:center;justify-content:center;text-align:center;padding:.65rem .4rem;background:var(--panel);color:var(--pale);border-color:var(--gold);"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4h5.8A3.7 3.7 0 0 1 12 7.7V21a4 4 0 0 0-4-3.4H2.5zM21.5 4h-5.8A3.7 3.7 0 0 0 12 7.7V21a4 4 0 0 1 4-3.4h5.5z"/></svg>閱讀原著</a>
+        <a href="https://myship.7-11.com.tw/general/detail/GM2608074156966" target="_blank" class="buy-book-btn" onclick="gtag('event', 'Shop711_Click', {'source': 'periodic_drawer'});" rel="noopener" style="flex:1;min-width:0;min-height:44px;font-size:.94rem;display:flex;align-items:center;justify-content:center;text-align:center;padding:.65rem .4rem;background:var(--gold);color:var(--ink);border-color:var(--gold);text-shadow:none;">角色周邊</a>
     </div>
     <div style="display: flex; gap: 8px; width: 100%;">
-        <a href="https://rhoxdra.github.io/intro/vn_reader.html" target="_blank" rel="noopener noreferrer" class="buy-book-btn" onclick="gtag('event', 'Link_Click', {'link_name': 'vn_reader', 'link_category': 'site', 'source': 'periodic_drawer'});" style="flex: 1; font-size: 0.8rem; padding: 10px 6px; text-align: center; background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%); border-color: #38bdf8;">沉浸劇場</a>
+        <a href="vn_reader.html?view=chapters" target="_blank" rel="noopener noreferrer" class="buy-book-btn" onclick="gtag('event', 'Link_Click', {'link_name': 'vn_reader', 'link_category': 'site', 'source': 'periodic_drawer'});" style="flex: 1; font-size: 0.8rem; padding: 10px 6px; text-align: center; background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%); border-color: #38bdf8;">沉浸劇場</a>
         <a href="https://rhoxdra.github.io/endless-element-quiz/" target="_blank" rel="noopener noreferrer" class="buy-book-btn" onclick="gtag('event', 'Link_Click', {'link_name': 'partner_quiz', 'link_category': 'game', 'source': 'periodic_drawer'});" style="flex: 1; font-size: 0.8rem; padding: 10px 6px; text-align: center; background: linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%); border-color: #a78bfa;">契合測驗</a>
     </div>
     <!-- 返回首頁按鈕 -->
-    <a href="https://rhoxdra.github.io/intro/" class="home-btn">返回《無限元素》首頁</a>
+    <a href="index.html" class="home-btn">返回《無限元素》首頁</a>
 </div>
     </div>
 
@@ -352,8 +486,12 @@
         let currentMouseX = 0, currentMouseY = 0;
 
         function resize() {
-            width = canvas.width = window.innerWidth;
-            height = canvas.height = window.innerHeight;
+            width = window.innerWidth;
+            height = window.innerHeight;
+            const dpr=Math.max(1,Math.min(window.devicePixelRatio||1,2));
+            canvas.width=Math.round(width*dpr);
+            canvas.height=Math.round(height*dpr);
+            ctx.setTransform(dpr,0,0,dpr,0,0);
         }
         window.addEventListener('resize', resize);
         resize();
@@ -379,7 +517,7 @@
                 bgGeo.classList.remove('active');
                 periodicLegend.classList.remove('hidden');
                 geoLayers.classList.add('hidden');
-                mainTitle.innerText = "《無限元素》元素週期表";
+                mainTitle.innerText = "元素週期表";
                 subTitle.innerText = "收錄全體角色關係圖譜";
                 hintBox.innerText = "拖曳平移 ｜ 滾輪縮放 ｜ 點擊節點檢視詳細";
                 
@@ -391,7 +529,7 @@
                 bgGeo.classList.add('active');
                 periodicLegend.classList.add('hidden');
                 geoLayers.classList.remove('hidden');
-                mainTitle.innerText = "《無限元素》世界地理脈絡";
+                mainTitle.innerText = "世界地理圖";
                 subTitle.innerText = "星球「一切」自然地形與空間相對輪廓";
                 hintBox.innerText = "拖曳平移 ｜ 滾輪縮放 ｜ 點擊地點檢視詳細與高亮航線";
                 
@@ -731,157 +869,144 @@ function cachedCoastline(key,make){
         let activeEdge = null;
         let dashOffset = 0;
 
-        function drawArrowHead(x, y, angle, color, scaleFactor) {
-            ctx.save();
-            ctx.translate(x, y);
-            ctx.rotate(angle);
-            ctx.beginPath();
-            ctx.moveTo(0, 0);
-            ctx.lineTo(-10 / scaleFactor, -5 / scaleFactor);
-            ctx.lineTo(-10 / scaleFactor, 5 / scaleFactor);
-            ctx.closePath();
-            ctx.fillStyle = color;
-            ctx.fill();
-            ctx.restore();
+        // Graphic-only customization. Original world coordinates and edge endpoints remain unchanged.
+        const periodicFont='"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif';
+        const portraitCache=new WeakMap();
+        let periodicLabelHits=[];
+        function getPortraitThumb(n){
+          let cached=portraitCache.get(n.avatarImg);
+          if(!cached){const im=n.avatarImg,side=Math.min(im.naturalWidth,im.naturalHeight);if(!side)return im;
+            cached=document.createElement('canvas');cached.width=cached.height=128;
+            const c=cached.getContext('2d');c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
+            c.drawImage(im,(im.naturalWidth-side)/2,(im.naturalHeight-side)/2,side,side,0,0,128,128);portraitCache.set(im,cached)}
+          return cached;
         }
-
+        const periodicNearest=new Map(nodes.map(n=>[n.id,Math.min(...nodes.filter(m=>m!==n).map(m=>Math.hypot(m.x-n.x,m.y-n.y)))]));
+        function drawPeriodicArrow(x,y,angle,color,size,outline){
+          ctx.save();ctx.translate(x,y);ctx.rotate(angle);
+          ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(-size,-size*.46);ctx.lineTo(-size*.77,0);ctx.lineTo(-size,size*.46);ctx.closePath();
+          if(outline){ctx.lineWidth=1.5;ctx.strokeStyle='#100e0e';ctx.stroke()}
+          ctx.fillStyle=color;ctx.fill();ctx.restore();
+        }
         function drawPeriodicNetwork() {
-            ctx.strokeStyle = "rgba(56, 189, 248, 0.04)";
-            ctx.lineWidth = 1;
-            const gridSize = 60;
-            const offsetX = (width / 2 + cameraX) % gridSize;
-            const offsetY = (height / 2 + cameraY) % gridSize;
-            
-            for (let x = offsetX; x < width; x += gridSize) {
-                ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, height); ctx.stroke();
+          ctx.save();
+          // Reuse the original grid coordinates, but keep it restrained.
+          ctx.strokeStyle='rgba(219,197,175,.045)';ctx.lineWidth=1;
+          const gridSize=60, offsetX=(width/2+cameraX)%gridSize,offsetY=(height/2+cameraY)%gridSize;
+          for(let x=offsetX;x<width;x+=gridSize){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,height);ctx.stroke()}
+          for(let y=offsetY;y<height;y+=gridSize){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(width,y);ctx.stroke()}
+          const picked=!!(activeNode||activeEdge), connected=new Set();
+          if(activeNode){connected.add(activeNode.id);for(const e of edges){if(e.from===activeNode.id)connected.add(e.to);if(e.to===activeNode.id)connected.add(e.from)}}
+          if(activeEdge){connected.add(activeEdge.from);connected.add(activeEdge.to)}
+          const highlighted=e=>activeNode?(e.from===activeNode.id||e.to===activeNode.id):activeEdge===e;
+          const portrait=new Map();
+          for(const n of nodes){
+            const selected=activeNode?.id===n.id||(activeEdge&&(activeEdge.from===n.id||activeEdge.to===n.id));
+            const related=picked&&connected.has(n.id);
+            // Larger portraits at normal zoom; dense pairs scale down only enough to retain a visible separation.
+            const desired=selected?26:related?24:Math.min(25,22+Math.max(0,scale-1)*2);
+            const r=Math.max(10,Math.min(desired,periodicNearest.get(n.id)*scale*.5-2.4));
+            portrait.set(n.id,{n,x:width/2+(n.x+cameraX)*scale,y:height/2+(n.y+cameraY)*scale,r,selected:!!selected,related,dim:picked&&!related});
+          }
+          const path=(a,b)=>{ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y)};
+          const edgeLabels=[];
+          const inFrame=(x,y,pad=0)=>x>=-pad&&x<=width+pad&&y>=-pad&&y<=height+pad;
+          const renderEdge=(edge,high)=>{
+            const a=portrait.get(edge.from),b=portrait.get(edge.to);if(!a||!b)return;
+            const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);if(d<1)return;
+            const ux=dx/d,uy=dy/d,theta=Math.atan2(dy,dx);
+            const aa={x:a.x+ux*(a.r+3),y:a.y+uy*(a.r+3)},bb={x:b.x-ux*(b.r+3),y:b.y-uy*(b.r+3)};
+            // Same straight-line bearings and directions; stop just outside the avatar rim.
+            if(d>a.r+b.r+6){
+              ctx.save();
+              ctx.lineCap='round';
+              ctx.globalAlpha=picked&&!high?.075:high?.97:.32;
+              if(high){path(aa,bb);ctx.strokeStyle='#100e0e';ctx.lineWidth=5.0;ctx.stroke()}
+              path(aa,bb);ctx.strokeStyle=edge.color;ctx.lineWidth=high?2.65:1.35;ctx.stroke();
+              // A quiet flowing accent only on the currently highlighted relationships.
+              if(high&&!compactInput()&&!reducedMotion()){
+                ctx.globalAlpha=.63;ctx.setLineDash([4,22]);ctx.lineDashOffset=-dashOffset;ctx.lineWidth=.85;ctx.strokeStyle='#fff3e4';path(aa,bb);ctx.stroke();ctx.setLineDash([]);
+              }
+              ctx.globalAlpha=picked&&!high?.08:high?.98:.52;
+              if(edge.direction==='to'||edge.direction==='both')drawPeriodicArrow(bb.x,bb.y,theta,edge.color,high?9.5:6.8,high);
+              if(edge.direction==='both')drawPeriodicArrow(aa.x,aa.y,theta+Math.PI,edge.color,high?9.5:6.8,high);
+              ctx.restore();
             }
-            for (let y = offsetY; y < height; y += gridSize) {
-                ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(width, y); ctx.stroke();
+            if((high||(!picked&&scale>=1.3))&&Math.max(a.x,b.x)>-30&&Math.min(a.x,b.x)<width+30&&Math.max(a.y,b.y)>-30&&Math.min(a.y,b.y)<height+30)edgeLabels.push({edge,a:aa,b:bb,ux,uy,high});
+          };
+          dashOffset=(dashOffset+.36)%26;
+          for(const edge of edges)if(!highlighted(edge))renderEdge(edge,false);
+          for(const edge of edges)if(highlighted(edge))renderEdge(edge,true);
+
+          // Keep character names as close to their heads as possible, with dark ink outlines.
+          const occupied=[],visiblePortraits=[...portrait.values()].filter(p=>inFrame(p.x,p.y,p.r+35));
+          const overlap=(a,b)=>Math.max(0,Math.min(a.x2,b.x2)-Math.max(a.x1,b.x1))*Math.max(0,Math.min(a.y2,b.y2)-Math.max(a.y1,b.y1));
+          const box=(x,y,w,h)=>({x1:x-w/2,y1:y-h/2,x2:x+w/2,y2:y+h/2});
+          for(const p of visiblePortraits){if(!p.dim)occupied.push(box(p.x,p.y,(p.r+3)*2,(p.r+3)*2))}
+          const nameItems=[];
+          const ordered=visiblePortraits.slice().sort((a,b)=>Number(b.selected)-Number(a.selected)||Number(b.related)-Number(a.related));
+          for(const p of ordered){
+            if(p.dim)continue;
+            const fs=p.selected?14:p.related?13:12.5;ctx.font=(p.selected?'750 ':'600 ')+fs+'px '+periodicFont;
+            const w=ctx.measureText(p.n.name).width+6,h=fs+6,offset=p.r+fs*.7+4;
+            const positions=[[p.x,p.y+offset],[p.x,p.y-offset],[p.x+(p.r+w/2+5),p.y],[p.x-(p.r+w/2+5),p.y],[p.x,p.y+offset+13]];
+            let best=null;
+            for(let i=0;i<positions.length;i++){const [x,y]=positions[i],b=box(x,y,w,h);let s=i*20+(b.x1<2||b.x2>width-2||b.y1<0||b.y2>height?350:0);
+              for(const o of occupied)s+=overlap(b,o)*3;
+              if(!best||s<best.score)best={x,y,b,score:s};if(s===0)break;
             }
+            occupied.push(best.b);nameItems.push({p,x:best.x,y:best.y,fs});
+          }
+          // Place relation labels near their own straight line; shift slightly only when another label/portrait would overlap.
+          const relationItems=[];const headBottom=document.querySelector('.header-title-box').getBoundingClientRect().bottom;const dr=document.getElementById('info-drawer');const drRect=dr.classList.contains('open')?dr.getBoundingClientRect():null;const visibleRight=drRect&&drRect.top<headBottom+30?drRect.left:width;const visibleBottom=drRect&&drRect.top>=headBottom+30?drRect.top:height;
+          edgeLabels.sort((a,b)=>Number(b.high)-Number(a.high));
+          for(const o of edgeLabels){
+            const {edge,a,b,ux,uy,high}=o;const fs=high?11.6:10.6;
+            ctx.font=(high?'600 ':'500 ')+fs+'px '+periodicFont;
+            const w=ctx.measureText(edge.label).width+12,h=fs+9;
+            let best=null;
+            for(const t of [.50,.38,.62,.27,.73,.19,.81]){
+              for(const offset of [0,8,-8,12,-12]){
+                const mx=a.x+(b.x-a.x)*t,my=a.y+(b.y-a.y)*t,x=mx-uy*offset,y=my+ux*offset;
+                const rect=box(x,y,w,h);if(rect.x1<4||rect.x2>visibleRight-4||rect.y1<headBottom+3||rect.y2>visibleBottom-6)continue;
+                let score=Math.abs(t-.5)*38+Math.abs(offset)*.7;for(const r of occupied)score+=overlap(rect,r)*2.5;
+                if(!best||score<best.score)best={x,y,mx,my,rect,score,offset};
+                if(score<1)break;
+              }
+              if(best?.score<1)break;
+            }
+            // At high zoom, suppress only labels whose available space is occupied; the line and original details remain clickable.
+            if(!best||(!high&&best.score>60)||(compactInput()&&best.score>65))continue;
+            occupied.push(best.rect);relationItems.push({...best,edge,fs,high,w,h});
+          }
 
-            ctx.save();
-            ctx.translate(width / 2, height / 2);
-            ctx.scale(scale, scale);
-            ctx.translate(cameraX, cameraY);
-
-            dashOffset -= 0.6 / scale;
-            edges.forEach(edge => {
-                const n1 = nodeIndex.get(edge.from);
-                const n2 = nodeIndex.get(edge.to);
-
-                if (n1 && n2) {
-                    let isHighlighted = false;
-                    let isDimmed = false;
-
-                    if (activeNode) {
-                        if (edge.from === activeNode.id || edge.to === activeNode.id) isHighlighted = true;
-                        else isDimmed = true;
-                    }
-                    if (activeEdge === edge) isHighlighted = true;
-
-                    ctx.save();
-                    ctx.globalAlpha = isDimmed ? 0.05 : (isHighlighted ? 1.0 : 0.35);
-
-                    ctx.beginPath();
-                    ctx.moveTo(n1.x, n1.y);
-                    ctx.lineTo(n2.x, n2.y);
-                    ctx.strokeStyle = edge.color;
-ctx.lineWidth = isHighlighted ? 3.5 / scale : 1.2 / scale;
-if (isHighlighted) {
-    ctx.shadowColor = edge.color;
-    ctx.shadowBlur = 15;
-} else {
-    ctx.shadowBlur = 0; // 關閉未選取時的陰影計算
-}
-ctx.stroke();
-ctx.shadowBlur = 0; // 畫完立即重置，避免殘留影響下一條線
-
-                    ctx.beginPath();
-                    ctx.moveTo(n1.x, n1.y);
-                    ctx.lineTo(n2.x, n2.y);
-                    ctx.strokeStyle = "#ffffff";
-                    ctx.lineWidth = 1.2 / scale;
-                    ctx.setLineDash([4 / scale, 16 / scale]);
-                    ctx.lineDashOffset = dashOffset;
-                    ctx.stroke();
-
-                    const angle = Math.atan2(n2.y - n1.y, n2.x - n1.x);
-                    const nodeRadius = 22; 
-                    
-                    if (edge.direction === "to" || edge.direction === "both") {
-                        const arrowX2 = n2.x - Math.cos(angle) * nodeRadius;
-                        const arrowY2 = n2.y - Math.sin(angle) * nodeRadius;
-                        drawArrowHead(arrowX2, arrowY2, angle, edge.color, scale);
-                    }
-                    if (edge.direction === "both") {
-                        const arrowX1 = n1.x + Math.cos(angle) * nodeRadius;
-                        const arrowY1 = n1.y + Math.sin(angle) * nodeRadius;
-                        drawArrowHead(arrowX1, arrowY1, angle + Math.PI, edge.color, scale);
-                    }
-
-                    if (!isDimmed && (scale >= 1.30 || isHighlighted)) {
-    const midX = (n1.x + n2.x) / 2;
-    const midY = (n1.y + n2.y) / 2;
-    ctx.font = isHighlighted ? `${11/scale}px -apple-system` : `${9/scale}px -apple-system`;
-    ctx.fillStyle = isHighlighted ? "#ffffff" : "#94a3b8";
-    ctx.textAlign = "center";
-    ctx.fillText(edge.label, midX, midY - (8/scale));
-}
-                    ctx.restore();
-                }
-            });
-
-            nodes.forEach(node => {
-                let isHighlighted = false;
-                let isDimmed = false;
-
-                if (activeNode) {
-                    if (node.id === activeNode.id) {
-                        isHighlighted = true;
-                    } else {
-                        const isConnected = edges.some(e => 
-                            (e.from === activeNode.id && e.to === node.id) ||
-                            (e.to === activeNode.id && e.from === node.id)
-                        );
-                        if (isConnected) isHighlighted = true;
-                        else isDimmed = true;
-                    }
-                }
-
-                ctx.save();
-                ctx.globalAlpha = isDimmed ? 0.15 : 1.0;
-
-                const radius = isHighlighted ? (24 / scale) : (18 / scale);
-
-                ctx.beginPath();
-                ctx.arc(node.x, node.y, radius + (2.5 / scale), 0, Math.PI * 2);
-                ctx.fillStyle = node.color;
-                ctx.shadowColor = node.color;
-                ctx.shadowBlur = isHighlighted ? 18 : 8;
-                ctx.fill();
-
-                ctx.save();
-                ctx.beginPath();
-                ctx.arc(node.x, node.y, radius, 0, Math.PI * 2);
-                ctx.clip();
-
-                if (node.isImgLoaded) {
-                    ctx.drawImage(node.avatarImg, node.x - radius, node.y - radius, radius * 2, radius * 2);
-                } else {
-                    ctx.fillStyle = node.color;
-                    ctx.fillRect(node.x - radius, node.y - radius, radius * 2, radius * 2);
-                }
-                ctx.restore();
-
-                ctx.font = isHighlighted ? `bold ${14/scale}px -apple-system` : `${12/scale}px -apple-system`;
-                ctx.fillStyle = isHighlighted ? "#ffffff" : "#e2e8f0";
-                ctx.textAlign = "center";
-                ctx.fillText(node.name, node.x, node.y + radius + (14 / scale));
-
-                ctx.restore();
-            });
-
+          periodicLabelHits=relationItems.map(i=>({...i.rect,edge:i.edge}));
+          for(const item of relationItems){
+            const {edge,x,y,mx,my,fs,high,w,h,offset}=item;
+            ctx.save();ctx.globalAlpha=high?1:.84;ctx.font=(high?'600 ':'500 ')+fs+'px '+periodicFont;
+            if(Math.abs(offset)>8){ctx.beginPath();ctx.moveTo(mx,my);ctx.lineTo(x,y);ctx.strokeStyle=edge.color;ctx.lineWidth=.85;ctx.stroke()}
+            ctx.beginPath();ctx.roundRect(x-w/2,y-h/2,w,h,3);ctx.fillStyle=high?'rgba(16,14,14,.94)':'rgba(16,14,14,.84)';ctx.fill();
+            ctx.strokeStyle=edge.color;ctx.lineWidth=high?.95:.62;ctx.stroke();
+            ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=high?'#fff3e4':'#e6d6c8';ctx.fillText(edge.label,x,y+.3);ctx.restore();
+          }
+          // Dark rim + thin faction-color outline. No large neon halo; use original images at full available resolution.
+          for(const p of visiblePortraits.slice().sort((a,b)=>Number(a.selected)-Number(b.selected)||Number(a.related)-Number(b.related))){
+            const {n,x,y,r,selected,related,dim}=p;
+            ctx.save();ctx.globalAlpha=dim?.18:1;ctx.shadowBlur=0;
+            ctx.beginPath();ctx.arc(x,y,r+3,0,Math.PI*2);ctx.fillStyle='#100e0e';ctx.fill();
+            ctx.save();ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.clip();
+            if(n.isImgLoaded){const im=getPortraitThumb(n);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='medium';ctx.drawImage(im,x-r,y-r,r*2,r*2)}
+            else{ctx.fillStyle=n.color;ctx.fillRect(x-r,y-r,2*r,2*r)}
             ctx.restore();
+            ctx.beginPath();ctx.arc(x,y,r+.85,0,Math.PI*2);ctx.strokeStyle=n.color;ctx.lineWidth=selected?3:related?2.2:1.8;ctx.stroke();
+            if(selected){ctx.beginPath();ctx.arc(x,y,r+4.1,-Math.PI*.87,-Math.PI*.25);ctx.strokeStyle='#ffc783';ctx.lineWidth=1.5;ctx.stroke();ctx.beginPath();ctx.arc(x,y,r+4.1,Math.PI*.13,Math.PI*.75);ctx.stroke()}
+            ctx.restore();
+          }
+          for(const p of visiblePortraits){if(p.dim){ctx.save();ctx.globalAlpha=.15;ctx.font='500 12px '+periodicFont;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#d9c9bd';ctx.fillText(p.n.name,p.x,p.y+p.r+12);ctx.restore()}}
+          for(const {p,x,y,fs} of nameItems){
+            ctx.save();ctx.font=(p.selected?'750 ':'600 ')+fs+'px '+periodicFont;ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.lineWidth=3.3;ctx.strokeStyle='#100e0e';ctx.strokeText(p.n.name,x,y);ctx.fillStyle=p.selected?'#fff3e4':'#f4e7db';ctx.fillText(p.n.name,x,y);ctx.restore();
+          }
+          ctx.restore();
         }
 
         // ==========================================
@@ -1133,20 +1258,19 @@ ctx.shadowBlur = 0; // 畫完立即重置，避免殘留影響下一條線
             ctx.moveTo(coastline[0].x, coastline[0].y);
             for (let i = 0; i < len; i++) ctx.lineTo(coastline[i].x, coastline[i].y);
             ctx.closePath();
-            ctx.lineWidth = 28 / scale;
+            ctx.lineWidth = 12 / scale;
             ctx.strokeStyle = shelfColor;
             ctx.lineJoin = "round";
             ctx.stroke();
 
-            ctx.lineWidth = 12 / scale;
+            ctx.lineWidth = 5 / scale;
             ctx.strokeStyle = strokeColor.replace(/[\d\.]+\)$/, "0.22)");
             ctx.stroke();
 
             ctx.fillStyle = fillColor;
             ctx.fill();
 
-            ctx.shadowColor = shadowColor;
-            ctx.shadowBlur = 12;
+            ctx.shadowBlur = 0;
             ctx.lineWidth = 1.8 / scale;
             ctx.strokeStyle = strokeColor;
             ctx.stroke();
@@ -1327,24 +1451,29 @@ ctx.shadowBlur = 0; // 畫完立即重置，避免殘留影響下一條線
                         (hoveredGeoLocation && (hoveredGeoLocation.id === r.from || hoveredGeoLocation.id === r.to))
                     );
 
+                    // Preserve the exact route endpoints and original route type; outline active routes for legibility.
+                    if(isHighlighted){
+                       ctx.beginPath();ctx.moveTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);
+                       ctx.setLineDash([]);ctx.strokeStyle='#100e0e';ctx.lineWidth=4.7/scale;ctx.lineCap='round';ctx.stroke();
+                    }
                     ctx.beginPath();
-                    ctx.moveTo(p1.x, p1.y);
+                    ctx.moveTo(p1.x, p1.y);ctx.lineCap='round';
 
                     if (r.type === 'sea') {
                         ctx.strokeStyle = isHighlighted ? "rgba(52, 211, 153, 0.95)" : "rgba(52, 211, 153, 0.38)";
-                        ctx.lineWidth = (isHighlighted ? 2.5 : 1.5) / scale;
+                        ctx.lineWidth = (isHighlighted ? 2.6 : 1.35) / scale;
                         ctx.setLineDash([5 / scale, 5 / scale]);
                     } else if (r.type === 'teleport') {
                         ctx.strokeStyle = isHighlighted ? "rgba(56, 189, 248, 1)" : "rgba(56, 189, 248, 0.65)";
-                        ctx.lineWidth = (isHighlighted ? 2.8 : 1.8) / scale;
+                        ctx.lineWidth = (isHighlighted ? 2.7 : 1.45) / scale;
                         ctx.setLineDash([3 / scale, 6 / scale]);
                     } else if (r.type === 'road') {
                         ctx.strokeStyle = isHighlighted ? "rgba(255, 255, 255, 0.85)" : "rgba(226, 232, 240, 0.25)";
-                        ctx.lineWidth = (isHighlighted ? 2.2 : 1.2) / scale;
+                        ctx.lineWidth = (isHighlighted ? 2.6 : 1.25) / scale;
                         ctx.setLineDash([]);
                     } else if (r.type === 'core') {
                         ctx.strokeStyle = isHighlighted ? "rgba(216, 180, 254, 0.95)" : "rgba(192, 132, 252, 0.45)";
-                        ctx.lineWidth = (isHighlighted ? 3 : 2) / scale;
+                        ctx.lineWidth = (isHighlighted ? 2.8 : 1.6) / scale;
                         ctx.setLineDash([8 / scale, 4 / scale]);
                     }
 
@@ -1355,10 +1484,10 @@ ctx.shadowBlur = 0; // 畫完立即重置，避免殘留影響下一條線
                     if (r.note && (scale > 0.65 || isHighlighted)) {
                         const midX = (p1.x + p2.x) / 2;
                         const midY = (p1.y + p2.y) / 2;
-                        ctx.font = `600 ${9 / scale}px -apple-system`;
-                        ctx.fillStyle = isHighlighted ? "#ffffff" : (r.type === 'teleport' ? "rgba(56, 189, 248, 0.7)" : "rgba(52, 211, 153, 0.5)");
+                        ctx.font = `600 ${(isHighlighted?11:10) / scale}px ${periodicFont}`;
+                        ctx.fillStyle = isHighlighted ? "#fff3e4" : (r.type === 'teleport' ? "rgba(56, 189, 248, 0.87)" : "rgba(130, 222, 184, 0.72)");
                         ctx.textAlign = "center";
-                        ctx.fillText(r.note, midX, midY - 5 / scale);
+                        ctx.lineJoin="round";ctx.lineWidth=3/scale;ctx.strokeStyle="#100e0e";ctx.strokeText(r.note,midX,midY-5/scale);ctx.fillText(r.note, midX, midY - 5 / scale);
                     }
                 });
             }
@@ -1387,7 +1516,7 @@ ctx.shadowBlur = 0; // 畫完立即重置，避免殘留影響下一條線
 
                 ctx.fillStyle = loc.color;
                 ctx.shadowColor = loc.color;
-                ctx.shadowBlur = (isActive || isHovered) ? 20 : 8;
+                ctx.shadowBlur = compactInput()?0:((isActive || isHovered) ? 20 : 8);
 
                 ctx.beginPath();
                 if (loc.type === 'city') {
@@ -1548,253 +1677,160 @@ ctx.shadowBlur = 0; // 畫完立即重置，避免殘留影響下一條線
         // ==========================================
         // 🌟 4. 全域渲染迴圈 🌟
         // ==========================================
+        // Demand-driven rendering: mobile keeps all static artwork sharp without a permanent animation loop.
         populateFinder();
-        let lastFrame=-1000;
-        function draw(now=performance.now()) {
-            const moving=isDragging || Math.abs(targetScale-scale)>.001 || Math.abs(targetCameraX-cameraX)+Math.abs(targetCameraY-cameraY)>.25;
-            if(!moving && now-lastFrame<32){requestAnimationFrame(draw);return}
-            lastFrame=now;
-            cameraX += (targetCameraX - cameraX) * 0.15;
-            cameraY += (targetCameraY - cameraY) * 0.15;
-            scale += (targetScale - scale) * 0.15;
-
-            if (currentMouseX !== 0 || currentMouseY !== 0) {
-                updateCoords(currentMouseX, currentMouseY);
-            }
-
-            ctx.clearRect(0, 0, width, height);
-
-            if (currentMode === 'periodic') {
-                drawPeriodicNetwork();
-            } else {
-                drawGeoMap();
-            }
-
-            requestAnimationFrame(draw);
+        const compactInput=()=>matchMedia('(pointer: coarse)').matches||innerWidth<=760;
+        const reducedMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let frameRequest=0,graphDirty=true,lastFrame=-1000,renderFrameCount=0;
+        function invalidateGraph(){
+          graphDirty=true;
+          if(!frameRequest&&!document.hidden)frameRequest=requestAnimationFrame(draw);
         }
-        draw();
+        function draw(now=performance.now()){
+          frameRequest=0;
+          if(document.hidden)return;
+          const moving=Math.abs(targetScale-scale)>.001 || Math.abs(targetCameraX-cameraX)+Math.abs(targetCameraY-cameraY)>.25;
+          const animation=currentMode==='periodic'&&!!(activeNode||activeEdge)&&!compactInput()&&!reducedMotion();
+          if(!graphDirty&&!moving&&!animation)return;
+          const limit=compactInput()?33:(moving||isDragging?16:32);
+          if(now-lastFrame<limit-1){frameRequest=requestAnimationFrame(draw);return}
+          const dt=lastFrame<0?16.7:Math.min(70,Math.max(16.7,now-lastFrame));
+          lastFrame=now;graphDirty=false;
+          const k=1-Math.pow(.85,dt/16.7);
+          if(moving){cameraX+=(targetCameraX-cameraX)*k;cameraY+=(targetCameraY-cameraY)*k;scale+=(targetScale-scale)*k;}
+          else{cameraX=targetCameraX;cameraY=targetCameraY;scale=targetScale}
+          if(moving&&(currentMouseX!==0||currentMouseY!==0))updateCoords(currentMouseX,currentMouseY);
+          ctx.clearRect(0,0,width,height);
+          if(currentMode==='periodic')drawPeriodicNetwork();else drawGeoMap();
+          renderFrameCount++;
+          if(moving||animation||graphDirty)frameRequest=requestAnimationFrame(draw);
+        }
+        for(const n of nodes)n.avatarImg.addEventListener('load',invalidateGraph);
+        for(const evt of ['click','change','keydown'])document.addEventListener(evt,invalidateGraph);
+        window.addEventListener('resize',invalidateGraph);
+        document.addEventListener('visibilitychange',invalidateGraph);
+        window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change',invalidateGraph);
+        invalidateGraph();
 
         // ==========================================
         // 🌟 5. 互動與事件監聽 (滑鼠、觸控、鍵盤) 🌟
         // ==========================================
-        let downClientX = 0, downClientY = 0;
-let initialPinchDist = null;
-let multiTouchGesture = false;
-
-        function updateCoords(clientX, clientY) {
-            currentMouseX = clientX;
-            currentMouseY = clientY;
-
-            const rect = canvas.getBoundingClientRect();
-            const screenX = Math.round(clientX - rect.left);
-            const screenY = Math.round(clientY - rect.top);
-
-            const worldX = Math.round((screenX - width / 2) / scale - cameraX);
-            const worldY = Math.round((screenY - height / 2) / scale - cameraY);
-
-            screenCoordsEl.innerText = `X: ${screenX}, Y: ${screenY}`;
-            worldCoordsEl.innerText = `X: ${worldX}, Y: ${worldY}`;
+        // One pointer-event stream for mouse, pen and touch; a gesture can never also become a tap.
+        const contacts=new Map();
+        let gesture=null,lastTouchTap=null;
+        function updateCoords(clientX,clientY){
+          currentMouseX=clientX;currentMouseY=clientY;
+          if(compactInput())return;
+          const rect=canvas.getBoundingClientRect(),sx=Math.round(clientX-rect.left),sy=Math.round(clientY-rect.top);
+          const wx=Math.round((sx-width/2)/scale-cameraX),wy=Math.round((sy-height/2)/scale-cameraY);
+          const s='X: '+sx+', Y: '+sy,w='X: '+wx+', Y: '+wy;
+          if(screenCoordsEl.textContent!==s)screenCoordsEl.textContent=s;
+          if(worldCoordsEl.textContent!==w)worldCoordsEl.textContent=w;
         }
-
-        function handleStart(clientX, clientY) {
-            isDragging = true;
-            startX = clientX - targetCameraX * scale;
-            startY = clientY - targetCameraY * scale;
-            downClientX = clientX;
-            downClientY = clientY;
-            totalMoved = 0;
-            updateCoords(clientX, clientY);
+        function worldAt(clientX,clientY){
+          const r=canvas.getBoundingClientRect();
+          return {x:(clientX-r.left-width/2)/scale-cameraX,y:(clientY-r.top-height/2)/scale-cameraY};
         }
-
-        function handleMove(clientX, clientY) {
-            updateCoords(clientX, clientY);
-            if (isDragging) {
-                targetCameraX = (clientX - startX) / scale;
-                targetCameraY = (clientY - startY) / scale;
-                
-                // 確實累積移動距離
-                totalMoved += Math.hypot(clientX - downClientX, clientY - downClientY);
-                
-                downClientX = clientX;
-                downClientY = clientY;
-            }
-
-            if (currentMode === 'geo') {
-                const rect = canvas.getBoundingClientRect();
-                const worldX = (clientX - rect.left - width / 2) / scale - cameraX;
-                const worldY = (clientY - rect.top - height / 2) / scale - cameraY;
-
-                let foundHover = null;
-                geoLocations.forEach(loc => {
-                    const dist = Math.hypot(worldX - loc.x, worldY - loc.y);
-                    if (dist < 20 / scale) foundHover = loc;
-                });
-                hoveredGeoLocation = foundHover;
-                canvas.style.cursor = isDragging ? "grabbing" : (hoveredGeoLocation ? "pointer" : (rulerActive ? "crosshair" : "grab"));
-            }
+        function geoVisible(loc){return document.getElementById(loc.tier<=2?'layer-tier12':'layer-tier34').checked}
+        function geoNearest(x,y,pixels){
+          let closest=null,best=pixels/scale;
+          for(const loc of geoLocations){if(!geoVisible(loc))continue;const d=Math.hypot(x-loc.x,y-loc.y);if(d<best){best=d;closest=loc}}
+          return closest;
         }
-
-        function handleEnd() {
-            isDragging = false;
-            initialPinchDist = null;
+        function setGeoHover(e){
+          if(currentMode!=='geo'||e.pointerType==='touch'||isDragging)return;
+          const pt=worldAt(e.clientX,e.clientY),next=geoNearest(pt.x,pt.y,18);
+          if(hoveredGeoLocation!==next){hoveredGeoLocation=next;invalidateGraph()}
+          canvas.style.cursor=rulerActive?'crosshair':next?'pointer':'grab';
         }
-
-        canvas.addEventListener('mousedown', (e) => handleStart(e.clientX, e.clientY));
-        window.addEventListener('mousemove', (e) => handleMove(e.clientX, e.clientY));
-        window.addEventListener('mouseup', handleEnd);
-
-        canvas.addEventListener('touchstart', (e) => {
-    if (e.touches.length === 1 && !multiTouchGesture) {
-        initialPinchDist = null;
-        handleStart(e.touches[0].clientX, e.touches[0].clientY);
-    } else if (e.touches.length >= 2) {
-        // 雙指操作期間，一律禁止後續 pointerup 被判定為點擊
-        multiTouchGesture = true;
-        isDragging = false;
-
-        initialPinchDist = Math.hypot(
-            e.touches[0].clientX - e.touches[1].clientX,
-            e.touches[0].clientY - e.touches[1].clientY
-        );
-    }
-}, { passive: true });
-
-        window.addEventListener('touchmove', (e) => {
-            if (e.touches.length === 1 && isDragging) {
-                handleMove(e.touches[0].clientX, e.touches[0].clientY);
-            } else if (e.touches.length === 2 && initialPinchDist !== null) {
-    const currentDist = Math.hypot(
-        e.touches[0].clientX - e.touches[1].clientX,
-        e.touches[0].clientY - e.touches[1].clientY
-    );
-    const factor = currentDist / initialPinchDist;
-    if(Number.isFinite(factor))targetScale *= factor;
-    // 地理圖最小 0.35；週期表最小 0.6
-    const minScale = currentMode === 'geo' ? 0.35 : 0.6;
-    targetScale = Math.max(minScale, Math.min(targetScale, 2.8));
-    initialPinchDist = currentDist;
-}
-        }, { passive: true });
-
-        window.addEventListener('touchend', (e) => {
-    handleEnd();
-
-    if (e.touches.length === 0) {
-        // 延後解除，避免 touchend → pointerup 的事件順序造成誤觸
-        setTimeout(() => {
-            multiTouchGesture = false;
-        }, 50);
-    }
-});
-
-        canvas.addEventListener('wheel', (e) => {
-    e.preventDefault();
-    const zoomAmount = e.deltaY > 0 ? 0.9 : 1.1;
-    targetScale *= zoomAmount;
-    // 地理圖允許縮小到 0.35 以綜觀全貌；週期表限制在 0.6 避免人物過多 LAG
-    const minScale = currentMode === 'geo' ? 0.35 : 0.6;
-    targetScale = Math.max(minScale, Math.min(targetScale, 2.8));
-    updateCoords(e.clientX, e.clientY);
-}, { passive: false });
-
-        window.addEventListener('keydown', (e) => {
-            if(e.target.closest('input,button,select'))return;
-            if (currentMode === 'geo' && (e.code === 'Space' || e.key === 'r' || e.key === 'R')) {
-                resetGeoView();
-            }
+        canvas.addEventListener('pointerdown',e=>{
+          if(e.pointerType==='mouse'&&e.button!==0)return;
+          canvas.setPointerCapture(e.pointerId);
+          contacts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+          if(contacts.size===1){
+            gesture={startX:e.clientX,startY:e.clientY,dragged:false,multi:false,pointerType:e.pointerType};
+            targetCameraX=cameraX;targetCameraY=cameraY;targetScale=scale;
+          }else if(gesture){gesture.multi=true;gesture.dragged=true;if(hoveredGeoLocation)hoveredGeoLocation=null}
+          isDragging=true;canvas.style.cursor='grabbing';updateCoords(e.clientX,e.clientY);invalidateGraph();
         });
-
-        canvas.addEventListener('pointerup', (e) => {
-    // 雙指操作期間或剛結束時，禁止觸發節點／線的點擊
-    if (multiTouchGesture) return;
-    if (totalMoved > 25) return;
-
-            const rect = canvas.getBoundingClientRect();
-            const clickX = e.clientX - rect.left;
-            const clickY = e.clientY - rect.top;
-            const worldX = (clickX - width / 2) / scale - cameraX;
-            const worldY = (clickY - height / 2) / scale - cameraY;
-
-            if (currentMode === 'periodic') {
-                let clickedNode = null;
-                let clickedEdge = null;
-
-                nodes.forEach(node => {
-                    const dist = Math.hypot(worldX - node.x, worldY - node.y);
-                    if (dist < 28 / scale) clickedNode = node;
-                });
-
-                if (!clickedNode) {
-                    const candidateEdges = activeNode 
-                        ? edges.filter(e => e.from === activeNode.id || e.to === activeNode.id)
-                        : edges;
-
-                    candidateEdges.forEach(edge => {
-                        const n1 = nodeIndex.get(edge.from);
-                        const n2 = nodeIndex.get(edge.to);
-                        if (n1 && n2) {
-                            const A = worldX - n1.x, B = worldY - n1.y;
-                            const C = n2.x - n1.x, D = n2.y - n1.y;
-                            const dot = A * C + B * D;
-                            const len_sq = C * C + D * D;
-                            let param = -1;
-                            if (len_sq !== 0) param = dot / len_sq;
-
-                            let xx, yy;
-                            if (param < 0) { xx = n1.x; yy = n1.y; }
-                            else if (param > 1) { xx = n2.x; yy = n2.y; }
-                            else { xx = n1.x + param * C; yy = n1.y + param * D; }
-
-                            const dist = Math.hypot(worldX - xx, worldY - yy);
-                            if (dist < 15 / scale) clickedEdge = edge;
-                        }
-                    });
-                }
-
-                if (clickedNode) {
-                    activeNode = clickedNode;
-                    activeEdge = null;
-                    openNodeDrawer(clickedNode);
-                    
-                } else if (clickedEdge) {
-                    activeNode=null;activeEdge = clickedEdge;
-                    openEdgeDrawer(clickedEdge);
-                    const n1 = nodeIndex.get(clickedEdge.from);
-                    const n2 = nodeIndex.get(clickedEdge.to);
-                    
-                } else {
-                    activeNode = null;
-                    activeEdge = null;
-                    targetCameraX = 0;
-                    targetCameraY = 0;
-                    targetScale = 1.0;
-                    closeDrawer();
-                }
-            } else {
-                // 地理模式點擊邏輯
-                if (rulerActive) {
-                    if (rulerPoints.length >= 2) rulerPoints = [];
-                    rulerPoints.push({ x: worldX, y: worldY });
-                    return;
-                }
-
-                let clickedLoc = null;
-                geoLocations.forEach(loc => {
-                    const dist = Math.hypot(worldX - loc.x, worldY - loc.y);
-                    if (dist < 42 / scale) clickedLoc = loc;
-                });
-
-                if (clickedLoc) {
-    activeGeoLocation = clickedLoc;
-    openGeoDrawer(clickedLoc);
-
-    // 🌟 完全對齊元素週期表的鏡頭偏移與縮放模式 🌟
-    
-} else {
-    activeGeoLocation = null;
-    closeDrawer();
-}
+        canvas.addEventListener('pointermove',e=>{
+          updateCoords(e.clientX,e.clientY);
+          if(!contacts.has(e.pointerId)){setGeoHover(e);return}
+          const previous=[...contacts.values()],old=contacts.get(e.pointerId);
+          contacts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+          if(!gesture)return;
+          if(contacts.size>=2){
+            const [a,b]=previous,[c,d]=[...contacts.values()];
+            const before=Math.hypot(a.x-b.x,a.y-b.y),after=Math.hypot(c.x-d.x,c.y-d.y);
+            if(before>0){
+              const rect=canvas.getBoundingClientRect(),oldX=(a.x+b.x)/2-rect.left-width/2,oldY=(a.y+b.y)/2-rect.top-height/2,newX=(c.x+d.x)/2-rect.left-width/2,newY=(c.y+d.y)/2-rect.top-height/2;
+              const prior=targetScale,next=Math.max(currentMode==='geo'?.35:.6,Math.min(prior*after/before,2.8));
+              targetCameraX+=newX/next-oldX/prior;targetCameraY+=newY/next-oldY/prior;targetScale=next;
             }
+            gesture.multi=true;gesture.dragged=true;invalidateGraph();return;
+          }
+          if(gesture.multi)return;
+          const threshold=gesture.pointerType==='touch'?8:5;
+          if(!gesture.dragged&&Math.hypot(e.clientX-gesture.startX,e.clientY-gesture.startY)>threshold){
+            gesture.dragged=true;targetCameraX+=(e.clientX-gesture.startX)/targetScale;targetCameraY+=(e.clientY-gesture.startY)/targetScale;
+          }else if(gesture.dragged){targetCameraX+=(e.clientX-old.x)/targetScale;targetCameraY+=(e.clientY-old.y)/targetScale}
+          if(gesture.dragged){hoveredGeoLocation=null;invalidateGraph()}
+        });
+        function finishPointer(e,cancel=false){
+          if(!contacts.has(e.pointerId))return;
+          contacts.delete(e.pointerId);
+          if(contacts.size)return;
+          const g=gesture;gesture=null;isDragging=false;canvas.style.cursor='grab';
+          if(cancel||!g||g.dragged||g.multi){lastTouchTap=null;invalidateGraph();return}
+          if(Math.hypot(e.clientX-g.startX,e.clientY-g.startY)>(g.pointerType==='touch'?8:5))return;
+          if(document.elementFromPoint(e.clientX,e.clientY)!==canvas)return;
+          if(g.pointerType==='touch'&&!(currentMode==='geo'&&rulerActive)){
+            const now=performance.now();
+            if(lastTouchTap&&lastTouchTap.mode===currentMode&&now-lastTouchTap.t<650&&Math.hypot(e.clientX-lastTouchTap.x,e.clientY-lastTouchTap.y)<18)return;
+            lastTouchTap={x:e.clientX,y:e.clientY,t:now,mode:currentMode};
+          }
+          const {x,y}=worldAt(e.clientX,e.clientY);
+          if(currentMode==='periodic'){
+            let clickedNode=null,dn=28/scale;
+            for(const node of nodes){const d=Math.hypot(x-node.x,y-node.y);if(d<dn){dn=d;clickedNode=node}}
+            if(clickedNode){activeNode=clickedNode;activeEdge=null;openNodeDrawer(clickedNode);invalidateGraph();return}
+            const rect=canvas.getBoundingClientRect(),sx=e.clientX-rect.left,sy=e.clientY-rect.top;
+            let clickedEdge=null;
+            // Visible labels can be tapped directly; otherwise choose the nearest line (not the last matching line).
+            for(const label of periodicLabelHits){if(sx>=label.x1&&sx<=label.x2&&sy>=label.y1&&sy<=label.y2){clickedEdge=label.edge;break}}
+            if(!clickedEdge){
+              const candidateEdges=activeNode?edges.filter(r=>r.from===activeNode.id||r.to===activeNode.id):edges;
+              let best=(g.pointerType==='touch'?12:9)/scale;
+              for(const edge of candidateEdges){
+                const a=nodeIndex.get(edge.from),b=nodeIndex.get(edge.to);if(!a||!b)continue;
+                const dx=b.x-a.x,dy=b.y-a.y,l=dx*dx+dy*dy;if(!l)continue;
+                const t=Math.max(0,Math.min(1,((x-a.x)*dx+(y-a.y)*dy)/l));
+                const d=Math.hypot(x-a.x-t*dx,y-a.y-t*dy);
+                if(d<best){best=d;clickedEdge=edge}
+              }
+            }
+            if(clickedEdge){activeNode=null;activeEdge=clickedEdge;openEdgeDrawer(clickedEdge)}
+            else{activeNode=null;activeEdge=null;targetCameraX=0;targetCameraY=0;targetScale=1;closeDrawer()}
+          }else{
+            if(rulerActive){if(rulerPoints.length>=2)rulerPoints=[];rulerPoints.push({x,y});invalidateGraph();return}
+            // Ignore invisible map layers; resolve close locations by distance to the actual visible marker.
+            const loc=geoNearest(x,y,g.pointerType==='touch'?23:18);
+            if(loc){activeGeoLocation=loc;openGeoDrawer(loc)}
+            else {activeGeoLocation=null;closeDrawer()}
+          }
+          invalidateGraph();
+        }
+        canvas.addEventListener('pointerup',e=>finishPointer(e));
+        canvas.addEventListener('pointercancel',e=>finishPointer(e,true));
+        canvas.addEventListener('lostpointercapture',e=>finishPointer(e,true));
+        canvas.addEventListener('pointerleave',()=>{if(!isDragging&&hoveredGeoLocation){hoveredGeoLocation=null;invalidateGraph()}});
+        canvas.addEventListener('wheel',e=>{
+          e.preventDefault();targetScale=Math.max(currentMode==='geo'?.35:.6,Math.min(targetScale*(e.deltaY>0?.9:1.1),2.8));
+          updateCoords(e.clientX,e.clientY);invalidateGraph();
+        },{passive:false});
+        window.addEventListener('keydown',e=>{
+          if(e.target.closest?.('input,button,select,a'))return;
+          if(currentMode==='geo'&&(e.code==='Space'||e.key.toLowerCase()==='r')){e.preventDefault();resetGeoView();invalidateGraph()}
         });
 
         // ==========================================
