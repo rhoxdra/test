@@ -422,6 +422,7 @@ button,a{transition:color .2s,background-color .2s,transform .2s,filter .2s}
 .kicker{color:var(--pale);font-size:.875rem;letter-spacing:.18em;font-weight:700}
 .now strong{font-size:clamp(1.12rem,1.43vw,1.6rem);letter-spacing:.12em}
 .latest:hover .now strong{color:var(--gold)}
+.latest-new{display:inline-block;margin-left:.24em;padding:3px 6px;background:var(--gold);color:var(--ink);font:bold .68rem/1 Arial,sans-serif;letter-spacing:.05em;text-shadow:none;vertical-align:middle;clip-path:polygon(0 0,100% 0,100% 72%,87% 100%,0 100%)}
 /* 原圖模式不截邊。即使直式瀏覽也能看到全部畫面。 */
 .leave-art{display:none}
 body.ui-hidden #main-container{opacity:0;pointer-events:none;visibility:hidden}
@@ -873,8 +874,8 @@ body.modal-open,body.vn-open{touch-action:auto!important;height:auto!important}
             </div>
         </div>
         <button class="latest" onclick="openVNModal('latest')" title="直接閱讀最新篇章">
-           <span class="still"><img src="images/news10.webp" alt="" width="1920" height="919"></span>
-           <span class="now"><span class="kicker">最新篇章</span><strong>破詛者宣言</strong></span>
+           <span class="still"><img src="images/t3title.webp" alt="" width="2048" height="1365"></span>
+           <span class="now"><span class="kicker">最新篇章 <span class="latest-new">NEW</span></span><strong>薄明新途</strong></span>
         </button>
     </div>
 </main>
