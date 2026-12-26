@@ -970,6 +970,75 @@ body.vn-ui-hidden #stage-view{display:grid;z-index:8}
  #stage.echo-reading #dialogue-outer-footer button{padding-inline:8px}
  #stage.echo-reading #progress-tag{font-size:12px}
 }
+
+/* 寬螢幕閱讀：右側操作欄與文字同高，將原本底下的工具列空間還給場景。
+   只在寬度、高度均足夠的橫向視窗啟用；手機、平板、窄視窗維持原樣。 */
+@media (min-width:1360px) and (min-height:650px) and (min-aspect-ratio:8/5) {
+ #stage:not(.performing){
+  --rail:214px;
+  --rail-gap:30px;
+  --dock:clamp(182px,calc(27dvh - 39px),225px);
+  --pad:max(42px,(100vw - 1280px)/2);
+  --feet:calc(30px + var(--safe));
+ }
+ #stage.echo-reading:not(.performing){
+  --dock:clamp(272px,calc(42dvh - 44px),387px);
+  --pad:max(42px,(100vw - 1440px)/2);
+ }
+ #stage:not(.performing) #dialogue-box{
+  padding-right:calc(var(--pad) + var(--rail) + var(--rail-gap))!important;
+  padding-top:clamp(18px,2.1dvh,22px)!important;
+  padding-bottom:var(--feet)!important;
+ }
+ #stage.echo-reading:not(.performing) #dialogue-box{
+  padding-top:clamp(24px,3.4dvh,38px)!important;
+  padding-bottom:calc(var(--feet) + 4px)!important;
+ }
+ #stage:not(.performing) #dialogue-outer-footer:not([style*="display: none"]){
+  inset:auto var(--pad) calc(22px + var(--safe)) auto!important;
+  height:calc(var(--dock) - 44px);
+  width:var(--rail)!important;
+  display:grid!important;
+  grid-template-columns:1fr 1fr;
+  grid-template-rows:auto 44px auto;
+  align-content:center;
+  align-items:center;
+  gap:10px 7px;
+  padding:0 0 0 15px!important;
+  border-top:0!important;
+  border-left:1px solid #d59c6e35;
+  pointer-events:none;
+ }
+ #stage:not(.performing) #progress-tag{
+  grid-column:1/-1;grid-row:1;
+  margin:0;justify-self:center;text-align:center;
+  font-size:.91rem;letter-spacing:.06em;white-space:nowrap;
+ }
+ #stage:not(.performing) #prevLine,#stage:not(.performing) #nextLine{
+  pointer-events:auto;padding:0 6px;min-height:44px;font-size:.9rem;letter-spacing:.025em;white-space:nowrap;
+ }
+ #stage:not(.performing) #prevLine{grid-column:1;grid-row:2}
+ #stage:not(.performing) #nextLine{grid-column:2;grid-row:2}
+ #stage:not(.performing) #pc-controls-tip{
+  grid-column:1/-1;grid-row:3;justify-self:center;
+  margin:0;text-align:center;font-size:.74rem;line-height:1.45;
+ }
+ body.vn-ui-hidden #stage #dialogue-outer-footer{display:none!important}
+}
+/* 寬螢幕不再將背景大量裁切。保留原圖上緣，以同張圖的柔焦填滿兩側。
+   隱藏介面仍使用原來的完整畫作檢視，影音專區不受影響。 */
+@media (min-width:1360px) and (min-height:650px) and (min-aspect-ratio:16/9) {
+ #stage:not(.performing) :is(.bg-layer,#underlay){overflow:hidden}
+ #stage:not(.performing) :is(.bg-layer,#underlay)::before,
+ #stage:not(.performing) :is(.bg-layer,#underlay)::after{
+  content:"";position:absolute;inset:0;background-image:inherit;
+  background-repeat:no-repeat;background-position:50% 0%;
+ }
+ #stage:not(.performing) :is(.bg-layer,#underlay)::before{
+  background-size:cover;filter:blur(18px) brightness(.63);inset:-30px;
+ }
+ #stage:not(.performing) :is(.bg-layer,#underlay)::after{background-size:contain}
+}
 </style>
 </head>
 <body class="preparing">
