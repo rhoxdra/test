@@ -802,6 +802,39 @@ body.vn-ui-hidden #stage-view{display:grid;z-index:8}
 }
 @media(prefers-reduced-motion:reduce){#song-cover>img{transition:none}}
 
+/* 荒野焰嵐清單僅顯示封面、曲名、類型；進入曲目仍完整揭露原製作資訊。 */
+#chapter-modal[data-category="flame"]{background-image:linear-gradient(90deg,#11100fc9,color-mix(in srgb,var(--ink) 83%,transparent) 46%,color-mix(in srgb,var(--ink) 92%,transparent)),url('images/wildaze.webp');background-position:center top;background-size:cover;background-repeat:no-repeat}
+#chapter-list .flame-track{
+ display:grid;grid-template-columns:clamp(84px,12vw,122px) minmax(0,1fr) auto 36px;
+ align-items:center;gap:14px;min-height:74px;padding:10px 6px;text-align:left;
+}
+#chapter-list .flame-track-cover{
+ width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center;display:block;
+ background:var(--panel);clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%);
+}
+#chapter-list .flame-track-title{display:block;font-size:1.07rem;line-height:1.4;letter-spacing:.035em}
+.flame-track-kind{font-size:.7rem;color:var(--dim);letter-spacing:.06em;white-space:nowrap}
+.flame-track-play{width:32px;height:32px;display:grid;place-items:center;color:var(--pale);border:1px solid #ff974d55;border-radius:50%;transition:background .15s,color .15s}
+#chapter-list .flame-track:is(:hover,:focus-visible) .flame-track-play{background:var(--gold);color:var(--ink)}
+#chapter-list .flame-subtab-group{gap:7px}
+#chapter-list .flame-subtab-btn{min-height:42px;white-space:nowrap;padding-inline:10px}
+@media(max-width:600px){
+ #chapter-list .flame-track{grid-template-columns:82px minmax(0,1fr) 32px;gap:9px;padding:9px 2px;min-height:65px}
+ #chapter-list .flame-track-cover{grid-column:1;grid-row:1/3;align-self:center}
+ #chapter-list .flame-track-title{grid-column:2;grid-row:1;align-self:end;font-size:.96rem}
+ #chapter-list .flame-track-kind{grid-column:2;grid-row:2;align-self:start;font-size:.68rem;line-height:1.3}
+ #chapter-list .flame-track-play{grid-column:3;grid-row:1/3;width:29px;height:29px}
+ #chapter-list .flame-subtab-btn{padding-inline:8px;font-size:.8rem;min-height:40px}
+ #chapter-list .flame-subtab-group{gap:5px}
+}
+@media(max-width:350px){
+ #chapter-list .flame-track{grid-template-columns:70px minmax(0,1fr) 28px;gap:7px}
+ #chapter-list .flame-track-play{width:26px;height:26px}
+ #chapter-list .flame-subtab-btn{padding-inline:7px;font-size:.76rem}
+}
+@media(prefers-reduced-motion:reduce){.flame-track-play{transition:none}}
+
+
 </style>
 <!-- Reader styling is bundled inline; no separate theme.css is needed. -->
 <style>
@@ -1713,7 +1746,7 @@ body.vn-ui-hidden #stage-view{display:grid;z-index:8}
     },
 
     {
-        title: "學園祭 渾解",
+        title: "學園祭 渾解", thumb: "images/kuzure_bg.webp",
       series: "學園祭", synopsis: "克明輕轉法杖，視聽教室裡懸掛的玻璃片接連亮了起來。", issue: 19,
         badge: "主題進展",
         bgImage: "images/louka_bg.webp",
@@ -1900,7 +1933,7 @@ body.vn-ui-hidden #stage-view{display:grid;z-index:8}
         ]
       },
       {
-  title: "學園祭 巡展",
+  title: "學園祭 巡展", thumb: "images/greensay_bg.webp",
       series: "學園祭", follow: "學園祭 渾解", synopsis: "崩對科展興趣缺缺，倒是很想知道身旁的人為什麼一直跟著他？", issue: 18,
   badge: "主題進展",
   bgImage: "images/bg_naka.webp",
@@ -3147,7 +3180,7 @@ body.vn-ui-hidden #stage-view{display:grid;z-index:8}
         type: "mv",
         title: "《獨狼行》",
         badge: "荒野焰嵐",
-        bgImage: "images/tempest.webp",
+        bgImage: "images/wildaze.webp",
         desc: "作詞．插畫．混音後製：嵐懶 ｜ 音樂協助：Google Lyria ｜ 荒野焰嵐",
         embedUrl: "https://www.youtube-nocookie.com/embed/zPbQtIF5V-o?enablejsapi=1",
         lyrics: `【中文原詞 / Original Chinese Lyrics】
@@ -3231,7 +3264,7 @@ body.vn-ui-hidden #stage-view{display:grid;z-index:8}
         type: "mv",
         title: "《鏡璃相》",
         badge: "荒野焰嵐",
-        bgImage: "images/tempest.webp",
+        bgImage: "images/wildaze.webp",
         desc: "作詞．插畫．混音後製：嵐懶 ｜ 音樂協助：Google Lyria ｜ 荒野焰嵐",
         embedUrl: "https://www.youtube-nocookie.com/embed/ruMe9UyaN34?enablejsapi=1",
         lyrics: `【中文原詞 / Original Chinese Lyrics】
@@ -3325,7 +3358,7 @@ body.vn-ui-hidden #stage-view{display:grid;z-index:8}
         type: "mv",
         title: "《灼嵐火》",
         badge: "荒野焰嵐",
-        bgImage: "images/tempest.webp",
+        bgImage: "images/wildaze.webp",
         desc: "作詞．插畫．混音後製：嵐懶 ｜ 音樂協助：Google Lyria ｜ 荒野焰嵐",
         embedUrl: "https://www.youtube-nocookie.com/embed/cb6wgvqxsg8?enablejsapi=1",
         lyrics: `【中文原詞 / Original Chinese Lyrics】
@@ -3413,7 +3446,7 @@ body.vn-ui-hidden #stage-view{display:grid;z-index:8}
         type: "mv",
         title: "《滄月心》",
         badge: "荒野焰嵐",
-        bgImage: "images/tempest.webp",
+        bgImage: "images/wildaze.webp",
         desc: "作詞．插畫．混音後製：嵐懶 ｜ 音樂協助：Google Lyria ｜ 荒野焰嵐",
         embedUrl: "https://www.youtube-nocookie.com/embed/gAGx_2jglsM?enablejsapi=1",
         lyrics: `【中文原詞 / Original Chinese Lyrics】
@@ -3486,7 +3519,7 @@ body.vn-ui-hidden #stage-view{display:grid;z-index:8}
         type: "mv",
         title: "《嚎影》",
         badge: "荒野焰嵐",
-        bgImage: "images/tempest.webp",
+        bgImage: "images/wildaze.webp",
         desc: "作詞．插畫．混音後製：影 ｜ 音樂協助：Google Lyria ｜ 豹飲豹食",
         embedUrl: "https://www.youtube-nocookie.com/embed/mlDwb6jhakw?enablejsapi=1",
         lyrics: `【中文原詞 / Original Chinese Lyrics】
@@ -3567,7 +3600,7 @@ Yeah 偽りの舞台 幕が上がるぜ
         type: "music",
         title: "《The Iron Ascent》",
         badge: "荒野焰嵐",
-        bgImage: "images/tempest.webp",
+        bgImage: "images/wildaze.webp",
         desc: "插畫．混音後製：嵐懶 ｜ 音樂協助：Google Lyria ｜ 荒野焰嵐 Inst.",
         embedUrl: "https://www.youtube-nocookie.com/embed/FcnDcn6RhM0?enablejsapi=1",
         lyrics: ``
@@ -3577,7 +3610,7 @@ Yeah 偽りの舞台 幕が上がるぜ
         type: "music",
         title: "《Piston Heart Anatomy》",
         badge: "荒野焰嵐",
-        bgImage: "images/tempest.webp",
+        bgImage: "images/wildaze.webp",
         desc: "插畫．混音後製：嵐懶 ｜ 音樂協助：Google Lyria ｜ 荒野焰嵐 Inst.",
         embedUrl: "https://www.youtube-nocookie.com/embed/XpYIKi40XF8?enablejsapi=1",
         lyrics: ``
@@ -3587,7 +3620,7 @@ Yeah 偽りの舞台 幕が上がるぜ
         type: "music",
         title: "《Sundering Titan》",
         badge: "荒野焰嵐",
-        bgImage: "images/tempest.webp",
+        bgImage: "images/wildaze.webp",
         desc: "插畫．混音後製：影 ｜ 音樂協助：Google Lyria ｜ 豹飲豹食 Inst.",
         embedUrl: "https://www.youtube-nocookie.com/embed/XWH6Bzo0izc?enablejsapi=1",
         lyrics: ``
@@ -3597,7 +3630,7 @@ Yeah 偽りの舞台 幕が上がるぜ
         type: "music",
         title: "《Opposition》",
         badge: "荒野焰嵐",
-        bgImage: "images/tempest.webp",
+        bgImage: "images/wildaze.webp",
         desc: "插畫．混音後製：嵐懶 ｜ 音樂協助：Google Lyria ｜ 荒野焰嵐 Inst.",
         embedUrl: "https://www.youtube-nocookie.com/embed/C8p480CkJAo?enablejsapi=1",
         lyrics: ``
@@ -3607,7 +3640,7 @@ Yeah 偽りの舞台 幕が上がるぜ
         type: "music",
         title: "《Opal Flex》",
         badge: "荒野焰嵐",
-        bgImage: "images/tempest.webp",
+        bgImage: "images/wildaze.webp",
         desc: "插畫．混音後製：影 ｜ 音樂協助：Google Lyria ｜ 豹飲豹食 Inst.",
         embedUrl: "https://www.youtube-nocookie.com/embed/d2nraGZ_yxQ?enablejsapi=1",
         lyrics: ``
@@ -3617,7 +3650,7 @@ Yeah 偽りの舞台 幕が上がるぜ
         type: "music",
         title: "《Awakening the Mastiff》",
         badge: "荒野焰嵐",
-        bgImage: "images/tempest.webp",
+        bgImage: "images/wildaze.webp",
         desc: "插畫．混音後製：嵐懶 ｜ 音樂協助：Google Lyria ｜ 荒野焰嵐 Inst.",
         embedUrl: "https://www.youtube-nocookie.com/embed/FEGGrJCFqNw?enablejsapi=1",
         lyrics: ``
@@ -3627,7 +3660,7 @@ Yeah 偽りの舞台 幕が上がるぜ
         type: "music",
         title: "《Beneth the Breach》",
         badge: "荒野焰嵐",
-        bgImage: "images/tempest.webp",
+        bgImage: "images/wildaze.webp",
         desc: "插畫．混音後製：影 ｜ 音樂協助：Google Lyria ｜ 豹飲豹食 Inst.",
         embedUrl: "https://www.youtube-nocookie.com/embed/fVEGIlm5dek?enablejsapi=1",
         lyrics: ``
@@ -3637,7 +3670,7 @@ Yeah 偽りの舞台 幕が上がるぜ
         type: "music",
         title: "《Pecans》",
         badge: "荒野焰嵐",
-        bgImage: "images/tempest.webp",
+        bgImage: "images/wildaze.webp",
         desc: "插畫．混音後製：嵐懶 ｜ 音樂協助：Google Lyria ｜ 荒野焰嵐 Inst.",
         embedUrl: "https://www.youtube-nocookie.com/embed/rHUUGLXKjJ8?enablejsapi=1",
         lyrics: ``
@@ -3647,7 +3680,7 @@ Yeah 偽りの舞台 幕が上がるぜ
         type: "music",
         title: "《Path to Existence》",
         badge: "荒野焰嵐",
-        bgImage: "images/tempest.webp",
+        bgImage: "images/wildaze.webp",
         desc: "插畫．混音後製：影 ｜ 音樂協助：Google Lyria ｜ 豹飲豹食 Inst.",
         embedUrl: "https://www.youtube-nocookie.com/embed/oLv1WR_Cios?enablejsapi=1",
         lyrics: ``
@@ -3657,7 +3690,7 @@ Yeah 偽りの舞台 幕が上がるぜ
         type: "music",
         title: "《Endless Voyage》",
         badge: "荒野焰嵐",
-        bgImage: "images/tempest.webp",
+        bgImage: "images/wildaze.webp",
         desc: "插畫．混音後製：嵐懶 ｜ 音樂協助：Google Lyria ｜ 荒野焰嵐 Inst.",
         embedUrl: "https://www.youtube-nocookie.com/embed/gV1gpllVL2o?enablejsapi=1",
         lyrics: ``
@@ -3667,7 +3700,7 @@ Yeah 偽りの舞台 幕が上がるぜ
         type: "music",
         title: "《Bakhturia》",
         badge: "荒野焰嵐",
-        bgImage: "images/tempest.webp",
+        bgImage: "images/wildaze.webp",
         desc: "插畫．混音後製：影 ｜ 音樂協助：Google Lyria ｜ 豹飲豹食 Inst.",
         embedUrl: "https://www.youtube-nocookie.com/embed/viflAGFF6v8?enablejsapi=1",
         lyrics: ``
@@ -3677,7 +3710,7 @@ Yeah 偽りの舞台 幕が上がるぜ
         type: "music",
         title: "《Primal Therapy》",
         badge: "荒野焰嵐",
-        bgImage: "images/tempest.webp",
+        bgImage: "images/wildaze.webp",
         desc: "插畫．混音後製：影 ｜ 音樂協助：Google Lyria ｜ 豹飲豹食 Inst.",
         embedUrl: "https://www.youtube-nocookie.com/embed/P6Vo8GuUku8?enablejsapi=1",
         lyrics: ``
@@ -3687,7 +3720,7 @@ Yeah 偽りの舞台 幕が上がるぜ
         type: "music",
         title: "《Star Tide》",
         badge: "荒",
-        bgImage: "images/tempest.webp",
+        bgImage: "images/wildaze.webp",
         desc: "插畫．混音後製：影 ｜ 音樂協助：Google Lyria ｜ 豹飲豹食 Inst.",
         embedUrl: "https://www.youtube-nocookie.com/embed/tkLGuVQyeX4?enablejsapi=1",
         lyrics: ``
@@ -3697,7 +3730,7 @@ Yeah 偽りの舞台 幕が上がるぜ
         type: "shorts",
         title: "《灼嵐火》Shorts",
         badge: "荒野焰嵐",
-        bgImage: "images/tempest.webp",
+        bgImage: "images/wildaze.webp",
         desc: "荒野焰嵐 Shorts",
         embedUrl: "https://www.youtube-nocookie.com/embed/QNJToBpzb9A?enablejsapi=1",
         lyrics: ``
@@ -3707,7 +3740,7 @@ Yeah 偽りの舞台 幕が上がるぜ
         type: "shorts",
         title: "《獨狼行》Shorts",
         badge: "荒野焰嵐",
-        bgImage: "images/tempest.webp",
+        bgImage: "images/wildaze.webp",
         desc: "荒野焰嵐 Shorts",
         embedUrl: "https://www.youtube-nocookie.com/embed/8LtxRHT3-aI?enablejsapi=1",
         lyrics: ``
@@ -3823,6 +3856,7 @@ function closeChapterModal(){
 }
 function switchChapterTab(tabName){
  currentModalTab=tabName==='orbit'?'theme':tabName;
+ catalog.dataset.category=currentModalTab;
  catalog.querySelectorAll('.modal-tab-btn').forEach(btn=>{
     const on=btn.id==='tab-btn-'+currentModalTab;
     btn.classList.toggle('active',on);btn.setAttribute('aria-pressed',String(on));
@@ -3935,7 +3969,7 @@ function endingLink(eventName){
     const CHAPTER_BGM = {
      '破詛者宣言': { title: 'Piston Heart Anatomy', src: 'music/bgm5.mp3' },
      '學園祭 渾解': { title: 'Opal Flex', src: 'music/bgm8.mp3' },
-     '學園祭 巡展': { title: 'Primal Therapy', src: 'music/bgm16.mp3' },
+     '學園祭 巡展': { title: 'Star Tide', src: 'music/bgm18.mp3' },
      '學園祭 勝手': { title: 'Awakening the Mastiff', src: 'music/bgm9.mp3' },
      '學園祭 啟幕': { title: 'Pecans', src: 'music/bgm12.mp3' },
 
@@ -3944,7 +3978,8 @@ function endingLink(eventName){
 
     };
     let vnBgmAudio=null,vnUserInteracted=false,readerClosed=false;
-    function chapterBgmForCurrent(){return CHAPTER_BGM[chaptersData[currentChapterIndex]?.title]}
+    const ECHO_BGM={title:'Bakhturia',src:'music/bgm15.mp3'};
+    function chapterBgmForCurrent(){const chapter=chaptersData[currentChapterIndex];return chapter?.badge==='回聲殘響'?ECHO_BGM:CHAPTER_BGM[chapter?.title]}
     function musicWanted(){try{return localStorage.getItem('ee_vn_bgm')==='on'}catch(e){return false}}
     let soundEnabled=musicWanted();
     function stopChapterBgm(){if(vnBgmAudio)vnBgmAudio.pause()}
@@ -4265,6 +4300,7 @@ function renderEcho(offset){
  fullTextToType=parts[0];clearInterval(typingTimer);isTyping=false;
  showPortrait(chapter.story[first.step]);hideChapterCompleteExit();
  applyBackgroundSmoothly(chapter.story[first.step].bgUrl);
+ updateChapterBgmChip();
  storePosition();trackChapterProgress();
  if(isAuto)scheduleAutoNext();
 }
@@ -4594,7 +4630,7 @@ function signArtwork(viewId,source,backup){
 
       if (currentModalTab === 'flame') {
         // --- 荒野焰嵐專區：第二層頁籤 MV / Shorts / 純音樂 / 全部 ---
-        const subTabs = [['mv','MV'],['shorts','Shorts'],['music','純音樂'],['all','全部']];
+        const subTabs = [['mv','MV'],['shorts','Shorts'],['music','Instrumental'],['all','全部']];
         const subGroup = document.createElement('div');
         subGroup.className = 'flame-subtab-group';
         subTabs.forEach(([key,label]) => {
@@ -4623,15 +4659,25 @@ function signArtwork(viewId,source,backup){
             shortsWrap.appendChild(sc);
             return;
           }
-          const card = document.createElement('div');
-          card.className = 'chapter-card';
-          card.innerHTML = `
-            <div>
-              <div class="chapter-card-title">${item.title}</div>
-              <div style="font-size:.92rem;color:var(--dim);margin-top:4px;">${item.desc}</div>
-            </div>
-            <div class="chapter-card-badge">開啟</div>
-          `;
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'chapter-card flame-track';
+          const kind=item.type==='music'?'Instrumental':'MV';
+          card.setAttribute('aria-label','開啟 '+item.title+' '+kind);
+          const cover=document.createElement('img');
+          cover.className='flame-track-cover';cover.alt='';cover.loading='lazy';cover.decoding='async';
+          const videoId=(item.embedUrl.match(/embed\/([^?]+)/)||[])[1]||'';
+          const fallback=item.bgImage||'images/tempest.webp';
+          cover.onerror=()=>{cover.onerror=null;cover.src=resource(fallback)};
+          cover.src=videoId?'https://i.ytimg.com/vi/'+encodeURIComponent(videoId)+'/hqdefault.jpg':resource(fallback);
+          const title=document.createElement('span');
+          title.className='chapter-card-title flame-track-title';title.textContent=item.title;
+          const type=document.createElement('span');
+          type.className='flame-track-kind';type.textContent=kind;
+          const play=document.createElement('span');
+          play.className='flame-track-play';play.setAttribute('aria-hidden','true');
+          play.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+          card.append(cover,title,type,play);
           card.onclick = (e) => {
             e.stopPropagation();
             goSong(item);
