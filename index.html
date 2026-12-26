@@ -746,6 +746,34 @@ body.modal-open,body.vn-open{touch-action:auto!important;height:auto!important}
 .music-list-grid .music-track-item{display:flex;gap:8px;min-height:44px;background:none;border:none;border-bottom:1px solid var(--line);border-radius:0;text-align:left;font-size:.94rem}
 .music-track-item span:last-child{font-size:.86rem!important;flex:none}
 .music-track-item.playing{color:var(--gold);box-shadow:none}
+/* 官網音樂：比照 Chain Burst 選曲彈窗，只使用本頁色票及既有功能。 */
+#modal-music-select{background:color-mix(in srgb,var(--ink) 82%,transparent);backdrop-filter:blur(5px);padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+#modal-music-select .jukebox{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;width:min(100%,520px);max-width:520px;max-height:100%;padding:clamp(18px,3.2vw,34px);border:0;border-block:1px solid color-mix(in srgb,var(--pale) 38%,transparent);border-radius:0;box-shadow:none;backdrop-filter:none;background:linear-gradient(115deg,var(--panel),var(--ink) 72%);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px));overflow-x:hidden;overflow-y:auto}
+#modal-music-select .jukebox::before{content:"";position:absolute;width:72px;height:3px;left:0;top:0;background:var(--gold);pointer-events:none}
+#modal-music-select .music-menu-head{min-width:0;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:12px}
+#modal-music-select .music-menu-head h2{margin:0;font-size:clamp(1.25rem,2vw,1.5rem);font-weight:820;letter-spacing:.09em;color:var(--paper)}
+#modal-music-select .music-menu-head .close-btn{position:static;display:grid;place-items:center;flex:none;width:44px;height:44px;border:0;border-radius:0;box-shadow:none;background:transparent;color:var(--paper);font-size:1.35rem;transform:none}
+#modal-music-select .music-menu-head .close-btn:hover{color:var(--gold)}
+#modal-music-select .music-menu-head .close-btn svg{width:22px;height:22px}
+#modal-music-select .music-label{font-size:.78rem;color:var(--pale);font-weight:750;letter-spacing:.14em;display:flex;align-items:center;gap:.65em;text-align:left}
+#modal-music-select .music-label::before{content:"";width:6px;height:6px;transform:rotate(45deg);background:var(--gold);flex:none;margin-inline-start:2px}
+#modal-music-select #music-track-list{width:100%;min-width:0;min-height:48px;padding:10px 12px;font:inherit;font-size:1rem;color:var(--paper);border:0;border-radius:0;border-bottom:1px solid color-mix(in srgb,var(--pale) 40%,transparent);background:var(--ink);cursor:pointer;touch-action:manipulation}
+#modal-music-select #music-track-list:focus-visible{outline:2px solid var(--pale);outline-offset:-2px}
+#modal-music-select #music-track-list option{color:var(--paper);background:var(--panel)}
+#modal-music-select .player-row{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:9px;padding:0;border:0;align-items:center;text-align:center}
+#modal-music-select .player-row button{height:44px;min-width:0;border:0;border-radius:0;color:var(--paper);display:grid;place-items:center;box-shadow:none;background:none;transform:none}
+#modal-music-select .player-row button:hover{color:var(--pale)}
+#modal-music-select .player-row svg{height:24px;width:24px}
+#modal-music-select .player-row #music-play-pause-btn{background:linear-gradient(110deg,var(--pale),var(--gold) 76%);color:var(--ink);font-weight:850;letter-spacing:.12em;clip-path:polygon(0 0,100% 0,100% calc(100% - 13px),calc(100% - 13px) 100%,0 100%);position:relative;overflow:hidden;font-size:1rem}
+#modal-music-select #music-play-pause-btn::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(108deg,transparent 32%,#fff7 50%,transparent 68%) -100% 0/220% 100% no-repeat;transition:background-position .55s}
+#modal-music-select #music-play-pause-btn:hover::before{background-position:200% 0}
+#modal-music-select #music-play-pause-btn:focus-visible{outline-offset:-4px;outline-color:var(--ink)}
+#modal-music-select .music-theatre{display:block;width:100%;min-height:44px;padding:10px 8px;text-align:center;font-size:.95rem;font-weight:650;letter-spacing:.04em;color:var(--paper);background:color-mix(in srgb,var(--paper) 4%,transparent);border:0;border-bottom:1px solid var(--line);border-radius:0}
+#modal-music-select .music-theatre:hover{background:color-mix(in srgb,var(--gold) 12%,transparent);color:var(--pale)}
+#modal-music-select .music-current-status:not(.music-error){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#modal-music-select .music-current-status.music-error{font-size:.85rem;color:var(--pale);overflow-wrap:anywhere;line-height:1.4}
+@media(max-width:420px){#modal-music-select .jukebox{gap:12px;padding:20px}.music-menu-head{padding-bottom:10px}#modal-music-select .player-row{gap:6px}}
+@media(max-height:360px){#modal-music-select .jukebox{gap:8px;padding:16px}#modal-music-select .music-menu-head{padding-bottom:6px}}
 .vn-modal-overlay{background:var(--ink)}
 .vn-iframe-container iframe{display:block}
 .vn-float-btn{width:42px;height:42px;border-radius:6px;border-color:#f9d29a55;background:color-mix(in srgb,var(--ink) 93%,transparent);color:var(--gold)}
@@ -1116,16 +1144,19 @@ body.modal-open,body.vn-open{touch-action:auto!important;height:auto!important}
 <audio id="bgm-audio" onended="playNextTrack()" preload="none"></audio>
 <div id="modal-music-select" class="schedule-modal-overlay" style="display:none" role="dialog" aria-modal="true" aria-label="背景音樂">
   <div class="schedule-modal-content jukebox">
-     <button class="close-btn" onclick="closeMusicSelectModal()" aria-label="關閉曲目">✕</button>
-     <h2>背景音樂</h2>
-     <div class="player-row">
-       <span id="music-title"></span>
-       <button onclick="playPrevTrack()" aria-label="上一首">Ⅰ◀</button>
-       <button onclick="togglePlayMusic()" id="music-play-pause-btn" aria-label="播放或暫停">▶</button>
-       <button onclick="playNextTrack()" aria-label="下一首">▶Ⅰ</button>
+     <div class="music-menu-head">
+       <h2>背景音樂</h2>
+       <button class="close-btn" onclick="closeMusicSelectModal()" aria-label="關閉曲目"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
      </div>
-     <div class="music-list-grid" id="music-track-list"></div>
-     <button class="inline" onclick="closeMusicSelectModal();openVNModal('@music')">荒野焰嵐影音與歌詞</button>
+     <label class="music-label" for="music-track-list">原聲曲目　/　<span id="music-count">18</span></label>
+     <select id="music-track-list" tabindex="0" onchange="selectAndPlayTrack(Number(this.value))" aria-label="選擇背景音樂"></select>
+     <p id="music-title" class="music-current-status" role="status"></p>
+     <div class="player-row">
+       <button onclick="playPrevTrack()" aria-label="上一首"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4v16L8 12zM5 4v16"/></svg></button>
+       <button onclick="togglePlayMusic()" id="music-play-pause-btn" aria-label="播放或暫停">播放</button>
+       <button onclick="playNextTrack()" aria-label="下一首"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16l12-8zM19 4v16"/></svg></button>
+     </div>
+     <button class="music-theatre" onclick="closeMusicSelectModal();openVNModal('@music')">荒野焰嵐影音與歌詞</button>
   </div>
 </div>
 
@@ -1294,6 +1325,7 @@ const playlist = [
                 audio.volume = 0.6;
                 audio.load();
                 if (titleElem) {
+                    titleElem.classList.remove("music-error");
                     titleElem.innerText = playlist[index].title;
                 }
                 renderMusicTrackList();
@@ -1305,7 +1337,7 @@ const playlist = [
             const playPauseBtn = document.getElementById('music-play-pause-btn');
             const menuBtn = document.getElementById('music-menu-btn');
             if (playPauseBtn) {
-                playPauseBtn.innerText = isMusicPlaying ? "||" : "▶";
+                playPauseBtn.innerText = isMusicPlaying ? "暫停" : "播放";
             }
             if (menuBtn) {
                 menuBtn.toggleAttribute('data-playing',isMusicPlaying);
@@ -1327,21 +1359,11 @@ const playlist = [
         function renderMusicTrackList() {
             const listEl = document.getElementById('music-track-list');
             if (!listEl) return;
-            listEl.innerHTML = '';
-
-            playlist.forEach((track, idx) => {
-                const item = document.createElement('button');
-                const isCurrent = (idx === currentTrackIndex);
-                item.className = `music-track-item ${isCurrent ? 'playing' : ''}`;
-                item.innerHTML = `
-                    <span>${idx + 1}. ${track.title}</span>
-                    <span style="font-size: 11px; opacity: 0.85;">${isCurrent && isMusicPlaying ? '▶ 播放中' : (isCurrent ? '[就緒]' : '點擊播放')}</span>
-                `;
-                item.onclick = () => {
-                    selectAndPlayTrack(idx);
-                };
-                listEl.appendChild(item);
-            });
+            if (listEl.options.length !== playlist.length) {
+                listEl.replaceChildren(...playlist.map((track, idx) => new Option(String(idx + 1).padStart(2, '0') + '　' + track.title, String(idx))));
+            }
+            listEl.value = String(currentTrackIndex);
+            document.getElementById('music-count').textContent = playlist.length;
         }
 
         // 點播指定曲目
@@ -1357,7 +1379,7 @@ const playlist = [
                     updatePlayControlUI();
                     renderMusicTrackList();
                 }).catch(error => {
-                    isMusicPlaying=false;updatePlayControlUI();document.getElementById("music-title").innerText="音檔暫時無法播放";
+                    isMusicPlaying=false;updatePlayControlUI();const titleElem=document.getElementById("music-title");titleElem.innerText="音檔暫時無法播放";titleElem.classList.add("music-error");
                 });
             }
         }
@@ -1385,7 +1407,7 @@ const playlist = [
                         updatePlayControlUI(); // 🌟 補上這一行，讓點擊播放時立即更新按鈕圖示
                         renderMusicTrackList();
                     }).catch(error => {
-                        isMusicPlaying=false;updatePlayControlUI();document.getElementById("music-title").innerText="音檔暫時無法播放";
+                        isMusicPlaying=false;updatePlayControlUI();const titleElem=document.getElementById("music-title");titleElem.innerText="音檔暫時無法播放";titleElem.classList.add("music-error");
                     });
                 }
             }
