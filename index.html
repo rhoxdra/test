@@ -794,7 +794,7 @@ body.modal-open,body.vn-open{touch-action:auto!important;height:auto!important}
 .bio-links a:first-of-type svg,.fortune-extra a svg{width:1.12em;height:1.12em;flex:none}
 .bio-links a:last-child{color:var(--dim)}
 </style>
-<link rel="stylesheet" href="theme.css">
+<!-- Page styling is bundled inline; no separate theme.css is needed. -->
 </head>
 <body>
 <!-- 首頁僅使用一張可替換的橫幅。完整觀圖與封面共用同一來源。 -->
@@ -3642,9 +3642,11 @@ function updateResume(){
  const link=byId('resume-link');
  let pos=null;
  try{pos=JSON.parse(localStorage.getItem('ee_vn_read_v1'))}catch{}
- const active=pos?.title&&Number.isInteger(pos.step)&&pos.step>0&&pos.step<pos.total-1;
+ // 一個段落可能有多頁，最後一段也不等於已按下讀完。
+ const valid=!!pos?.title&&Number.isInteger(pos.step)&&pos.step>=0&&Number.isInteger(pos.total)&&pos.step<pos.total;
+ const active=valid&&!pos.completed&&(pos.step>0||Number(pos.offset)>0||pos.title!=='無盡軌跡 薄明之戰 壹');
  link.hidden=!active;byId('begin-link').hidden=!!active;
- if(active)link.title=pos.title+'　'+(pos.step+1)+' / '+pos.total;
+ if(active)link.title=pos.title+'　'+(pos.step+1)+' / '+pos.total;else link.removeAttribute('title');
 }
 updateResume();
 window.addEventListener('storage',updateResume);

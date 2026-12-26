@@ -701,6 +701,10 @@ body.browsing #stage{visibility:hidden}
 .ending-actions,.ending-links{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.3rem 1.3rem}
 .ending-actions{padding:1rem 0}
 .ending-actions #next-story{background:var(--gold);color:var(--ink);font-weight:800;padding:9px 15px}
+.reader-home-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;color:var(--gold);text-decoration:none;font:inherit;white-space:nowrap}
+.reader-home-link:hover,.reader-home-link:focus-visible{text-decoration:underline;text-underline-offset:.3em}
+#catalog-home-link{align-self:flex-end;font-size:.9rem}
+.in-site #catalog-home-link{display:none!important}
 .ending-links{border-top:1px solid var(--line);padding-top:.5rem}
 .ending-links a{font-size:.93rem;color:var(--dim);text-decoration:none;padding:.78rem 0}
 .ending-links a:hover,.ending-actions button:hover{color:var(--gold);text-decoration:underline;text-underline-offset:.3rem}
@@ -799,7 +803,7 @@ body.vn-ui-hidden #stage-view{display:grid;z-index:8}
 @media(prefers-reduced-motion:reduce){#song-cover>img{transition:none}}
 
 </style>
-<link rel="stylesheet" href="theme.css">
+<!-- Reader styling is bundled inline; no separate theme.css is needed. -->
 <style>
 /* 原劇場半身立繪與閱讀區 */
 #stage{--dock:clamp(218px,27dvh,264px);--pad:max(5vw,(100vw - 1060px)/2);--safe:env(safe-area-inset-bottom,0px);--feet:calc(var(--safe) + 65px);--lineSize:clamp(1.1rem,1.52vw,1.36rem);--ledge:calc(var(--dock) + var(--safe));overflow:hidden;background-color:#473023}
@@ -1044,7 +1048,7 @@ body.vn-ui-hidden #stage-view{display:grid;z-index:8}
      <button class="ending-close" aria-label="留在這一幕" onclick="hideChapterCompleteExit()">✕</button>
      <h2 id="ending-name"></h2>
      <div class="ending-actions">
-       <button id="next-story" hidden></button><button onclick="openChapterModal()">回到篇章</button>
+       <button id="next-story" hidden></button><button onclick="openChapterModal()">回到篇章</button><a class="reader-home-link" href="index.html" onclick="returnToOfficialSite(event)">返回官網</a>
      </div>
      <div class="ending-links">
        <a href="https://myship.7-11.com.tw/general/detail/GM2608074156966" target="_blank" rel="noopener" onclick="endingLink('Shop711_Click')"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5h16l1 13H3zM8 10V6a4 4 0 0 1 8 0v4"/></svg>看看角色周邊</a>
@@ -1073,6 +1077,7 @@ body.vn-ui-hidden #stage-view{display:grid;z-index:8}
        </nav>
        <p id="category-copy" hidden></p>
        <div id="chapter-list" class="modal-body"></div>
+       <a id="catalog-home-link" class="reader-home-link" href="index.html">返回官網</a>
      </div>
   </div>
 
@@ -3740,7 +3745,7 @@ const trackedMilestones = new Set();
 let vnFirstLoad = true;
 
 // 只開篇章時，不啟動對話、配樂、閱讀進度或篇章瀏覽紀錄。
-let entranceOnly=false,hasScene=false;
+let entranceOnly=false,hasScene=false,sceneCompleted=false;
 const catalog=document.getElementById('chapter-modal');
 const theatreStage=document.getElementById('stage');
 document.documentElement.classList.toggle("in-site",window.parent!==window);
@@ -3749,7 +3754,7 @@ function tabFor(chapter){return chapter?.badge==='回聲殘響'?'echo':'theme'}
 function goChapter(index,step=0,source='menu'){
  if(!chaptersData[index]?.story[step])return enterCatalog();
  stopAuto();closeLogModal();closeChapterModal();closeMusicStagePanel();
- entranceOnly=false;hasScene=true;vnDeepLinkMusic=null;
+ entranceOnly=false;hasScene=true;sceneCompleted=false;vnDeepLinkMusic=null;
  document.body.classList.remove('vn-ui-hidden','browsing');
  currentChapterIndex=index;currentStepIndex=step;
  pausedLoading=false;readerClosed=false;
@@ -3895,7 +3900,11 @@ function renderStories(){
    catalogRow(ch,idx);
  }
 }
+function returnToOfficialSite(event){
+ if(window.parent!==window){event.preventDefault();parent.postMessage({type:'CLOSE_READER'},'*')}
+}
 function showChapterCompleteExit(){
+ sceneCompleted=true;storePosition();
  const exit=document.getElementById('chapter-complete-exit');
  const ch=chaptersData[currentChapterIndex];
  document.getElementById('ending-name').textContent='〈'+ch.title.replace(/^無盡軌跡\s+|^✦\s*/,'')+'〉讀畢';
@@ -3989,6 +3998,14 @@ function trackChapterStart(source) {
   });
 }
 
+// GA 完讀是抵達最後一頁，不要求讀者按「讀完本篇」。
+// 書籤的完成旗標仍由讀者的明確操作處理。
+function reachedLastPage(){
+  const story=getCurrentStory();
+  if(!story.length)return false;
+  return onEcho()?!!echoCurrent()&&echoBook.index===echoBook.pages.length-1
+    :currentStepIndex===story.length-1&&parts.length>0&&part===parts.length-1;
+}
 function trackChapterProgress() {
   const ch = chaptersData[currentChapterIndex];
   const story = getCurrentStory();
@@ -3998,7 +4015,7 @@ function trackChapterProgress() {
   const percent = read/story.length*100;
   [25, 50, 75, 100].forEach(m => {
     const key = ch.title + '_' + m;
-    if (percent >= m && !trackedMilestones.has(key)) {
+    if ((m===100?reachedLastPage():percent>=m) && !trackedMilestones.has(key)) {
       trackedMilestones.add(key);
       gtag('event', 'VN_Chapter_Progress', {
         'item_name': ch.title,
@@ -4251,7 +4268,7 @@ function renderEcho(offset){
 function moveEcho(delta){
  const next=echoBook.pages[echoBook.index+delta];
  if(!next){if(delta>0){stopAuto();showChapterCompleteExit()}return}
- const first=next.items[0];currentStepIndex=first.step;renderStep(first.start);
+ const first=next.items[0];sceneCompleted=false;currentStepIndex=first.step;renderStep(first.start);
 }
 // 從全圖返回或內嵌視窗大小改變時，以原文位置重排，保留目前閱讀點。
 if('ResizeObserver' in window){
@@ -4311,17 +4328,17 @@ function storePosition(){
  if(activeMusicItem)return;
  const ch=chaptersData[currentChapterIndex];
  try{
-  localStorage.setItem('ee_vn_read_v1',JSON.stringify({title:ch.title,step:currentStepIndex,offset:pageOffset,total:ch.story.length,anchor:ch.story[currentStepIndex].text.slice(0,28)}))
+  localStorage.setItem('ee_vn_read_v1',JSON.stringify({title:ch.title,step:currentStepIndex,offset:pageOffset,total:ch.story.length,anchor:ch.story[currentStepIndex].text.slice(0,28),completed:sceneCompleted}))
  }catch(e){}
 }
 function readPosition(){
  try{
    const p=JSON.parse(localStorage.getItem('ee_vn_read_v1'));
-   if(!p || !Number.isInteger(p.step) || p.step<0 || p.step>=p.total)return null;
+   if(!p || p.completed || !Number.isInteger(p.step) || p.step<0 || p.step>=p.total)return null;
    const idx=chaptersData.findIndex(c=>c.title===p.title);if(idx<0)return null;
    const story=chaptersData[idx].story;
    let step=p.step;
-   if(!p.anchor||!story[step]?.text.startsWith(p.anchor))step=story.findIndex(s=>s.text.startsWith(p.anchor));
+   if(p.anchor&&!story[step]?.text.startsWith(p.anchor))step=story.findIndex(s=>s.text.startsWith(p.anchor));
    if(step>=0&&step<story.length)return {idx,step,offset:Math.max(0,Number(p.offset)||0)};
  }catch(e){}
  return null;
@@ -4366,7 +4383,8 @@ function finishTyping(){
         else contentTextEl.textContent=chars.slice(0,n).join('');
       },30);
 
-      // 讀完文字再計算該段進度。
+      // 到達真正最後一頁就送出 GA 完讀事件；既有的段落進度仍於文字顯示完畢時計算。
+      if(reachedLastPage())trackChapterProgress();
     }
 
     function handleStageClick() {
@@ -4417,9 +4435,9 @@ function finishTyping(){
 
       const story = getCurrentStory();
       if(onEcho())return moveEcho(1);
-      if(part+1<parts.length){renderStep(pageOffset+parts[part].length);return}
+      if(part+1<parts.length){sceneCompleted=false;renderStep(pageOffset+parts[part].length);return}
       if (currentStepIndex < story.length - 1) {
-        currentStepIndex++;
+        sceneCompleted=false;currentStepIndex++;
         renderStep();
       } else {
         if (isAuto) stopAuto();
@@ -4433,9 +4451,9 @@ function finishTyping(){
       if (musicPanel && musicPanel.style.display === 'flex') return;
 
       if(onEcho())return moveEcho(-1);
-      if(part>0){renderStep(pageOffset-parts[part-1].length);return}
+      if(part>0){sceneCompleted=false;renderStep(pageOffset-parts[part-1].length);return}
       if (currentStepIndex > 0) {
-        currentStepIndex--;
+        sceneCompleted=false;currentStepIndex--;
         renderStep(-1);
       }
     }
