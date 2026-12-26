@@ -1,14 +1,20 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
-  <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-EJ6S8VYWPY"></script>
+  <!-- Google tag (gtag.js): only the public production website sends analytics. -->
 <script>
+  const EE_GA_ENABLED = location.origin === 'https://rhoxdra.github.io' &&
+    (location.pathname === '/intro' || location.pathname.startsWith('/intro/'));
   window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-EJ6S8VYWPY');
+  function gtag(){if(EE_GA_ENABLED)window.dataLayer.push(arguments);}
+  if(EE_GA_ENABLED){
+    gtag('js', new Date());
+    gtag('config', 'G-EJ6S8VYWPY');
+    const tag=document.createElement('script');
+    tag.async=true;
+    tag.src='https://www.googletagmanager.com/gtag/js?id=G-EJ6S8VYWPY';
+    document.head.appendChild(tag);
+  }
 </script>
 
 
