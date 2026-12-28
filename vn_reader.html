@@ -8501,8 +8501,7 @@ body.vn-ui-hidden #stage-view{display:grid;z-index:8}
       "bgUrl": "images/bg_area_waste_night.webp"
     },
     {
-      "text": "※※※",
-      "bgUrl": "images/t3_wolf_farmland.webp"
+      "text": "——薄明新途 壹 完——"
     }
   ]
 }
@@ -9302,6 +9301,11 @@ function catalogHeading(text){
  const heading=document.createElement('h3');heading.textContent=text;
  document.getElementById('chapter-list').append(heading);
 }
+// 圖鑑專用輕量封面；不影響閱讀場景原圖。新增封面尚未製作縮圖時直接使用原圖。
+const chapterCoverFiles=new Set(["images/AREAAR.webp","images/BIRTH.webp","images/BON.webp","images/DAYS.webp","images/FACE.webp","images/FOOD.webp","images/HISTORY.webp","images/IF.webp","images/OATH.webp","images/OC.webp","images/PART.webp","images/RIVAL.webp","images/VOICE.webp","images/ZOMATAN.webp","images/background01.webp","images/bg2.webp","images/cover01.webp","images/fox_bg.webp","images/greensay_bg.webp","images/igarashi_fade.webp","images/kuzure_bg.webp","images/news10.webp","images/t3_rub_snow_street.webp","images/t3title.webp"]);
+function catalogCoverPath(file){
+ return chapterCoverFiles.has(file)?'images/thumbs/'+file.slice('images/'.length):file;
+}
 function catalogRow(ch,idx,resume=null){
  const button=document.createElement('button');
  button.className='chapter-card story-row';button.dataset.chapter=ch.title;
@@ -9312,9 +9316,15 @@ function catalogRow(ch,idx,resume=null){
  if(file&&!resume){
     cover.loading='lazy';cover.decoding='async';
     const fallback=previews[file]||'';
-    if(fallback)cover.style.backgroundImage='url("'+fallback+'")';
-    cover.onerror=()=>{cover.onerror=null;if(fallback)cover.src=fallback;else cover.hidden=true};
-    cover.src=fallback||resource(file);button.append(cover);
+    const thumbnail=catalogCoverPath(file), original=resource(file);
+    const embeddedFallback=()=>{cover.onerror=()=>{cover.onerror=null;cover.hidden=true;};if(fallback)cover.src=fallback;else cover.hidden=true;};
+    if(thumbnail!==file){
+      cover.onerror=()=>{cover.onerror=embeddedFallback;cover.src=original;};
+      cover.src=resource(thumbnail);
+    }else{
+      cover.onerror=embeddedFallback;cover.src=original;
+    }
+    button.append(cover);
  }
  const copy=document.createElement('span');copy.className='catalog-copy';
  const head=document.createElement('span');head.className='chapter-card-title';
