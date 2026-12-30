@@ -1023,6 +1023,27 @@ body.vn-ui-hidden #stage-view{display:grid;z-index:8}
  #stage.echo-reading #dialogue-outer-footer button{padding-inline:8px}
  #stage.echo-reading #progress-tag{font-size:12px}
 }
+/* Phone landscape: reclaim the navigation row for the scene. Tablet, portrait and Echo keep their existing layout. */
+@media (orientation:landscape) and (max-height:520px) and (max-width:1100px) and (pointer:coarse){
+ #stage:not(.echo-reading):not(.performing){
+  --dock:clamp(96px,28dvh,122px);
+  --pad:max(4vw,calc(env(safe-area-inset-left,0px) + 12px),calc(env(safe-area-inset-right,0px) + 12px));
+  --feet:calc(12px + var(--safe));
+  --lineSize:1rem;
+ }
+ #stage:not(.echo-reading):not(.performing) #dialogue-outer-footer{display:none!important}
+ #stage:not(.echo-reading):not(.performing) #dialogue-box{padding-top:8px!important}
+ #stage:not(.echo-reading):not(.performing) #speaker-name{font-size:.92rem!important;margin-bottom:3px!important}
+ #stage:not(.echo-reading):not(.performing) #speaker-name:empty{display:none!important}
+ #stage:not(.echo-reading):not(.performing) #content-text{line-height:1.45!important}
+ #stage:not(.echo-reading):not(.performing) #cast canvas{width:min(44vw,calc(100dvh - var(--ledge) - 14px),480px);bottom:0}
+ #stage:not(.echo-reading):not(.performing) #cast:not(.single) canvas{left:29%}
+ #stage:not(.echo-reading):not(.performing) #cast:not(.single) canvas:nth-child(2){left:71%}
+ #stage:not(.echo-reading):not(.performing) #cast canvas[data-position="left"]{left:29%}
+ #stage:not(.echo-reading):not(.performing) #cast canvas[data-position="right"]{left:71%}
+ #stage:not(.echo-reading):not(.performing) #cast canvas[data-position="center"]{left:50%}
+ #stage:not(.echo-reading):not(.performing) #cast canvas[data-face="left"]{transform:translate(-50%,6%) scaleX(-1)}
+}
 </style>
 </head>
 <body class="preparing">
@@ -20925,6 +20946,8 @@ const atlas={"igarashi":{"name":"五十嵐","aliases":["小五十嵐"],"asset":"
 // 以原作篇名與段號排戲。舊的 avatar 欄位只當作角色鍵，不再載入小頭像。
 const STAGE_POSITION_VERSION=1;
 const soloScreen=matchMedia('(max-width:660px),(orientation:portrait),(max-height:520px)');
+const compactPhoneLandscape=matchMedia('(orientation:landscape) and (max-height:520px) and (max-width:1100px) and (pointer:coarse)');
+const useSoloPortrait=()=>soloScreen.matches&&!compactPhoneLandscape.matches;
 const castBox=document.getElementById('cast');
 const canvases=Array.from(castBox.children);
 const castAt=(chapter,step)=>{
@@ -20945,7 +20968,7 @@ function preloadChapterBackgrounds(index,start=0){
  sceneQueue=next?[next.bgUrl]:[];
  for(let i=start;i<Math.min(start+9,ch.story.length);i++){
    if(ch.story[i].bgUrl!==here && ch.story[i].bgUrl!==next?.bgUrl)break;
-   for(const [id,,focus] of castAt(ch,i))if(!soloScreen.matches||focus)soon.add(atlas[id].asset);
+   for(const [id,,focus] of castAt(ch,i))if(!useSoloPortrait()||focus)soon.add(atlas[id].asset);
  }
  spriteQueue=[...soon];coverQueue=[];fillQueue();
 }
@@ -20960,9 +20983,9 @@ function showPortrait(data){
  // The fifth tuple entry only applies to a truly single role, not the single speaking
  // crop of a two-person scene. Old four-entry tuples retain their exact layout.
  const explicitPosition=actors.length===1&&['left','center','right'].includes(actors[0][4])?actors[0][4]:'';
- if(soloScreen.matches)actors=actors.filter(x=>x[2]);
+ if(useSoloPortrait())actors=actors.filter(x=>x[2]);
  // 破詛者宣言的既有白珥左站位保留，只有使用者明確選擇新站位才覆蓋。
- const leftOnly=!explicitPosition&&chapter.title==='破詛者宣言'&&actors.length===1&&actors[0][0]==='veil'&&!soloScreen.matches;
+ const leftOnly=!explicitPosition&&chapter.title==='破詛者宣言'&&actors.length===1&&actors[0][0]==='veil'&&!useSoloPortrait();
  castBox.classList.toggle('single',actors.length<2&&!leftOnly);
  canvases.forEach((canvas,i)=>{
    if(!actors[i]){canvas.hidden=true;delete canvas.dataset.position;return}
@@ -20987,7 +21010,9 @@ function showPortrait(data){
  });
  preloadChapterBackgrounds(currentChapterIndex,currentStepIndex);
 }
-soloScreen.addEventListener('change',()=>showPortrait(getCurrentStory()[currentStepIndex]));
+const refreshPortraitViewport=()=>showPortrait(getCurrentStory()[currentStepIndex]);
+soloScreen.addEventListener('change',refreshPortraitViewport);
+compactPhoneLandscape.addEventListener('change',refreshPortraitViewport);
 // 記錄每頁最初及最後的原文段號與字元位置，保持舊書籤、回顧與直連相容。
 let echoBook=null;
 const onEcho=()=>tabFor(chaptersData[currentChapterIndex])==='echo';
